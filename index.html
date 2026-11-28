@@ -326,9 +326,26 @@
             <p class="text-xs text-slate-500 mt-0.5">थकीत सभासद, ३० दिवसांत संपणारे भाडेकरू करार / NOC बाकी आणि नॉमिनेशन फॉर्म बाकी असलेले फ्लॅट्स आपोआप येथे दिसतात.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-copy-all-dues-wa" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition shadow-xs">
-              📋 सर्व थकबाकी यादी कॉपी (WhatsApp)
+            <button id="btn-send-active-rem-group" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+              📢 ग्रुपवर पाठवा (WhatsApp Group)
             </button>
+            <button id="btn-copy-all-dues-wa" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition shadow-xs">
+              📋 यादी कॉपी
+            </button>
+            <button id="btn-toggle-wa-group-cfg" type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+              ⚙️ ग्रुप लिंक
+            </button>
+          </div>
+        </div>
+
+        <div id="wa-group-cfg-bar" class="hidden bg-emerald-50/80 border border-emerald-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+          <div class="flex-1">
+            <label for="inp-wa-group-link" class="block font-bold text-emerald-950 mb-1">सोसायटी WhatsApp ग्रुप लिंक (पर्यायी — एकदा सेव्ह करा)</label>
+            <input id="inp-wa-group-link" type="url" placeholder="https://chat.whatsapp.com/..." class="w-full px-3 py-1.5 rounded-lg border border-emerald-300 bg-white text-xs focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+          <div class="flex items-center gap-2 sm:self-end">
+            <button id="btn-save-wa-group-link" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold">सेव्ह करा</button>
+            <a id="lnk-open-wa-group" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold">🔗 ग्रुप उघडा ↗</a>
           </div>
         </div>
 
@@ -577,8 +594,15 @@
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 mb-4">
+        <div class="flex flex-col md:flex-row md:items-center gap-3 mb-4">
           <input id="member-search" type="text" placeholder="फ्लॅट क्र., मालकाचे नाव किंवा मोबाइल नंबर शोधा..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <div class="flex flex-wrap items-center gap-2 bg-cyan-50/80 border border-cyan-200 rounded-xl px-3 py-1.5">
+            <label for="member-water-month" class="text-xs font-bold text-cyan-950 whitespace-nowrap">💧 पाणीपट्टी महिना (एप्रिल २०२७+):</label>
+            <select id="member-water-month" class="px-2.5 py-1 rounded-lg border border-cyan-300 text-xs sm:text-sm font-bold bg-white text-cyan-900 focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
+            <button id="btn-member-open-bulk-water" type="button" class="admin-only hidden px-2.5 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold transition whitespace-nowrap">
+              बल्क भरा
+            </button>
+          </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -591,6 +615,7 @@
                 <th class="py-3 px-3">शेअर सर्टिफिकेट</th>
                 <th class="py-3 px-3">वारसदार (Nominee)</th>
                 <th class="py-3 px-3">मासिक शुल्क</th>
+                <th class="py-3 px-3 text-cyan-800">💧 पाणीपट्टी (एप्रिल २०२७+)</th>
                 <th class="py-3 px-3 text-right rounded-tr-lg admin-col hidden">कृती</th>
               </tr>
             </thead>
@@ -1340,6 +1365,10 @@
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">मासिक शुल्क (₹) *</label>
             <input id="member-rate" type="number" min="0" required value="1557" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 font-bold focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cyan-800 mb-1">💧 डीफॉल्ट पाणीपट्टी (₹) (एप्रिल २०२७+)</label>
+            <input id="member-water-rate" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-cyan-300 text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">लॉगिन PIN (४ अंक)</label>
@@ -2395,8 +2424,11 @@
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <select id="report-month-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white text-teal-800 focus:ring-2 focus:ring-teal-500 outline-none"></select>
-          <button id="btn-copy-monthly-report-wa" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-            📋 WhatsApp सारांश कॉपी
+          <button id="btn-send-monthly-report-group" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            📢 ग्रुपवर पाठवा (WhatsApp)
+          </button>
+          <button id="btn-copy-monthly-report-wa" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
+            📋 सारांश कॉपी
           </button>
           <button id="btn-download-monthly-report-pdf" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
             ⬇️ PDF डाउनलोड
@@ -9240,6 +9272,22 @@
     }
 
     function renderMembers() {
+      const waterMoSel = document.getElementById('member-water-month');
+      let selectedWaterMonth = '';
+      if (waterMoSel) {
+        const wMonths = getWaterEligibleMonthsMarathi();
+        const prevVal = waterMoSel.value;
+        waterMoSel.innerHTML = wMonths.map(mo => `<option value="${escapeHtml(mo)}">${escapeHtml(mo)}</option>`).join('')
+          + '<option value="__default__">डीफॉल्ट दर (मासिक)</option>';
+        if (prevVal && (prevVal === '__default__' || wMonths.includes(prevVal))) {
+          waterMoSel.value = prevVal;
+        } else {
+          const currMo = getCurrentMarathiMonth();
+          waterMoSel.value = wMonths.includes(currMo) ? currMo : wMonths[0];
+        }
+        selectedWaterMonth = waterMoSel.value;
+      }
+
       const query = (document.getElementById('member-search').value || '').trim().toLowerCase();
       const baseMembers = (!isAdmin() && loggedInFlat)
         ? state.members.filter(m => m.flat === loggedInFlat)
@@ -9253,7 +9301,22 @@
 
       const tbody = document.getElementById('members-table-body');
       tbody.innerHTML = filtered.length
-        ? filtered.map(m => `
+        ? filtered.map(m => {
+          let waterAmt = Number(m.defaultWaterCharge || 0);
+          if (selectedWaterMonth && selectedWaterMonth !== '__default__') {
+            const bill = (state.maintenance || []).find(x => (String(x.flat) === String(m.flat) || x.memberId === m.id) && x.month === selectedWaterMonth);
+            if (bill && bill.waterCharge != null) waterAmt = Number(bill.waterCharge) || 0;
+          }
+          const waterCell = isAdmin()
+            ? `<div class="flex flex-col items-start gap-0.5">
+                <input type="number" min="0" step="1" data-member-water-flat="${escapeHtml(m.flat)}" data-member-water-id="${m.id}" value="${waterAmt}" title="या महिन्याची पाणीपट्टी टाका व Enter दाबा" class="member-water-inp w-24 px-2 py-1 rounded-lg border border-cyan-300 bg-cyan-50/50 text-right text-xs sm:text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
+                <span class="text-[10px] text-cyan-700">${escapeHtml(selectedWaterMonth === '__default__' ? 'डीफॉल्ट दर' : selectedWaterMonth)}</span>
+              </div>`
+            : `<div class="flex flex-col items-start gap-0.5">
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${waterAmt > 0 ? 'bg-cyan-100 text-cyan-900' : 'bg-slate-100 text-slate-500'}">${formatINR(waterAmt)}</span>
+                <span class="text-[10px] text-slate-400">${escapeHtml(selectedWaterMonth === '__default__' ? 'डीफॉल्ट दर' : selectedWaterMonth)}</span>
+              </div>`;
+          return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 px-3 font-bold text-teal-800">${escapeHtml(m.flat)}</td>
             <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(m.name)}</td>
@@ -9273,14 +9336,15 @@
               </div>
             </td>
             <td class="py-3 px-3 font-semibold text-teal-800">${formatINR(m.monthlyRate || 1616)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">${waterCell}</td>
             ${isAdmin() ? `
               <td class="py-3 px-3 text-right space-x-2 whitespace-nowrap">
                 <button data-edit-member="${m.id}" class="edit-member-btn text-xs font-semibold text-teal-700 hover:underline">संपादित</button>
                 <button data-del-member="${m.id}" class="del-member-btn text-xs font-semibold text-rose-600 hover:underline">काढा</button>
               </td>` : ''}
-          </tr>
-        `).join('')
-        : `<tr><td colspan="${isAdmin() ? 7 : 6}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
+          </tr>`;
+        }).join('')
+        : `<tr><td colspan="${isAdmin() ? 8 : 7}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
     }
 
     function renderTenants() {
@@ -11296,6 +11360,77 @@
       return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
     }
 
+    function buildWhatsAppGroupUrl(text) {
+      return `https://wa.me/?text=${encodeURIComponent(text)}`;
+    }
+
+    function buildActiveReminderGroupMessage(tabKey) {
+      const tab = tabKey || activeRemTab || 'dues';
+      const bankAcc = (state.bank && state.bank.accountNo)
+        ? `\n🏦 बँक खाते क्र.: ${state.bank.accountNo} | IFSC: ${state.bank.ifsc || ''}`
+        : '';
+      if (tab === 'tenants') {
+        const list = getTenantReminderItems();
+        if (!list.length) return '';
+        return [
+          '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+          '📋 *भाडेकरू करार मुदत व NOC स्मरणपत्र (ग्रुप सूचना)*',
+          '',
+          ...list.map((t, i) => {
+            const st = t.expired
+              ? `मुदत संपली (${Math.abs(t.diffDays)} दिवसांपूर्वी)`
+              : (t.expiringSoon ? `${t.diffDays} दिवसांत संपणार (${t.toDate})` : 'NOC बाकी');
+            return `${i + 1}. फ्लॅट ${t.flat} (मालक: ${t.owner || '—'} | भाडेकरू: ${t.name}) — *${st}*${t.nocPending ? ' [NOC बाकी]' : ''}`;
+          }),
+          '',
+          'कृपया संबंधित फ्लॅटधारकांनी नवीन भाडेकरार प्रत, पोलीस पडताळणी व NOC प्रक्रिया लवकरात लवकर पूर्ण करावी.',
+          '— कार्यकारिणी समिती'
+        ].join('\n');
+      }
+      if (tab === 'nominees') {
+        const list = getPendingNomineeMembers();
+        if (!list.length) return '';
+        return [
+          '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+          '📝 *वारसदार नॉमिनेशन फॉर्म (Form No. 14) स्मरणपत्र*',
+          '',
+          'खालील फ्लॅटधारकांनी अद्याप वारसदार नॉमिनेशन फॉर्म जमा केलेला नाही:',
+          ...list.map((m, i) => `${i + 1}. फ्लॅट ${m.flat} — ${m.name}`),
+          '',
+          'कृपया सोसायटी ॲपमधील *नॉमिनेशन फॉर्म* टॅबमधून मराठी किंवा इंग्लिश फॉर्म भरून कार्यालयात जमा करावा.',
+          '— कार्यकारिणी समिती'
+        ].join('\n');
+      }
+      const list = getLatestPendingBillsByFlat();
+      if (!list.length) return '';
+      const tot = list.reduce((s, x) => s + x.currentBalance, 0);
+      return [
+        '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+        '🔔 *थकीत देखभाल / पाणीपट्टी स्मरणपत्र (ग्रुप सूचना)*',
+        '',
+        ...list.map((d, i) => `${i + 1}. फ्लॅट ${d.flat} (${d.name}) — *${formatINR(d.currentBalance)}*${Number(d.waterCharge || 0) > 0 ? ` (पाणीपट्टीसह)` : ''}`),
+        '',
+        `*एकूण थकीत (${list.length} फ्लॅट्स): ${formatINR(tot)}*` + bankAcc,
+        'कृपया लवकरात लवकर भरणा करून सोसायटीला सहकार्य करावे. धन्यवाद!',
+        '— कार्यकारिणी समिती'
+      ].join('\n');
+    }
+
+    function syncSavedWaGroupLinkUI() {
+      const inp = document.getElementById('inp-wa-group-link');
+      const lnk = document.getElementById('lnk-open-wa-group');
+      const saved = String(state.whatsappGroupLink || '').trim();
+      if (inp && document.activeElement !== inp) inp.value = saved;
+      if (lnk) {
+        if (saved && /^https:\/\//i.test(saved)) {
+          lnk.href = saved;
+          lnk.classList.remove('hidden');
+        } else {
+          lnk.classList.add('hidden');
+        }
+      }
+    }
+
     function getLatestPendingBillsByFlat() {
       const latest = {};
       (state.maintenance || []).forEach(m => {
@@ -11405,6 +11540,8 @@
 
       const bankAcc = (state.bank && state.bank.accountNo) ? `\nबँक खाते क्र.: ${state.bank.accountNo} | IFSC: ${state.bank.ifsc || ''}` : '';
 
+      syncSavedWaGroupLinkUI();
+
       // 1. Dues list
       const duesEl = document.getElementById('rem-list-dues');
       if (duesEl) {
@@ -11412,17 +11549,19 @@
           ? pendingDues.map(d => {
             const waText = `नमस्कार ${d.name} (फ्लॅट ${d.flat}),\nशिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि. कडून स्मरणपत्र:\nतुमचे ${d.month} चे देखभाल/पाणीपट्टी शुल्क ${formatINR(d.currentBalance)} थकीत आहे. कृपया लवकरात लवकर भरणा करून सहकार्य करावे.${bankAcc}\n— कार्यकारिणी समिती`;
             const waUrl = buildWhatsAppUrl(d.phone, waText);
+            const waGroupUrl = buildWhatsAppGroupUrl(waText);
             return `
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl bg-rose-50/70 border border-rose-200">
                 <div>
                   <div class="text-xs sm:text-sm font-bold text-slate-900">फ्लॅट ${escapeHtml(d.flat)} — ${escapeHtml(d.name)}</div>
                   <div class="text-[11px] text-slate-600">${escapeHtml(d.month)}${Number(d.waterCharge || 0) > 0 ? ` (पाणीपट्टी: ${formatINR(d.waterCharge)})` : ''}${d.phone ? ` • 📞 ${escapeHtml(d.phone)}` : ' • (मोबाइल नंबर नाही)'}</div>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-extrabold text-rose-700">${formatINR(d.currentBalance)}</span>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-sm font-extrabold text-rose-700 mr-1">${formatINR(d.currentBalance)}</span>
                   ${waUrl
-                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 WhatsApp</a>`
-                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 मेसेज कॉपी</button>`}
+                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="सभासदाला वैयक्तिक WhatsApp पाठवा">💬 पर्सनल</a>`
+                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 कॉपी</button>`}
+                  <a href="${escapeHtml(waGroupUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition" title="सोसायटी WhatsApp ग्रुपवर पाठवा">📢 ग्रुप</a>
                   <button type="button" data-pay-id="${d.id}" class="quick-pay-btn px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">रक्कम भरा</button>
                 </div>
               </div>`;
@@ -11441,6 +11580,7 @@
             const badgeCls = t.expired ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800';
             const waText = `नमस्कार (फ्लॅट ${t.flat} — मालक: ${t.owner}),\nशिवसाई संकुल बी विंग सोसायटीकडून स्मरणपत्र:\nभाडेकरू ${t.name} यांच्या भाडेकराराबाबत नोंद: ${statusText}${t.nocPending ? ' तसेच NOC प्रक्रिया बाकी आहे' : ''}. कृपया नवीन करार प्रत / पोलीस पडताळणी सोसायटी कार्यालयात जमा करावी.\n— कार्यकारिणी समिती`;
             const waUrl = buildWhatsAppUrl(t.ownerPhone, waText);
+            const waGroupUrl = buildWhatsAppGroupUrl(waText);
             return `
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl bg-amber-50/70 border border-amber-200">
                 <div>
@@ -11451,10 +11591,11 @@
                   </div>
                   <div class="text-[11px] text-slate-600 mt-0.5">मालक: ${escapeHtml(t.owner || '—')} • करार अंतिम तारीख: ${escapeHtml(t.toDate || '—')}</div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   ${waUrl
-                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 WhatsApp</a>`
-                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 मेसेज कॉपी</button>`}
+                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="वैयक्तिक WhatsApp पाठवा">💬 पर्सनल</a>`
+                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 कॉपी</button>`}
+                  <a href="${escapeHtml(waGroupUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition" title="सोसायटी WhatsApp ग्रुपवर पाठवा">📢 ग्रुप</a>
                 </div>
               </div>`;
           }).join('')
@@ -11468,16 +11609,18 @@
           ? missingNominees.map(m => {
             const waText = `नमस्कार ${m.name} (फ्लॅट ${m.flat}),\nशिवसाई संकुल बी विंग सोसायटीकडून स्मरणपत्र:\nतुमचा वारसदार नॉमिनेशन फॉर्म (Form No. 14) अद्याप सोसायटीत जमा झालेला नाही. कृपया सोसायटी ॲपमधील 'नॉमिनेशन फॉर्म' टॅबमधून मराठी किंवा इंग्लिश फॉर्म भरून जमा करावा.\n— कार्यकारिणी समिती`;
             const waUrl = buildWhatsAppUrl(m.phone, waText);
+            const waGroupUrl = buildWhatsAppGroupUrl(waText);
             return `
               <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl bg-indigo-50/60 border border-indigo-200">
                 <div>
                   <div class="text-xs sm:text-sm font-bold text-slate-900">फ्लॅट ${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</div>
                   <div class="text-[11px] text-slate-600">वारसदार नॉमिनेशन (Form No. 14) नोंद बाकी${m.phone ? ` • 📞 ${escapeHtml(m.phone)}` : ''}</div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
                   ${waUrl
-                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 WhatsApp</a>`
-                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 मेसेज कॉपी</button>`}
+                    ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="वैयक्तिक WhatsApp पाठवा">💬 पर्सनल</a>`
+                    : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 कॉपी</button>`}
+                  <a href="${escapeHtml(waGroupUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition" title="सोसायटी WhatsApp ग्रुपवर पाठवा">📢 ग्रुप</a>
                 </div>
               </div>`;
           }).join('')
@@ -13527,6 +13670,8 @@
         document.getElementById('member-area').value = '';
         setMemberChargeInputs(null, 1557);
         document.getElementById('member-rate').value = 1557;
+        const memWaterInp = document.getElementById('member-water-rate');
+        if (memWaterInp) memWaterInp.value = 0;
         document.getElementById('modal-member-title').textContent = 'नवीन सभासद जोडा';
         openModal('modal-member');
       });
@@ -13540,6 +13685,7 @@
         const phone = document.getElementById('member-phone').value.trim();
         const vehicle = document.getElementById('member-vehicle').value.trim() || 'नाही';
         const monthlyRate = Number(document.getElementById('member-rate').value) || 1557;
+        const defaultWaterCharge = Math.max(0, Number((document.getElementById('member-water-rate') || {}).value) || 0);
         const pin = (document.getElementById('member-pin').value || '').trim();
         const billableArea = document.getElementById('member-area').value.trim();
         const chargeBreakdown = {
@@ -13565,7 +13711,7 @@
           const nomineeName = document.getElementById('mem-nominee-name').value.trim();
           const nomineeRelation = document.getElementById('mem-nominee-rel').value.trim();
           const nomineeSharePct = document.getElementById('mem-nominee-pct').value.trim() || '100%';
-          state.members[idx] = { ...state.members[idx], id: Number(idVal), flat, name, phone, vehicle, monthlyRate, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct };
+          state.members[idx] = { ...state.members[idx], id: Number(idVal), flat, name, phone, vehicle, monthlyRate, defaultWaterCharge, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct };
             // Auto-sync owner (Tenants) and name (Maintenance) across records
             state.tenants.forEach(t => {
               if (t.flat === oldFlat || t.flat === flat) {
@@ -13592,7 +13738,7 @@
           const nomineeName = document.getElementById('mem-nominee-name').value.trim();
           const nomineeRelation = document.getElementById('mem-nominee-rel').value.trim();
           const nomineeSharePct = document.getElementById('mem-nominee-pct').value.trim() || '100%';
-          state.members.push({ id: Date.now(), flat, name, phone, vehicle, monthlyRate, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct });
+          state.members.push({ id: Date.now(), flat, name, phone, vehicle, monthlyRate, defaultWaterCharge, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct });
           showToast('नवीन सभासद यशस्वीरित्या जोडला!');
         }
         saveState();
@@ -13948,6 +14094,8 @@
             document.getElementById('member-phone').value = m.phone;
             document.getElementById('member-vehicle').value = m.vehicle;
             document.getElementById('member-rate').value = m.monthlyRate || 1557;
+            const memWaterEdit = document.getElementById('member-water-rate');
+            if (memWaterEdit) memWaterEdit.value = Number(m.defaultWaterCharge || 0);
             document.getElementById('member-pin').value = m.pin || '';
         const fNum = parseInt(m.flat, 10) || 1;
         document.getElementById('mem-cert-no').value = m.certNo || String(fNum).padStart(2, '0');
@@ -14575,22 +14723,129 @@
         });
       }
 
+      // Members Tab Water Tax month switch, bulk button & inline edit
+      const memberWaterMoSel = document.getElementById('member-water-month');
+      if (memberWaterMoSel) {
+        memberWaterMoSel.addEventListener('change', () => renderMembers());
+      }
+      const btnMemberBulkWater = document.getElementById('btn-member-open-bulk-water');
+      if (btnMemberBulkWater) {
+        btnMemberBulkWater.addEventListener('click', () => {
+          openMonthlyWaterModal();
+          const selVal = (document.getElementById('member-water-month') || {}).value;
+          const bulkSel = document.getElementById('water-bulk-month');
+          if (bulkSel && selVal && selVal !== '__default__') {
+            bulkSel.value = selVal;
+            renderWaterBulkTable(selVal);
+          }
+        });
+      }
+      const membersTbodyEl = document.getElementById('members-table-body');
+      if (membersTbodyEl) {
+        membersTbodyEl.addEventListener('change', (e) => {
+          const inp = e.target.closest('.member-water-inp');
+          if (!inp || !isAdmin()) return;
+          const flat = String(inp.dataset.memberWaterFlat || '');
+          const memId = Number(inp.dataset.memberWaterId);
+          const newVal = Math.max(0, Number(inp.value) || 0);
+          const mem = (state.members || []).find(m => m.id === memId || String(m.flat) === flat);
+          if (!mem) return;
+          const selMo = (document.getElementById('member-water-month') || {}).value || '__default__';
+          if (selMo === '__default__') {
+            mem.defaultWaterCharge = newVal;
+            saveState();
+            renderAll();
+            showToast(`फ्लॅट ${mem.flat} चा डीफॉल्ट पाणीपट्टी दर ${formatINR(newVal)} सेव्ह झाला!`);
+            return;
+          }
+          let bill = (state.maintenance || []).find(x => (String(x.flat) === String(mem.flat) || x.memberId === mem.id) && x.month === selMo);
+          if (!bill) {
+            const prevRecords = (state.maintenance || []).filter(x => String(x.flat) === String(mem.flat));
+            let prevBal = 0;
+            if (prevRecords.length > 0) {
+              const lastRec = prevRecords[prevRecords.length - 1];
+              if (lastRec.status === 'थकीत') {
+                prevBal = Number(lastRec.balance != null ? lastRec.balance : (lastRec.totalPayable != null ? lastRec.totalPayable : lastRec.amount)) || 0;
+              }
+            }
+            const baseAmt = Number(mem.monthlyRate) || 1616;
+            const totalPay = baseAmt + newVal + prevBal;
+            bill = {
+              id: Date.now(),
+              memberId: mem.id,
+              flat: mem.flat,
+              name: mem.name,
+              month: selMo,
+              amount: baseAmt,
+              waterCharge: newVal,
+              prevBalance: prevBal,
+              totalPayable: totalPay,
+              paidAmount: 0,
+              balance: totalPay,
+              status: 'थकीत',
+              paidDate: ''
+            };
+            state.maintenance.push(bill);
+          } else {
+            bill.waterCharge = newVal;
+          }
+          recalculateMaintenanceChain(mem.flat);
+          syncMaintToTransactions();
+          recordAuditEvent('सभासद टॅबमधून पाणीपट्टी अपडेट', `फ्लॅट ${mem.flat} — ${selMo}: ${formatINR(newVal)}`);
+          saveState();
+          renderAll();
+          showToast(`फ्लॅट ${mem.flat} (${selMo}) ची पाणीपट्टी ${formatINR(newVal)} बिलात अपडेट झाली!`);
+        });
+      }
+
+      // WhatsApp Group Link Settings
+      const btnToggleWaCfg = document.getElementById('btn-toggle-wa-group-cfg');
+      if (btnToggleWaCfg) {
+        btnToggleWaCfg.addEventListener('click', () => {
+          const bar = document.getElementById('wa-group-cfg-bar');
+          if (bar) bar.classList.toggle('hidden');
+          syncSavedWaGroupLinkUI();
+        });
+      }
+      const btnSaveWaLink = document.getElementById('btn-save-wa-group-link');
+      if (btnSaveWaLink) {
+        btnSaveWaLink.addEventListener('click', () => {
+          if (!isAdmin()) return;
+          const val = String((document.getElementById('inp-wa-group-link') || {}).value || '').trim();
+          if (val && !/^https:\/\//i.test(val)) {
+            showToast('कृपया वैध https:// WhatsApp ग्रुप लिंक टाका.');
+            return;
+          }
+          state.whatsappGroupLink = val;
+          saveState();
+          syncSavedWaGroupLinkUI();
+          showToast(val ? 'सोसायटी WhatsApp ग्रुप लिंक सेव्ह झाली!' : 'ग्रुप लिंक काढली.');
+        });
+      }
+
+      // Send Active Reminder List directly to WhatsApp Group
+      const btnSendActiveGroup = document.getElementById('btn-send-active-rem-group');
+      if (btnSendActiveGroup) {
+        btnSendActiveGroup.addEventListener('click', () => {
+          const msg = buildActiveReminderGroupMessage(activeRemTab);
+          if (!msg) { showToast('पाठवण्यासाठी कोणतीही प्रलंबित नोंद नाही.'); return; }
+          const a = document.createElement('a');
+          a.href = buildWhatsAppGroupUrl(msg);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('WhatsApp उघडले आहे — तुमचा सोसायटी ग्रुप निवडा आणि Send करा!');
+        });
+      }
+
       const btnCopyAllDuesWa = document.getElementById('btn-copy-all-dues-wa');
       if (btnCopyAllDuesWa) {
         btnCopyAllDuesWa.addEventListener('click', () => {
-          const list = getLatestPendingBillsByFlat();
-          if (!list.length) { showToast('सध्या कोणतीही थकबाकी नाही.'); return; }
-          const tot = list.reduce((s, x) => s + x.currentBalance, 0);
-          const lines = [
-            '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
-            '🔔 *थकीत देखभाल / पाणीपट्टी स्मरणपत्र*',
-            '',
-            ...list.map((d, i) => `${i + 1}. फ्लॅट ${d.flat} (${d.name}) — *${formatINR(d.currentBalance)}*`),
-            '',
-            `*एकूण थकीत (${list.length} फ्लॅट्स): ${formatINR(tot)}*`,
-            'कृपया लवकरात लवकर भरणा करून सोसायटीला सहकार्य करावे. धन्यवाद!'
-          ];
-          copyTextVal(lines.join('\n'), 'सर्व थकबाकी WhatsApp यादी');
+          const msg = buildActiveReminderGroupMessage(activeRemTab);
+          if (!msg) { showToast('कॉपी करण्यासाठी कोणतीही प्रलंबित नोंद नाही.'); return; }
+          copyTextVal(msg, 'WhatsApp ग्रुप मेसेज');
         });
       }
 
@@ -14613,25 +14868,43 @@
       if (reportMoSel) {
         reportMoSel.addEventListener('change', () => renderMonthlyReportModal(reportMoSel.value));
       }
+      function buildMonthlyReportWhatsAppText() {
+        const mo = (document.getElementById('report-month-select') || {}).value || getCurrentMarathiMonth();
+        const d = buildMonthlyReportData(mo);
+        return [
+          '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+          `📊 *मासिक अहवाल — ${d.selMonth}*`,
+          '',
+          `• एकूण बिल देय (${d.billCount} फ्लॅट): ${formatINR(d.totalPayableSum)}`,
+          ...(d.waterSum > 0 ? [`• त्यामध्ये पाणीपट्टी: ${formatINR(d.waterSum)}`] : []),
+          `• एकूण वसुली (${d.collectionPct}%): ${formatINR(d.collectedSum)} (ऑनलाइन: ${formatINR(d.onlineSum)} | कॅश: ${formatINR(d.cashSum)})`,
+          `• शिल्लक थकबाकी (${d.pendingCount} फ्लॅट): ${formatINR(d.pendingSum)}`,
+          `• जारी केलेल्या पावत्या: ${d.receipts.length}`,
+          `• मासिक जमा: ${formatINR(d.txIncome)} | खर्च: ${formatINR(d.txExpense)} | निव्वळ शिल्लक: ${formatINR(d.netSurplus)}`,
+          '',
+          '— मानद सचिव / खजिनदार'
+        ].join('\n');
+      }
+
+      const btnSendReportGroup = document.getElementById('btn-send-monthly-report-group');
+      if (btnSendReportGroup) {
+        btnSendReportGroup.addEventListener('click', () => {
+          const msg = buildMonthlyReportWhatsAppText();
+          const a = document.createElement('a');
+          a.href = buildWhatsAppGroupUrl(msg);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('WhatsApp उघडले आहे — मासिक अहवाल सोसायटी ग्रुपवर पाठवा!');
+        });
+      }
+
       const btnCopyReportWa = document.getElementById('btn-copy-monthly-report-wa');
       if (btnCopyReportWa) {
         btnCopyReportWa.addEventListener('click', () => {
-          const mo = (document.getElementById('report-month-select') || {}).value || getCurrentMarathiMonth();
-          const d = buildMonthlyReportData(mo);
-          const lines = [
-            '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
-            `📊 *मासिक अहवाल — ${d.selMonth}*`,
-            '',
-            `• एकूण बिल देय (${d.billCount} फ्लॅट): ${formatINR(d.totalPayableSum)}`,
-            ...(d.waterSum > 0 ? [`• त्यामध्ये पाणीपट्टी: ${formatINR(d.waterSum)}`] : []),
-            `• एकूण वसुली (${d.collectionPct}%): ${formatINR(d.collectedSum)} (ऑनलाइन: ${formatINR(d.onlineSum)} | कॅश: ${formatINR(d.cashSum)})`,
-            `• शिल्लक थकबाकी (${d.pendingCount} फ्लॅट): ${formatINR(d.pendingSum)}`,
-            `• जारी केलेल्या पावत्या: ${d.receipts.length}`,
-            `• मासिक जमा: ${formatINR(d.txIncome)} | खर्च: ${formatINR(d.txExpense)} | निव्वळ शिल्लक: ${formatINR(d.netSurplus)}`,
-            '',
-            '— मानद सचिव / खजिनदार'
-          ];
-          copyTextVal(lines.join('\n'), 'मासिक अहवाल WhatsApp सारांश');
+          copyTextVal(buildMonthlyReportWhatsAppText(), 'मासिक अहवाल WhatsApp सारांश');
         });
       }
       const btnDlReportPdf = document.getElementById('btn-download-monthly-report-pdf');
