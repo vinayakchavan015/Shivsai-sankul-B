@@ -594,15 +594,8 @@
           </div>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-center gap-3 mb-4">
+        <div class="flex flex-col sm:flex-row gap-3 mb-4">
           <input id="member-search" type="text" placeholder="फ्लॅट क्र., मालकाचे नाव किंवा मोबाइल नंबर शोधा..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          <div class="flex flex-wrap items-center gap-2 bg-cyan-50/80 border border-cyan-200 rounded-xl px-3 py-1.5">
-            <label for="member-water-month" class="text-xs font-bold text-cyan-950 whitespace-nowrap">💧 पाणीपट्टी महिना (एप्रिल २०२७+):</label>
-            <select id="member-water-month" class="px-2.5 py-1 rounded-lg border border-cyan-300 text-xs sm:text-sm font-bold bg-white text-cyan-900 focus:outline-none focus:ring-2 focus:ring-cyan-500"></select>
-            <button id="btn-member-open-bulk-water" type="button" class="admin-only hidden px-2.5 py-1 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold transition whitespace-nowrap">
-              बल्क भरा
-            </button>
-          </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -615,7 +608,6 @@
                 <th class="py-3 px-3">शेअर सर्टिफिकेट</th>
                 <th class="py-3 px-3">वारसदार (Nominee)</th>
                 <th class="py-3 px-3">मासिक शुल्क</th>
-                <th class="py-3 px-3 text-cyan-800">💧 पाणीपट्टी (एप्रिल २०२७+)</th>
                 <th class="py-3 px-3 text-right rounded-tr-lg admin-col hidden">कृती</th>
               </tr>
             </thead>
@@ -698,9 +690,6 @@
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
               नवीन बिल तयार करा
             </button>
-            <button id="btn-open-monthly-water" type="button" class="admin-only hidden bg-cyan-700 hover:bg-cyan-800 text-white px-3.5 py-2 rounded-xl text-sm font-semibold transition items-center gap-1.5">
-              💧 मासिक पाणीपट्टी (एप्रिल २०२७+)
-            </button>
             <button id="btn-maint-monthly-report" type="button" class="admin-only hidden bg-indigo-700 hover:bg-indigo-800 text-white px-3.5 py-2 rounded-xl text-sm font-semibold transition items-center gap-1.5">
               📊 मासिक अहवाल
             </button>
@@ -745,7 +734,6 @@
                 <th class="py-3 px-3">सभासद</th>
                 <th class="py-3 px-3">महिना</th>
                 <th class="py-3 px-3">चालू शुल्क</th>
-                <th class="py-3 px-3 text-cyan-800">पाणीपट्टी (एप्रिल २०२७+)</th>
                 <th class="py-3 px-3">मागील थकबाकी</th>
                 <th class="py-3 px-3">एकूण देय</th>
                 <th class="py-3 px-3">स्थिती</th>
@@ -1367,10 +1355,6 @@
             <input id="member-rate" type="number" min="0" required value="1557" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50 font-bold focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-cyan-800 mb-1">💧 डीफॉल्ट पाणीपट्टी (₹) (एप्रिल २०२७+)</label>
-            <input id="member-water-rate" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-xl border border-cyan-300 text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
-          </div>
-          <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">लॉगिन PIN (४ अंक)</label>
             <input id="member-pin" type="text" maxlength="10" placeholder="उदा. मोबाईलचे शेवटचे ४ अंक" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
@@ -1618,9 +1602,8 @@
       </div>
       <form id="form-bill" class="space-y-3.5 flex-1 flex flex-col overflow-hidden">
         <div class="bg-teal-50 border border-teal-200 rounded-xl p-2.5 text-xs text-teal-900">
-          प्रत्येक सभासदासमोर त्यांची वेगळी <strong>देखभाल शुल्क रक्कम (₹)</strong> टाका. <strong>एप्रिल २०२७ पासून</strong> प्रत्येक सभासदासाठी स्वतंत्र <strong>पाणीपट्टी (₹)</strong> रकाना सक्रिय होतो. मागील थकबाकी आपोआप कॅरी फॉरवर्ड होईल.
+          प्रत्येक सभासदासमोर त्यांची वेगळी <strong>देखभाल शुल्क रक्कम (₹)</strong> टाका. मागील महिन्याची थकबाकी आपोआप <strong>कॅरी फॉरवर्ड</strong> होईल.
         </div>
-        <div id="bill-water-status-note" class="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-cyan-50 text-cyan-900 border border-cyan-200"></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">महिना व वर्ष *</label>
@@ -1638,7 +1621,6 @@
                 <th class="py-2 px-3">फ्लॅट</th>
                 <th class="py-2 px-3">सभासदाचे नाव</th>
                 <th class="py-2 px-3 text-right">मासिक शुल्क (₹)</th>
-                <th class="py-2 px-3 text-right text-cyan-800">पाणीपट्टी (₹)</th>
               </tr>
             </thead>
             <tbody id="bill-members-list" class="divide-y divide-slate-100"></tbody>
@@ -1676,15 +1658,9 @@
             <input id="edit-maint-prev" type="number" step="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-cyan-800 mb-1">💧 पाणीपट्टी (₹) (एप्रिल २०२७+)</label>
-            <input id="edit-maint-water" type="number" min="0" step="0.01" value="0" class="w-full px-3 py-2 rounded-xl border border-cyan-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">भरलेली रक्कम (₹)</label>
-            <input id="edit-maint-paid" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">भरलेली रक्कम (एकूण देकातून वजा होईल) (₹)</label>
+          <input id="edit-maint-paid" type="number" step="0.01" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -2193,18 +2169,14 @@
           <label class="block text-xs font-semibold text-slate-700 mb-1">महिना *</label>
           <select id="man-maint-month" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"></select>
         </div>
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">मागील बाकी (₹)</label>
-            <input id="man-maint-prev" type="number" step="0.01" value="0" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <input id="man-maint-prev" type="number" step="0.01" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">चालू शुल्क (₹) *</label>
-            <input id="man-maint-amt" type="number" step="0.01" required value="1557" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-cyan-800 mb-1">💧 पाणीपट्टी (₹)</label>
-            <input id="man-maint-water" type="number" min="0" step="0.01" value="0" class="w-full px-2.5 py-2 rounded-xl border border-cyan-300 text-sm focus:ring-2 focus:ring-cyan-500 outline-none" />
+            <input id="man-maint-amt" type="number" step="0.01" required value="1557" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -2362,58 +2334,6 @@
     </div>
   </div>
 
-
-  <!-- MODAL: Monthly Water Tax Entry per Member (From April 2027) -->
-  <div id="modal-monthly-water" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-xl max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200">
-        <div>
-          <h3 class="text-lg font-bold text-slate-900">💧 मासिक पाणीपट्टी नोंदणी (एप्रिल २०२७ पासून)</h3>
-          <p class="text-xs text-slate-500">दर महिन्याला प्रत्येक फ्लॅटसाठी वेगळी पाणीपट्टी रक्कम टाका — बिलात व पावतीत आपोआप जोडली जाईल.</p>
-        </div>
-        <button data-close="modal-monthly-water" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
-      </div>
-      <form id="form-monthly-water" class="space-y-3.5 mt-3 flex-1 flex flex-col overflow-hidden">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-cyan-50/70 border border-cyan-200 rounded-xl p-3">
-          <div>
-            <label class="block text-xs font-bold text-cyan-950 mb-1">महिना निवडा (एप्रिल २०२७ पासून) *</label>
-            <select id="water-bulk-month" required class="w-full px-3 py-2 rounded-xl border border-cyan-300 text-sm font-semibold bg-white text-cyan-950 focus:ring-2 focus:ring-cyan-500 outline-none"></select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">सर्वांसाठी एकसारखी रक्कम (पर्यायी ₹)</label>
-            <input id="water-bulk-common" type="number" min="0" step="1" placeholder="उदा. 250" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-cyan-500 outline-none" />
-          </div>
-          <button id="btn-water-apply-common" type="button" class="px-3 py-2 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-bold transition">
-            सर्व फ्लॅटला भरा (नंतर वेगळे बदला)
-          </button>
-        </div>
-
-        <div class="flex-1 overflow-y-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-xs font-semibold text-slate-600">
-              <tr>
-                <th class="py-2 px-3">फ्लॅट</th>
-                <th class="py-2 px-3">सभासदाचे नाव</th>
-                <th class="py-2 px-3 text-right">देखभाल शुल्क</th>
-                <th class="py-2 px-3 text-right text-cyan-800">पाणीपट्टी रक्कम (₹)</th>
-              </tr>
-            </thead>
-            <tbody id="water-bulk-tbody" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-2 border-t border-slate-200">
-          <div class="text-xs sm:text-sm font-bold text-cyan-900">
-            एकूण मासिक पाणीपट्टी: <span id="water-bulk-total" class="text-base text-cyan-700">₹0</span>
-          </div>
-          <div class="flex justify-end gap-2">
-            <button type="button" data-close="modal-monthly-water" class="close-modal-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करा</button>
-            <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold bg-cyan-700 hover:bg-cyan-800 text-white shadow-xs">💧 पाणीपट्टी बिलात जतन करा</button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- MODAL: Auto Monthly Report (Printable / PDF / WhatsApp Summary) -->
   <div id="modal-monthly-report" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
@@ -9273,22 +9193,6 @@
     }
 
     function renderMembers() {
-      const waterMoSel = document.getElementById('member-water-month');
-      let selectedWaterMonth = '';
-      if (waterMoSel) {
-        const wMonths = getWaterEligibleMonthsMarathi();
-        const prevVal = waterMoSel.value;
-        waterMoSel.innerHTML = wMonths.map(mo => `<option value="${escapeHtml(mo)}">${escapeHtml(mo)}</option>`).join('')
-          + '<option value="__default__">डीफॉल्ट दर (मासिक)</option>';
-        if (prevVal && (prevVal === '__default__' || wMonths.includes(prevVal))) {
-          waterMoSel.value = prevVal;
-        } else {
-          const currMo = getCurrentMarathiMonth();
-          waterMoSel.value = wMonths.includes(currMo) ? currMo : wMonths[0];
-        }
-        selectedWaterMonth = waterMoSel.value;
-      }
-
       const query = (document.getElementById('member-search').value || '').trim().toLowerCase();
       const baseMembers = (!isAdmin() && loggedInFlat)
         ? state.members.filter(m => m.flat === loggedInFlat)
@@ -9302,22 +9206,7 @@
 
       const tbody = document.getElementById('members-table-body');
       tbody.innerHTML = filtered.length
-        ? filtered.map(m => {
-          let waterAmt = Number(m.defaultWaterCharge || 0);
-          if (selectedWaterMonth && selectedWaterMonth !== '__default__') {
-            const bill = (state.maintenance || []).find(x => (String(x.flat) === String(m.flat) || x.memberId === m.id) && x.month === selectedWaterMonth);
-            if (bill && bill.waterCharge != null) waterAmt = Number(bill.waterCharge) || 0;
-          }
-          const waterCell = isAdmin()
-            ? `<div class="flex flex-col items-start gap-0.5">
-                <input type="number" min="0" step="1" data-member-water-flat="${escapeHtml(m.flat)}" data-member-water-id="${m.id}" value="${waterAmt}" title="या महिन्याची पाणीपट्टी टाका व Enter दाबा" class="member-water-inp w-24 px-2 py-1 rounded-lg border border-cyan-300 bg-cyan-50/50 text-right text-xs sm:text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
-                <span class="text-[10px] text-cyan-700">${escapeHtml(selectedWaterMonth === '__default__' ? 'डीफॉल्ट दर' : selectedWaterMonth)}</span>
-              </div>`
-            : `<div class="flex flex-col items-start gap-0.5">
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${waterAmt > 0 ? 'bg-cyan-100 text-cyan-900' : 'bg-slate-100 text-slate-500'}">${formatINR(waterAmt)}</span>
-                <span class="text-[10px] text-slate-400">${escapeHtml(selectedWaterMonth === '__default__' ? 'डीफॉल्ट दर' : selectedWaterMonth)}</span>
-              </div>`;
-          return `
+        ? filtered.map(m => `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 px-3 font-bold text-teal-800">${escapeHtml(m.flat)}</td>
             <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(m.name)}</td>
@@ -9337,15 +9226,13 @@
               </div>
             </td>
             <td class="py-3 px-3 font-semibold text-teal-800">${formatINR(m.monthlyRate || 1616)}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${waterCell}</td>
             ${isAdmin() ? `
               <td class="py-3 px-3 text-right space-x-2 whitespace-nowrap">
                 <button data-edit-member="${m.id}" class="edit-member-btn text-xs font-semibold text-teal-700 hover:underline">संपादित</button>
                 <button data-del-member="${m.id}" class="del-member-btn text-xs font-semibold text-rose-600 hover:underline">काढा</button>
               </td>` : ''}
-          </tr>`;
-        }).join('')
-        : `<tr><td colspan="${isAdmin() ? 8 : 7}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
+          </tr>`).join('')
+        : `<tr><td colspan="${isAdmin() ? 7 : 6}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
     }
 
     function renderTenants() {
@@ -9463,15 +9350,6 @@
       const tbody = document.getElementById('maint-table-body');
       tbody.innerHTML = filtered.length
         ? filtered.map(m => {
-          const waterAmt = Number(m.waterCharge || 0);
-          const waterActive = isWaterChargeActiveMonth(m.month);
-          const waterCellHtml = waterActive
-            ? (isAdmin()
-              ? `<input type="number" min="0" step="1" data-inline-water-id="${m.id}" value="${waterAmt}" title="एप्रिल २०२७+ पाणीपट्टी रक्कम बदला व Enter दाबा" class="inline-water-inp w-24 px-2 py-1 rounded-lg border border-cyan-300 bg-cyan-50/50 text-right text-xs sm:text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />`
-              : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold ${waterAmt > 0 ? 'bg-cyan-100 text-cyan-900' : 'bg-slate-100 text-slate-500'}">${formatINR(waterAmt)}</span>`)
-            : (waterAmt > 0
-              ? `<span class="text-xs font-semibold text-cyan-800">${formatINR(waterAmt)}</span>`
-              : '<span class="text-[11px] text-slate-400" title="एप्रिल २०२७ पासून लागू">—</span>');
           const recNos = getBillReceiptNumbers(m);
           const recCellHtml = recNos.length
             ? recNos.map(rn => `<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-mono font-bold">${escapeHtml(rn)}</span>`).join(' ')
@@ -9482,7 +9360,6 @@
             <td class="py-3 px-3 text-slate-800">${escapeHtml(m.name)}</td>
             <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(m.month)}</td>
             <td class="py-3 px-3 font-medium text-slate-800">${formatINR(m.amount)}</td>
-            <td class="py-3 px-3 whitespace-nowrap">${waterCellHtml}</td>
             <td class="py-3 px-3 font-medium ${Number(m.prevBalance || 0) > 0 ? 'text-rose-600' : 'text-slate-400'}">${formatINR(m.prevBalance || 0)}</td>
             <td class="py-3 px-3 font-bold text-slate-900">${formatINR(m.totalPayable != null ? m.totalPayable : m.amount)}</td>
             <td class="py-3 px-3">
@@ -9509,7 +9386,7 @@
             </td>
           </tr>`;
         }).join('')
-        : '<tr><td colspan="12" class="py-6 text-center text-slate-500">कोणतीही नोंद आढळली नाही.</td></tr>';
+        : '<tr><td colspan="11" class="py-6 text-center text-slate-500">कोणतीही नोंद आढळली नाही.</td></tr>';
     }
 
     function renderNotices() {
@@ -11629,64 +11506,6 @@
       }
     }
 
-    // ================= MONTHLY WATER TAX BULK ENTRY (APRIL 2027 ONWARDS) =================
-    function getWaterEligibleMonthsMarathi() {
-      const set = new Set();
-      const currYM = getCurrentYYYYMM();
-      const maxYM = currYM > '2028-03' ? currYM : '2028-03';
-      const [endY, endM] = maxYM.split('-').map(Number);
-      let y = 2027, m = 4; // एप्रिल २०२७ पासून
-      while (y < endY || (y === endY && m <= endM)) {
-        set.add(`${y}-${String(m).padStart(2, '0')}`);
-        m++;
-        if (m > 12) { m = 1; y++; }
-      }
-      return [...set].sort().map(ym => formatYYYYMMToMarathi(ym));
-    }
-
-    function updateWaterBulkTotal() {
-      let sum = 0;
-      document.querySelectorAll('.water-bulk-inp').forEach(inp => {
-        sum += Math.max(0, Number(inp.value) || 0);
-      });
-      const totEl = document.getElementById('water-bulk-total');
-      if (totEl) totEl.textContent = formatINR(sum);
-    }
-
-    function renderWaterBulkTable(monthStr) {
-      const tbody = document.getElementById('water-bulk-tbody');
-      if (!tbody) return;
-      const sortedMembers = [...(state.members || [])].sort((a, b) => String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true }));
-      tbody.innerHTML = sortedMembers.map(m => {
-        const existingBill = (state.maintenance || []).find(x => (x.flat === m.flat || x.memberId === m.id) && x.month === monthStr);
-        const curWater = existingBill && existingBill.waterCharge != null ? Number(existingBill.waterCharge) : (Number(m.defaultWaterCharge) || 0);
-        const maintRate = existingBill ? Number(existingBill.amount || 0) : (Number(m.monthlyRate) || 1616);
-        return `
-          <tr class="hover:bg-cyan-50/40">
-            <td class="py-2 px-3 font-bold text-teal-800">${escapeHtml(m.flat)}</td>
-            <td class="py-2 px-3 text-slate-800">${escapeHtml(m.name)}</td>
-            <td class="py-2 px-3 text-right text-slate-500">${formatINR(maintRate)}</td>
-            <td class="py-2 px-3 text-right">
-              <input type="number" min="0" step="1" data-water-flat="${escapeHtml(m.flat)}" value="${curWater}" class="water-bulk-inp w-28 px-2.5 py-1 rounded-lg border border-cyan-300 text-right text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
-            </td>
-          </tr>`;
-      }).join('');
-      updateWaterBulkTotal();
-    }
-
-    function openMonthlyWaterModal() {
-      if (!isAdmin()) return;
-      const moSel = document.getElementById('water-bulk-month');
-      const months = getWaterEligibleMonthsMarathi();
-      moSel.innerHTML = months.map(mo => `<option value="${escapeHtml(mo)}">${escapeHtml(mo)}</option>`).join('');
-      const maintSelVal = (document.getElementById('maint-filter-month') || {}).value;
-      moSel.value = (maintSelVal && months.includes(maintSelVal)) ? maintSelVal : months[0];
-      const commonInp = document.getElementById('water-bulk-common');
-      if (commonInp) commonInp.value = '';
-      renderWaterBulkTable(moSel.value);
-      openModal('modal-monthly-water');
-    }
-
     // ================= AUTO MONTHLY REPORT GENERATOR =================
     function buildMonthlyReportData(selMonth) {
       const ym = marathiMonthToYYYYMM(selMonth) || getCurrentYYYYMM();
@@ -13303,8 +13122,6 @@
         manMoSel.value = getCurrentMarathiMonth();
         document.getElementById('man-maint-prev').value = 0;
         document.getElementById('man-maint-amt').value = firstMem ? (firstMem.monthlyRate || 1557) : 1557;
-        const manWaterEl = document.getElementById('man-maint-water');
-        if (manWaterEl) manWaterEl.value = 0;
         document.getElementById('man-maint-paid').value = 0;
         document.getElementById('man-maint-date').value = new Date().toISOString().slice(0, 10);
         openModal('modal-manual-maint');
@@ -13323,11 +13140,10 @@
         const month = document.getElementById('man-maint-month').value.trim();
         const prevBalance = Number(document.getElementById('man-maint-prev').value) || 0;
         const amount = Number(document.getElementById('man-maint-amt').value) || 0;
-        const waterCharge = Math.max(0, Number((document.getElementById('man-maint-water') || {}).value) || 0);
         const paidAmount = Number(document.getElementById('man-maint-paid').value) || 0;
         const paymentMode = document.getElementById('man-maint-mode').value;
         const paidDate = paidAmount > 0 ? (document.getElementById('man-maint-date').value || new Date().toISOString().slice(0, 10)) : '';
-        const totalPayable = prevBalance + amount + waterCharge;
+        const totalPayable = prevBalance + amount;
         const balance = Math.round((totalPayable - paidAmount) * 100) / 100;
         const status = balance <= 0 && paidAmount > 0 ? 'भरलेले' : 'थकीत';
         const autoRecNo = paidAmount > 0 ? getNextReceiptNo(paidDate) : '';
@@ -13340,7 +13156,6 @@
           month,
           prevBalance,
           amount,
-          waterCharge,
           totalPayable,
           paidAmount,
           balance,
@@ -13674,8 +13489,6 @@
         document.getElementById('member-area').value = '';
         setMemberChargeInputs(null, 1557);
         document.getElementById('member-rate').value = 1557;
-        const memWaterInp = document.getElementById('member-water-rate');
-        if (memWaterInp) memWaterInp.value = 0;
         document.getElementById('modal-member-title').textContent = 'नवीन सभासद जोडा';
         openModal('modal-member');
       });
@@ -13689,7 +13502,6 @@
         const phone = document.getElementById('member-phone').value.trim();
         const vehicle = document.getElementById('member-vehicle').value.trim() || 'नाही';
         const monthlyRate = Number(document.getElementById('member-rate').value) || 1557;
-        const defaultWaterCharge = Math.max(0, Number((document.getElementById('member-water-rate') || {}).value) || 0);
         const pin = (document.getElementById('member-pin').value || '').trim();
         const billableArea = document.getElementById('member-area').value.trim();
         const chargeBreakdown = {
@@ -13716,7 +13528,7 @@
           const nomineeName = document.getElementById('mem-nominee-name').value.trim();
           const nomineeRelation = document.getElementById('mem-nominee-rel').value.trim();
           const nomineeSharePct = document.getElementById('mem-nominee-pct').value.trim() || '100%';
-          state.members[idx] = { ...state.members[idx], id: Number(idVal), flat, name, phone, vehicle, monthlyRate, defaultWaterCharge, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct };
+          state.members[idx] = { ...state.members[idx], id: Number(idVal), flat, name, phone, vehicle, monthlyRate, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct };
             // Auto-sync owner (Tenants) and name (Maintenance) across records
             state.tenants.forEach(t => {
               if (t.flat === oldFlat || t.flat === flat) {
@@ -13743,7 +13555,7 @@
           const nomineeName = document.getElementById('mem-nominee-name').value.trim();
           const nomineeRelation = document.getElementById('mem-nominee-rel').value.trim();
           const nomineeSharePct = document.getElementById('mem-nominee-pct').value.trim() || '100%';
-          state.members.push({ id: Date.now(), flat, name, phone, vehicle, monthlyRate, defaultWaterCharge, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct });
+          state.members.push({ id: Date.now(), flat, name, phone, vehicle, monthlyRate, pin, billableArea, chargeBreakdown, certNo, regNo, shareCount, shareFrom, shareTo, certDate, nomineeName, nomineeRelation, nomineeSharePct });
           showToast('नवीन सभासद यशस्वीरित्या जोडला!');
         }
         saveState();
@@ -13816,25 +13628,6 @@
       });
 
       // Bill Modal (Admin only)
-      function syncBillModalWaterState() {
-        const moVal = (document.getElementById('bill-month') || {}).value || '';
-        const active = isWaterChargeActiveMonth(moVal);
-        const noteEl = document.getElementById('bill-water-status-note');
-        if (noteEl) {
-          noteEl.textContent = active
-            ? '💧 एप्रिल २०२७+ सक्रिय: खाली प्रत्येक फ्लॅटसाठी स्वतंत्र पाणीपट्टी रक्कम टाकू शकता.'
-            : 'ℹ️ पाणीपट्टी रकाना एप्रिल २०२७ पासून सक्रिय होईल (त्याआधीच्या महिन्यांसाठी ० राहील).';
-        }
-        document.querySelectorAll('.bill-member-water').forEach(inp => {
-          inp.disabled = !active;
-          inp.classList.toggle('opacity-40', !active);
-          inp.classList.toggle('bg-slate-100', !active);
-          if (!active) inp.value = 0;
-        });
-      }
-
-      document.getElementById('bill-month').addEventListener('change', syncBillModalWaterState);
-
       document.getElementById('btn-generate-bills').addEventListener('click', () => {
         if (!isAdmin()) return;
         const billMoSel = document.getElementById('bill-month');
@@ -13849,12 +13642,8 @@
             <td class="py-2 px-3 text-right">
               <input type="number" min="0" step="0.01" data-bill-member="${m.id}" value="${Number(m.monthlyRate) || 1616}" class="bill-member-rate w-24 px-2 py-1 rounded-lg border border-slate-300 text-right text-sm font-semibold focus:ring-2 focus:ring-teal-500 outline-none" />
             </td>
-            <td class="py-2 px-3 text-right">
-              <input type="number" min="0" step="1" data-bill-water="${m.id}" value="${Number(m.defaultWaterCharge) || 0}" class="bill-member-water w-24 px-2 py-1 rounded-lg border border-cyan-300 text-right text-sm font-bold text-cyan-900 focus:ring-2 focus:ring-cyan-500 outline-none" />
-            </td>
           </tr>
         `).join('');
-        syncBillModalWaterState();
         openModal('modal-bill');
       });
 
@@ -13863,7 +13652,6 @@
         if (!isAdmin()) return;
         const month = document.getElementById('bill-month').value.trim();
         const extraAmt = Number(document.getElementById('bill-amount').value) || 0;
-        const waterActive = isWaterChargeActiveMonth(month);
         let added = 0;
         state.members.forEach((m, i) => {
           const exists = state.maintenance.some(x => x.memberId === m.id && x.month === month);
@@ -13878,11 +13666,9 @@
             }
             const rateInput = document.querySelector(`.bill-member-rate[data-bill-member="${m.id}"]`);
             const memberAmt = rateInput ? (Number(rateInput.value) || 0) : (Number(m.monthlyRate) || 1616);
-            const waterInput = document.querySelector(`.bill-member-water[data-bill-water="${m.id}"]`);
-            const waterAmt = waterActive && waterInput ? Math.max(0, Number(waterInput.value) || 0) : 0;
             m.monthlyRate = memberAmt;
             const baseAmt = memberAmt + extraAmt;
-            const totalPay = baseAmt + waterAmt + prevBal;
+            const totalPay = baseAmt + prevBal;
             state.maintenance.push({
               id: Date.now() + i,
               memberId: m.id,
@@ -13890,7 +13676,6 @@
               name: m.name,
               month,
               amount: baseAmt,
-              waterCharge: waterAmt,
               prevBalance: prevBal,
               totalPayable: totalPay,
               paidAmount: 0,
@@ -13917,10 +13702,9 @@
         if (!item) return;
         item.month = document.getElementById('edit-maint-month').value.trim();
         item.amount = Number(document.getElementById('edit-maint-amount').value) || 0;
-        item.waterCharge = Math.max(0, Number((document.getElementById('edit-maint-water') || {}).value) || 0);
         item.prevBalance = Number(document.getElementById('edit-maint-prev').value) || 0;
         const intr = Number(item.oldInterest || 0) + Number(item.lateInterest || 0);
-        item.totalPayable = Math.round((item.prevBalance + item.amount + item.waterCharge + intr) * 100) / 100;
+        item.totalPayable = Math.round((item.prevBalance + item.amount + Number(item.waterCharge || 0) + intr) * 100) / 100;
         item.paidAmount = Number(document.getElementById('edit-maint-paid').value) || 0;
         item.balance = Math.round((item.totalPayable - item.paidAmount) * 100) / 100;
         item.paidDate = document.getElementById('edit-maint-date').value.trim();
@@ -14099,8 +13883,6 @@
             document.getElementById('member-phone').value = m.phone;
             document.getElementById('member-vehicle').value = m.vehicle;
             document.getElementById('member-rate').value = m.monthlyRate || 1557;
-            const memWaterEdit = document.getElementById('member-water-rate');
-            if (memWaterEdit) memWaterEdit.value = Number(m.defaultWaterCharge || 0);
             document.getElementById('member-pin').value = m.pin || '';
         const fNum = parseInt(m.flat, 10) || 1;
         document.getElementById('mem-cert-no').value = m.certNo || String(fNum).padStart(2, '0');
@@ -14178,8 +13960,6 @@
             document.getElementById('edit-maint-label').textContent = `${m.flat} — ${m.name}`;
             document.getElementById('edit-maint-month').value = m.month;
             document.getElementById('edit-maint-amount').value = m.amount;
-            const editWaterEl = document.getElementById('edit-maint-water');
-            if (editWaterEl) editWaterEl.value = Number(m.waterCharge || 0);
             document.getElementById('edit-maint-prev').value = m.prevBalance || 0;
             document.getElementById('edit-maint-paid').value = m.paidAmount != null ? m.paidAmount : (m.status === 'भरलेले' ? (m.totalPayable || m.amount || 0) : 0);
             document.getElementById('edit-maint-status').value = m.status;
@@ -14591,117 +14371,6 @@
       }
 
       // ================= WATER TAX, AUTO REMINDERS & MONTHLY REPORT LISTENERS =================
-      // Inline Water Charge edit in Maintenance Table (April 2027+)
-      const maintTbodyEl = document.getElementById('maint-table-body');
-      if (maintTbodyEl) {
-        maintTbodyEl.addEventListener('change', (e) => {
-          const inp = e.target.closest('.inline-water-inp');
-          if (!inp || !isAdmin()) return;
-          const id = Number(inp.dataset.inlineWaterId);
-          const item = (state.maintenance || []).find(x => x.id === id);
-          if (!item) return;
-          const newVal = Math.max(0, Number(inp.value) || 0);
-          item.waterCharge = newVal;
-          recalculateMaintenanceChain(item.flat);
-          syncMaintToTransactions();
-          saveState();
-          renderAll();
-          showToast(`फ्लॅट ${item.flat} (${item.month}) ची पाणीपट्टी ${formatINR(newVal)} अपडेट झाली!`);
-        });
-      }
-
-      // Open Monthly Water Tax Bulk Modal
-      const btnOpenMonthlyWater = document.getElementById('btn-open-monthly-water');
-      if (btnOpenMonthlyWater) {
-        btnOpenMonthlyWater.addEventListener('click', openMonthlyWaterModal);
-      }
-      const waterBulkMoSel = document.getElementById('water-bulk-month');
-      if (waterBulkMoSel) {
-        waterBulkMoSel.addEventListener('change', () => renderWaterBulkTable(waterBulkMoSel.value));
-      }
-      const waterBulkTbody = document.getElementById('water-bulk-tbody');
-      if (waterBulkTbody) {
-        waterBulkTbody.addEventListener('input', (e) => {
-          if (e.target.closest('.water-bulk-inp')) updateWaterBulkTotal();
-        });
-      }
-      const btnWaterApplyCommon = document.getElementById('btn-water-apply-common');
-      if (btnWaterApplyCommon) {
-        btnWaterApplyCommon.addEventListener('click', () => {
-          const val = Math.max(0, Number((document.getElementById('water-bulk-common') || {}).value) || 0);
-          document.querySelectorAll('.water-bulk-inp').forEach(inp => { inp.value = val; });
-          updateWaterBulkTotal();
-          showToast(`सर्व फ्लॅटसाठी पाणीपट्टी ${formatINR(val)} भरली — आता तुम्ही हवे त्या फ्लॅटची वेगळी रक्कम बदलू शकता.`);
-        });
-      }
-      const formMonthlyWater = document.getElementById('form-monthly-water');
-      if (formMonthlyWater) {
-        formMonthlyWater.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (!isAdmin()) return;
-          const month = (document.getElementById('water-bulk-month') || {}).value;
-          if (!month || !isWaterChargeActiveMonth(month)) {
-            showToast('पाणीपट्टी रकाना एप्रिल २०२७ पासूनच लागू आहे.');
-            return;
-          }
-          let updatedCount = 0;
-          let createdCount = 0;
-          document.querySelectorAll('.water-bulk-inp').forEach((inp, idx) => {
-            const flat = String(inp.dataset.waterFlat || '');
-            const waterAmt = Math.max(0, Number(inp.value) || 0);
-            const mem = (state.members || []).find(m => String(m.flat) === flat);
-            if (!mem) return;
-            let bill = (state.maintenance || []).find(x => String(x.flat) === flat && x.month === month);
-            if (!bill) {
-              const prevRecords = (state.maintenance || []).filter(x => String(x.flat) === flat);
-              let prevBal = 0;
-              if (prevRecords.length > 0) {
-                const lastRec = prevRecords[prevRecords.length - 1];
-                if (lastRec.status === 'थकीत') {
-                  prevBal = Number(lastRec.balance != null ? lastRec.balance : (lastRec.totalPayable != null ? lastRec.totalPayable : lastRec.amount)) || 0;
-                }
-              }
-              const baseAmt = Number(mem.monthlyRate) || 1616;
-              const totalPay = baseAmt + waterAmt + prevBal;
-              bill = {
-                id: Date.now() + idx,
-                memberId: mem.id,
-                flat: mem.flat,
-                name: mem.name,
-                month,
-                amount: baseAmt,
-                waterCharge: waterAmt,
-                prevBalance: prevBal,
-                totalPayable: totalPay,
-                paidAmount: 0,
-                balance: totalPay,
-                status: 'थकीत',
-                paidDate: ''
-              };
-              state.maintenance.push(bill);
-              createdCount++;
-            } else {
-              bill.waterCharge = waterAmt;
-              updatedCount++;
-            }
-          });
-          recalculateMaintenanceChain();
-          syncMaintToTransactions();
-          recordAuditEvent('मासिक पाणीपट्टी अपडेट', `${month} (${updatedCount + createdCount} फ्लॅट्स)`);
-          saveState();
-          closeModal('modal-monthly-water');
-          const mfSel = document.getElementById('maint-filter-month');
-          if (mfSel) {
-            renderAll();
-            mfSel.value = month;
-            renderMaintenance();
-          } else {
-            renderAll();
-          }
-          showToast(`${month} ची पाणीपट्टी सर्व फ्लॅटसाठी जतन झाली!`);
-        });
-      }
-
       // Auto Reminder Center tabs & copy actions
       document.querySelectorAll('.rem-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -14725,81 +14394,6 @@
           if (copyBtn) {
             copyTextVal(copyBtn.dataset.copyRemMsg || '', 'WhatsApp रिमाइंडर मेसेज');
           }
-        });
-      }
-
-      // Members Tab Water Tax month switch, bulk button & inline edit
-      const memberWaterMoSel = document.getElementById('member-water-month');
-      if (memberWaterMoSel) {
-        memberWaterMoSel.addEventListener('change', () => renderMembers());
-      }
-      const btnMemberBulkWater = document.getElementById('btn-member-open-bulk-water');
-      if (btnMemberBulkWater) {
-        btnMemberBulkWater.addEventListener('click', () => {
-          openMonthlyWaterModal();
-          const selVal = (document.getElementById('member-water-month') || {}).value;
-          const bulkSel = document.getElementById('water-bulk-month');
-          if (bulkSel && selVal && selVal !== '__default__') {
-            bulkSel.value = selVal;
-            renderWaterBulkTable(selVal);
-          }
-        });
-      }
-      const membersTbodyEl = document.getElementById('members-table-body');
-      if (membersTbodyEl) {
-        membersTbodyEl.addEventListener('change', (e) => {
-          const inp = e.target.closest('.member-water-inp');
-          if (!inp || !isAdmin()) return;
-          const flat = String(inp.dataset.memberWaterFlat || '');
-          const memId = Number(inp.dataset.memberWaterId);
-          const newVal = Math.max(0, Number(inp.value) || 0);
-          const mem = (state.members || []).find(m => m.id === memId || String(m.flat) === flat);
-          if (!mem) return;
-          const selMo = (document.getElementById('member-water-month') || {}).value || '__default__';
-          if (selMo === '__default__') {
-            mem.defaultWaterCharge = newVal;
-            saveState();
-            renderAll();
-            showToast(`फ्लॅट ${mem.flat} चा डीफॉल्ट पाणीपट्टी दर ${formatINR(newVal)} सेव्ह झाला!`);
-            return;
-          }
-          let bill = (state.maintenance || []).find(x => (String(x.flat) === String(mem.flat) || x.memberId === mem.id) && x.month === selMo);
-          if (!bill) {
-            const prevRecords = (state.maintenance || []).filter(x => String(x.flat) === String(mem.flat));
-            let prevBal = 0;
-            if (prevRecords.length > 0) {
-              const lastRec = prevRecords[prevRecords.length - 1];
-              if (lastRec.status === 'थकीत') {
-                prevBal = Number(lastRec.balance != null ? lastRec.balance : (lastRec.totalPayable != null ? lastRec.totalPayable : lastRec.amount)) || 0;
-              }
-            }
-            const baseAmt = Number(mem.monthlyRate) || 1616;
-            const totalPay = baseAmt + newVal + prevBal;
-            bill = {
-              id: Date.now(),
-              memberId: mem.id,
-              flat: mem.flat,
-              name: mem.name,
-              month: selMo,
-              amount: baseAmt,
-              waterCharge: newVal,
-              prevBalance: prevBal,
-              totalPayable: totalPay,
-              paidAmount: 0,
-              balance: totalPay,
-              status: 'थकीत',
-              paidDate: ''
-            };
-            state.maintenance.push(bill);
-          } else {
-            bill.waterCharge = newVal;
-          }
-          recalculateMaintenanceChain(mem.flat);
-          syncMaintToTransactions();
-          recordAuditEvent('सभासद टॅबमधून पाणीपट्टी अपडेट', `फ्लॅट ${mem.flat} — ${selMo}: ${formatINR(newVal)}`);
-          saveState();
-          renderAll();
-          showToast(`फ्लॅट ${mem.flat} (${selMo}) ची पाणीपट्टी ${formatINR(newVal)} बिलात अपडेट झाली!`);
         });
       }
 
