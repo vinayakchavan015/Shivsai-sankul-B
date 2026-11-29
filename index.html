@@ -154,7 +154,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
-          <button id="btn-admin-notif-bell" type="button" class="admin-only hidden relative text-xs bg-rose-500/95 hover:bg-rose-400 text-white px-3 py-1.5 rounded-lg font-bold transition items-center gap-1.5 border border-rose-200/40 shadow-xs" title="भाडेकरार १५-दिवस अलर्ट व ॲडमिन नोटिफिकेशन">
+          <button id="btn-admin-notif-bell" type="button" class="admin-only hidden relative text-xs bg-rose-500/95 hover:bg-rose-400 text-white px-3 py-1.5 rounded-lg font-bold transition items-center gap-1.5 border border-rose-200/40 shadow-xs" title="भाडेकरार १५-दिवस अलर्ट व >₹३,००० देखभाल थकबाकी नोटिफिकेशन">
             <span>🔔 नोटिफिकेशन</span>
             <span id="admin-notif-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-rose-700 leading-none">0</span>
           </button>
@@ -195,7 +195,8 @@
         </button>
         <button data-tab="maintenance" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          देखभाल शुल्क
+          <span>देखभाल शुल्क</span>
+          <span id="maint-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none" title="₹३,००० पेक्षा जास्त थकबाकी असलेले फ्लॅट">0</span>
         </button>
         <button data-tab="notices" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
@@ -241,8 +242,8 @@
         <div class="flex items-start gap-3">
           <span class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center text-base font-extrabold shrink-0 shadow-xs">🔔</span>
           <div>
-            <div class="text-xs sm:text-sm font-extrabold text-rose-950">तातडीचे भाडेकरार नोटिफिकेशन (१५ दिवस पूर्वसूचना / मुदत संपली)</div>
-            <div id="dash-agreement-notif-text" class="text-xs text-rose-900 mt-0.5 font-medium"></div>
+            <div class="text-xs sm:text-sm font-extrabold text-rose-950">तातडीचे ॲडमिन नोटिफिकेशन (भाडेकरार अलर्ट व &gt;₹३,००० देखभाल थकबाकी)</div>
+            <div id="dash-agreement-notif-text" class="text-xs text-rose-900 mt-0.5 font-medium space-y-0.5"></div>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
@@ -2364,17 +2365,23 @@
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] flex flex-col">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🔔 ॲडमिन नोटिफिकेशन केंद्र (भाडेकरार १५-दिवस अलर्ट)</h3>
-          <p class="text-xs text-slate-500 mt-0.5">मुदत संपलेले व पुढील १५ दिवसांत संपणारे भाडेकरार आपोआप येथे दिसतात — थेट इंटिमेशन PDF डाउनलोड करा व पर्सनल/ग्रुप WhatsApp पाठवा.</p>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🔔 ॲडमिन नोटिफिकेशन केंद्र (भाडेकरार व &gt;₹३,००० थकबाकी अलर्ट)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">मुदत संपलेले/१५ दिवसांत संपणारे भाडेकरार तसेच ₹३,००० पेक्षा जास्त देखभाल शुल्क थकीत सभासद येथे दिसतात — थेट इंटिमेशन PDF व पर्सनल/ग्रुप WhatsApp पाठवा.</p>
         </div>
         <button data-close="modal-admin-notifications" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 py-3 border-b border-slate-100">
+      <div class="flex flex-wrap items-center gap-1.5 pt-3">
+        <button type="button" data-notif-filter="all" class="notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition">सर्व अलर्ट (<span id="notif-cnt-all">0</span>)</button>
+        <button type="button" data-notif-filter="dues3000" class="notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition">💸 देखभाल &gt;₹३,००० (<span id="notif-cnt-dues3000">0</span>)</button>
+        <button type="button" data-notif-filter="tenants" class="notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition">📋 भाडेकरार १५-दिवस (<span id="notif-cnt-tenants">0</span>)</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-slate-100">
         <span id="notif-modal-summary" class="text-xs font-bold text-rose-800"></span>
         <div class="flex flex-wrap items-center gap-2">
           <button id="btn-notif-send-all-group" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
-            📢 सर्व तातडीचे अलर्ट्स ग्रुपवर पाठवा
+            📢 सर्व अलर्ट्स ग्रुपवर पाठवा
           </button>
           <button id="btn-notif-enable-browser" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             📲 फोन नोटिफिकेशन
@@ -2391,8 +2398,8 @@
     <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[94vh] flex flex-col">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-200 no-print">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📄 भाडेकरार मुदत इंटिमेशन लेटर (१५ दिवस पूर्वसूचना)</h3>
-          <p class="text-xs text-slate-500">मराठी किंवा इंग्लिश भाषेत अधिकृत PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा</p>
+          <h3 id="intimation-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">📄 भाडेकरार मुदत इंटिमेशन लेटर (१५ दिवस पूर्वसूचना)</h3>
+          <p id="intimation-modal-subtitle" class="text-xs text-slate-500">मराठी किंवा इंग्लिश भाषेत अधिकृत PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btn-int-lang-mr" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition">मराठी</button>
@@ -9451,18 +9458,26 @@
           const recCellHtml = recNos.length
             ? recNos.map(rn => `<span class="inline-block px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-mono font-bold">${escapeHtml(rn)}</span>`).join(' ')
             : '<span class="text-xs text-slate-400">—</span>';
+          const rowPayable = Number(m.totalPayable != null ? m.totalPayable : m.amount) || 0;
+          const rowPaid = Number(m.paidAmount != null ? m.paidAmount : (m.status === 'भरलेले' ? rowPayable : 0)) || 0;
+          const rowBal = m.balance != null ? Number(m.balance) : (rowPayable - rowPaid);
+          const isOver3000 = m.status === 'थकीत' && rowBal > 3000;
+          const memRow = (state.members || []).find(x => String(x.flat) === String(m.flat));
+          const duesIntDate = m.duesIntimationSentDate || (memRow && memRow.duesIntimationSentDate) || '';
           return `
-          <tr class="hover:bg-slate-50/80 transition">
+          <tr class="hover:bg-slate-50/80 transition ${isOver3000 ? 'bg-rose-50/40' : ''}">
             <td class="py-3 px-3 font-bold text-slate-900">${escapeHtml(m.flat)}</td>
             <td class="py-3 px-3 text-slate-800">${escapeHtml(m.name)}</td>
             <td class="py-3 px-3 text-slate-600 whitespace-nowrap">${escapeHtml(m.month)}</td>
             <td class="py-3 px-3 font-medium text-slate-800">${formatINR(m.amount)}</td>
             <td class="py-3 px-3 font-medium ${Number(m.prevBalance || 0) > 0 ? 'text-rose-600' : 'text-slate-400'}">${formatINR(m.prevBalance || 0)}</td>
-            <td class="py-3 px-3 font-bold text-slate-900">${formatINR(m.totalPayable != null ? m.totalPayable : m.amount)}</td>
+            <td class="py-3 px-3 font-bold text-slate-900">${formatINR(rowPayable)}</td>
             <td class="py-3 px-3">
               <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${m.status === 'भरलेले' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">
                 ${escapeHtml(m.status)}
               </span>
+              ${isOver3000 ? `<div class="text-[10px] font-bold text-rose-700 mt-0.5">🔴 &gt;₹३,००० (${formatINR(rowBal)})</div>` : ''}
+              ${isOver3000 && duesIntDate ? `<div class="text-[10px] font-bold text-emerald-700">✅ इंटिमेशन: ${escapeHtml(duesIntDate)}</div>` : ''}
             </td>
             <td class="py-3 px-3 whitespace-nowrap">
               ${m.status === 'भरलेले'
@@ -9473,6 +9488,7 @@
             <td class="py-3 px-3 whitespace-nowrap">${recCellHtml}</td>
             <td class="py-3 px-3 text-right whitespace-nowrap space-x-1.5">
               ${`<button data-receipt-id="${m.id}" class="receipt-btn bg-slate-100 hover:bg-slate-200 text-slate-800 px-2.5 py-1 rounded-lg text-xs font-semibold">बिल / पावती</button>`}
+              ${isAdmin() && isOver3000 ? `<button data-intimation-dues-flat="${escapeHtml(m.flat)}" data-intimation-dues-id="${m.id}" class="open-dues-intimation-btn bg-rose-600 hover:bg-rose-700 text-white px-2.5 py-1 rounded-lg text-xs font-bold shadow-xs">📄 इंटिमेशन PDF</button>` : ''}
               ${isAdmin()
                 ? (m.status === 'थकीत'
                   ? `<button data-pay-id="${m.id}" class="pay-maint-btn bg-teal-700 hover:bg-teal-800 text-white px-2.5 py-1 rounded-lg text-xs font-semibold">रक्कम भरा</button>`
@@ -11416,9 +11432,18 @@
       });
       return Object.values(latest)
         .map(m => {
-          const bal = Number(m.balance != null ? m.balance : (m.totalPayable != null ? m.totalPayable : m.amount)) || 0;
+          const payableAmt = Number(m.totalPayable != null ? m.totalPayable : m.amount) || 0;
+          const paidAmt = Number(m.paidAmount != null ? m.paidAmount : (m.status === 'भरलेले' ? payableAmt : 0)) || 0;
+          const bal = Number(m.balance != null ? m.balance : (payableAmt - paidAmt)) || 0;
           const mem = (state.members || []).find(x => String(x.flat) === String(m.flat));
-          return { ...m, currentBalance: bal, phone: (mem && mem.phone) || '' };
+          return {
+            ...m,
+            payableAmt,
+            paidAmt,
+            currentBalance: bal,
+            phone: (mem && mem.phone) || '',
+            duesIntimationSentDate: m.duesIntimationSentDate || (mem && mem.duesIntimationSentDate) || ''
+          };
         })
         .filter(m => m.currentBalance > 0)
         .sort((a, b) => b.currentBalance - a.currentBalance);
@@ -11526,17 +11551,25 @@
       if (duesEl) {
         duesEl.innerHTML = pendingDues.length
           ? pendingDues.map(d => {
-            const waText = `नमस्कार ${d.name} (फ्लॅट ${d.flat}),\nशिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि. कडून स्मरणपत्र:\nतुमचे ${d.month} चे देखभाल/पाणीपट्टी शुल्क ${formatINR(d.currentBalance)} थकीत आहे. कृपया लवकरात लवकर भरणा करून सहकार्य करावे.${bankAcc}\n— कार्यकारिणी समिती`;
+            const isOver3000 = Number(d.currentBalance || 0) > 3000;
+            const waText = isOver3000
+              ? buildMaintDuesIntimationMessage(d, 'mr', false)
+              : `नमस्कार ${d.name} (फ्लॅट ${d.flat}),\nशिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि. कडून स्मरणपत्र:\nतुमचे ${d.month} चे देखभाल शुल्क ${formatINR(d.currentBalance)} थकीत आहे. कृपया लवकरात लवकर भरणा करून सहकार्य करावे.${bankAcc}\n— कार्यकारिणी समिती`;
+            const waGroupText = isOver3000 ? buildMaintDuesIntimationMessage(d, 'mr', true) : waText;
             const waUrl = buildWhatsAppUrl(d.phone, waText);
-            const waGroupUrl = buildWhatsAppGroupUrl(waText);
+            const waGroupUrl = buildWhatsAppGroupUrl(waGroupText);
             return `
-              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+              <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl ${isOver3000 ? 'bg-rose-50 border-2 border-rose-300' : 'bg-rose-50/70 border border-rose-200'}">
                 <div>
-                  <div class="text-xs sm:text-sm font-bold text-slate-900">फ्लॅट ${escapeHtml(d.flat)} — ${escapeHtml(d.name)}</div>
-                  <div class="text-[11px] text-slate-600">${escapeHtml(d.month)}${Number(d.waterCharge || 0) > 0 ? ` (पाणीपट्टी: ${formatINR(d.waterCharge)})` : ''}${d.phone ? ` • 📞 ${escapeHtml(d.phone)}` : ' • (मोबाइल नंबर नाही)'}</div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs sm:text-sm font-bold text-slate-900">फ्लॅट ${escapeHtml(d.flat)} — ${escapeHtml(d.name)}</span>
+                    ${isOver3000 ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-600 text-white">🔴 &gt;₹३,००० इंटिमेशन</span>' : ''}
+                  </div>
+                  <div class="text-[11px] text-slate-600">${escapeHtml(d.month)}${d.phone ? ` • 📞 ${escapeHtml(d.phone)}` : ' • (मोबाइल नंबर नाही)'}${d.duesIntimationSentDate ? ` • <span class="font-bold text-emerald-700">✅ इंटिमेशन पाठवले (${escapeHtml(d.duesIntimationSentDate)})</span>` : ''}</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <span class="text-sm font-extrabold text-rose-700 mr-1">${formatINR(d.currentBalance)}</span>
+                  ${isOver3000 ? `<button type="button" data-intimation-dues-flat="${escapeHtml(d.flat)}" data-intimation-dues-id="${d.id}" class="open-dues-intimation-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">📄 इंटिमेशन PDF</button>` : ''}
                   ${waUrl
                     ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="सभासदाला वैयक्तिक WhatsApp पाठवा">💬 पर्सनल</a>`
                     : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 कॉपी</button>`}
@@ -11785,13 +11818,145 @@
       openModal('modal-monthly-report');
     }
 
-    // ================= 15-DAY INTIMATION LETTER (PDF + WHATSAPP) & ADMIN NOTIFICATIONS =================
+    // ================= 15-DAY AGREEMENT & >₹3,000 MAINTENANCE DUES INTIMATION LETTER (PDF + WHATSAPP) & ADMIN NOTIFICATIONS =================
+    const MAINT_INTIMATION_THRESHOLD = 3000;
+    let activeIntimationMode = 'tenant'; // 'tenant' | 'dues'
     let activeIntimationTenantId = null;
+    let activeIntimationDuesFlat = null;
+    let activeIntimationDuesBillId = null;
     let activeIntimationLang = 'mr';
+    let activeAdminNotifFilter = 'all'; // 'all' | 'dues3000' | 'tenants'
     let adminAgreementNotifToasted = false;
 
     function getUrgent15DayTenantAlerts() {
       return getTenantReminderItems().filter(t => t.urgent15);
+    }
+
+    function getOver3000MaintenanceAlerts() {
+      return getLatestPendingBillsByFlat().filter(d => Number(d.currentBalance || 0) > MAINT_INTIMATION_THRESHOLD);
+    }
+
+    function getSocietyBankSnippet(lang) {
+      const b = state.bankDetails || (typeof DEFAULT_DATA !== 'undefined' && DEFAULT_DATA.bankDetails) || {};
+      if (!b.accountNumber) return '';
+      if (lang === 'en') {
+        return `\n🏦 Bank: ${b.bankName || ''}${b.branch ? ' (' + b.branch + ')' : ''}\nA/C Name: ${b.accountName || ''}\nA/C No.: ${b.accountNumber} | IFSC: ${b.ifscCode || ''}`;
+      }
+      return `\n🏦 बँक: ${b.bankName || ''}${b.branch ? ' (' + b.branch + ')' : ''}\nखाते नाव: ${b.accountName || ''}\nखाते क्र.: ${b.accountNumber} | IFSC: ${b.ifscCode || ''}`;
+    }
+
+    function getMaintDuesRecordForIntimation(flat, billId) {
+      const allPending = getLatestPendingBillsByFlat();
+      let rec = null;
+      if (billId != null) {
+        const rawBill = (state.maintenance || []).find(m => m.id === Number(billId));
+        if (rawBill) {
+          const payableAmt = Number(rawBill.totalPayable != null ? rawBill.totalPayable : rawBill.amount) || 0;
+          const paidAmt = Number(rawBill.paidAmount != null ? rawBill.paidAmount : (rawBill.status === 'भरलेले' ? payableAmt : 0)) || 0;
+          const bal = Number(rawBill.balance != null ? rawBill.balance : (payableAmt - paidAmt)) || 0;
+          const mem = (state.members || []).find(x => String(x.flat) === String(rawBill.flat));
+          rec = {
+            ...rawBill,
+            payableAmt,
+            paidAmt,
+            currentBalance: bal,
+            phone: (mem && mem.phone) || '',
+            duesIntimationSentDate: rawBill.duesIntimationSentDate || (mem && mem.duesIntimationSentDate) || ''
+          };
+        }
+      }
+      if (!rec && flat != null) {
+        rec = allPending.find(x => String(x.flat) === String(flat)) || null;
+      }
+      return rec;
+    }
+
+    function buildMaintDuesIntimationMessage(d, lang, forGroup) {
+      const bankTxt = getSocietyBankSnippet(lang);
+      const amtTxt = formatINR(d.currentBalance || 0);
+      if (lang === 'en') {
+        if (forGroup) {
+          return [
+            "🏢 *SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.*",
+            '📢 *Maintenance Dues Overdue Intimation (Above ₹3,000)*',
+            '',
+            `• Flat No.: *B/${d.flat}* — ${d.name || 'Member'}`,
+            `• Bill Month: ${d.month || '—'}`,
+            `• Total Pending Dues: *${amtTxt}*`,
+            bankTxt ? bankTxt.trim() : '',
+            '',
+            'Kindly clear the overdue maintenance amount within 7 days to avoid late penalty/interest under Society Bye-laws and share payment receipt/UTR with the Managing Committee.',
+            '— Hon. Secretary / Treasurer'
+          ].filter(Boolean).join('\n');
+        }
+        return [
+          `Dear ${d.name || 'Member'} (Flat No. B/${d.flat}),`,
+          '',
+          "🏢 *SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.*",
+          '*Subject: Official Intimation Letter — Pending Maintenance Dues Above ₹3,000*',
+          '',
+          `As per Society billing records up to *${d.month || 'current month'}*, your pending maintenance dues have exceeded ₹3,000 and currently stand at *${amtTxt}*.`,
+          `• Current Month Charge: ${formatINR(d.amount || 0)}`,
+          `• Previous Arrears: ${formatINR(d.prevBalance || 0)}`,
+          ...(Number(d.paidAmt || 0) > 0 ? [`• Amount Paid: ${formatINR(d.paidAmt)}`] : []),
+          `• *Total Balance Payable: ${amtTxt}*`,
+          bankTxt ? bankTxt.trim() : '',
+          '',
+          'You are kindly requested to clear the pending maintenance dues within 7 days and share the payment screenshot/UTR number for Auto Receipt generation.',
+          '— Hon. Secretary / Treasurer (Managing Committee)'
+        ].filter(Boolean).join('\n');
+      }
+
+      if (forGroup) {
+        return [
+          '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+          '📢 *देखभाल शुल्क थकबाकी पूर्वसूचना (₹३,००० पेक्षा जास्त थकबाकी)*',
+          '',
+          `• फ्लॅट क्र.: *B/${d.flat}* — ${d.name || 'सभासद'}`,
+          `• बिल महिना: ${d.month || '—'}`,
+          `• एकूण थकीत देखभाल शुल्क: *${amtTxt}*`,
+          bankTxt ? bankTxt.trim() : '',
+          '',
+          'कृपया ७ दिवसांच्या आत थकीत देखभाल शुल्काचा भरणा करून पेमेंट स्क्रीनशॉट / UTR क्रमांक सोसायटीकडे पाठवून सहकार्य करावे.',
+          '— मानद सचिव / खजिनदार'
+        ].filter(Boolean).join('\n');
+      }
+
+      return [
+        `नमस्कार ${d.name || 'सभासद'} (फ्लॅट क्र. B/${d.flat}),`,
+        '',
+        '🏢 *शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड*',
+        '*विषय: ₹३,००० पेक्षा जास्त थकीत देखभाल शुल्काबाबत पूर्वसूचना (Intimation Letter)*',
+        '',
+        `सोसायटीच्या दप्तरी नोंदीनुसार (${d.month || 'चालू महिना'} अखेर) आपल्या फ्लॅट क्र. B/${d.flat} चे देखभाल शुल्क ₹३,००० च्या वर गेले असून एकूण *${amtTxt}* थकीत आहे.`,
+        `• चालू महिन्याचे देखभाल शुल्क: ${formatINR(d.amount || 0)}`,
+        `• मागील थकबाकी: ${formatINR(d.prevBalance || 0)}`,
+        ...(Number(d.paidAmt || 0) > 0 ? [`• जमा रक्कम: ${formatINR(d.paidAmt)}`] : []),
+        `• *एकूण भरायची शिल्लक रक्कम: ${amtTxt}*`,
+        bankTxt ? bankTxt.trim() : '',
+        '',
+        'तरी कृपया पुढील ७ दिवसांच्या आत संपूर्ण थकबाकीचा भरणा करून पेमेंट पावती/UTR तपशील सोसायटीकडे जमा करावा, जेणेकरून विलंब शुल्क/व्याज टाळता येईल व ऑटो पावती देता येईल.',
+        '— मानद सचिव / खजिनदार (कार्यकारिणी समिती)'
+      ].filter(Boolean).join('\n');
+    }
+
+    function buildOver3000DuesGroupSummaryMessage() {
+      const list = getOver3000MaintenanceAlerts();
+      if (!list.length) return '';
+      const totalAmt = list.reduce((s, x) => s + Number(x.currentBalance || 0), 0);
+      const bankTxt = getSocietyBankSnippet('mr');
+      return [
+        '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+        '🚨 *देखभाल शुल्क थकबाकी इंटिमेशन यादी (₹३,००० पेक्षा जास्त थकबाकी)*',
+        '',
+        ...list.map((d, i) => `${i + 1}. फ्लॅट *B/${d.flat}* — ${d.name} : *${formatINR(d.currentBalance)}* (${d.month})`),
+        '',
+        `💰 एकूण थकीत रक्कम (${list.length} फ्लॅट): *${formatINR(totalAmt)}*`,
+        bankTxt ? bankTxt.trim() : '',
+        '',
+        'कृपया संबंधित सभासदांनी पुढील ७ दिवसांच्या आत थकीत देखभाल शुल्काचा भरणा करून सहकार्य करावे.',
+        '— मानद सचिव / कार्यकारिणी समिती'
+      ].filter(Boolean).join('\n');
     }
 
     function buildTenantIntimationMessage(t, lang, forGroup) {
@@ -11870,7 +12035,188 @@
       ].join('\n');
     }
 
+    function renderMaintDuesIntimationLetterContent() {
+      const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
+      const area = document.getElementById('intimation-letter-print-area');
+      if (!d || !area) return;
+
+      const titleEl = document.getElementById('intimation-modal-title');
+      const subEl = document.getElementById('intimation-modal-subtitle');
+      if (titleEl) titleEl.textContent = '📄 देखभाल शुल्क थकबाकी इंटिमेशन लेटर (>₹३,००० थकबाकी नोटीस)';
+      if (subEl) subEl.textContent = 'मराठी किंवा इंग्लिश भाषेत अधिकृत थकबाकी पत्र PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा';
+
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const fy = getFinancialYearTag(todayISO);
+      const refNo = `SSB/MAINT-INT/${fy}/${String(d.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
+      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const b = state.bankDetails || (typeof DEFAULT_DATA !== 'undefined' && DEFAULT_DATA.bankDetails) || {};
+
+      const btnMr = document.getElementById('btn-int-lang-mr');
+      const btnEn = document.getElementById('btn-int-lang-en');
+      if (btnMr && btnEn) {
+        btnMr.className = activeIntimationLang === 'mr'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btnEn.className = activeIntimationLang === 'en'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      }
+
+      if (activeIntimationLang === 'en') {
+        area.innerHTML = `
+          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h2>
+            <p class="text-xs font-medium text-slate-700">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</p>
+            <p class="text-xs text-slate-600">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</p>
+          </div>
+          <div class="flex justify-between text-xs font-semibold mb-4">
+            <span>Ref. No.: ${escapeHtml(refNo)}</span>
+            <span>Date: ${escapeHtml(todayDispEn)}</span>
+          </div>
+          <div class="text-center mb-4">
+            <span class="inline-block px-4 py-1 border-2 border-rose-800 text-rose-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+              INTIMATION NOTICE — PENDING MAINTENANCE DUES (ABOVE ₹3,000)
+            </span>
+          </div>
+          <div class="mb-4 text-xs sm:text-sm">
+            <p class="font-bold">To,</p>
+            <p class="font-bold">Shri / Smt. ${escapeHtml(d.name || 'Flat Owner')}</p>
+            <p>Flat No. <strong>B/${escapeHtml(d.flat)}</strong>, Shiv Sai Sankul 'B' Wing</p>
+          </div>
+          <p class="font-bold underline mb-3 text-xs sm:text-sm">Subject: Official Intimation for Payment of Overdue Society Maintenance Dues Exceeding ₹3,000 (Flat B/${escapeHtml(d.flat)})</p>
+          <p class="mb-3 text-xs sm:text-sm">Dear Member,</p>
+          <p class="mb-3 text-xs sm:text-sm">
+            As per Society accounts up to <strong>${escapeHtml(d.month || 'current billing month')}</strong>, the outstanding maintenance dues against your flat <strong>B/${escapeHtml(d.flat)}</strong> have crossed the ₹3,000 threshold and currently stand at <strong class="text-rose-700">${escapeHtml(formatINR(d.currentBalance))}</strong>.
+          </p>
+          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
+            <tbody>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-48">Flat No. / Member Name</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(d.flat)} — ${escapeHtml(d.name || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Latest Bill Month</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(d.month || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Current Month Maintenance</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(formatINR(d.amount || 0))}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Previous Arrears</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-rose-700">${escapeHtml(formatINR(d.prevBalance || 0))}</td></tr>
+              ${Number(d.paidAmt || 0) > 0 ? `<tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Amount Already Paid</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-emerald-700">- ${escapeHtml(formatINR(d.paidAmt))}</td></tr>` : ''}
+              <tr class="bg-rose-50"><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-rose-900">Total Pending Maintenance Dues</td><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-sm text-rose-800">${escapeHtml(formatINR(d.currentBalance))}</td></tr>
+            </tbody>
+          </table>
+          ${b.accountNumber ? `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs mb-4">
+            <p class="font-bold text-slate-900 mb-1">Society Bank Details for Online Payment (NEFT / IMPS / UPI):</p>
+            <p><strong>Bank:</strong> ${escapeHtml(b.bankName || '')} ${b.branch ? '(' + escapeHtml(b.branch) + ')' : ''}</p>
+            <p><strong>Account Name:</strong> ${escapeHtml(b.accountName || '')}</p>
+            <p><strong>A/C No.:</strong> <span class="font-mono font-bold">${escapeHtml(b.accountNumber)}</span> &nbsp;|&nbsp; <strong>IFSC:</strong> <span class="font-mono font-bold">${escapeHtml(b.ifscCode || '')}</span></p>
+          </div>` : ''}
+          <p class="mb-2 text-xs sm:text-sm font-semibold">Kindly note the following:</p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
+            <li>Please clear the total pending dues of <strong>${escapeHtml(formatINR(d.currentBalance))}</strong> within <strong>7 days</strong> from receipt of this intimation.</li>
+            <li>Kindly share the online transaction screenshot / UTR number with the Society Office for immediate Auto Receipt generation.</li>
+            <li>Timely payment avoids late interest / recovery action under Maharashtra Co-operative Societies Bye-laws and ensures smooth society operations (water, lift, security &amp; cleaning).</li>
+          </ol>
+          <p class="text-xs sm:text-sm mb-6">If you have already paid, please ignore this notice and share your receipt details for reconciliation.</p>
+          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] text-slate-500">Issued via Society Portal</p>
+              ${d.duesIntimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">Intimation Logged: ${escapeHtml(d.duesIntimationSentDate)}</p>` : ''}
+            </div>
+            <div class="text-right font-bold">
+              <p>For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</p>
+              <p class="mt-8">Hon. Secretary / Treasurer</p>
+              <p class="text-xs font-normal text-slate-600">(Managing Committee)</p>
+            </div>
+          </div>`;
+      } else {
+        area.innerHTML = `
+          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</h2>
+            <p class="text-xs font-medium text-slate-700">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</p>
+            <p class="text-xs text-slate-600">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</p>
+          </div>
+          <div class="flex justify-between text-xs font-semibold mb-4">
+            <span>संदर्भ क्र.: ${escapeHtml(refNo)}</span>
+            <span>दिनांक: ${escapeHtml(todayDispMr)}</span>
+          </div>
+          <div class="text-center mb-4">
+            <span class="inline-block px-4 py-1 border-2 border-rose-800 text-rose-900 font-extrabold text-xs sm:text-sm">
+              देखभाल शुल्क थकबाकी पूर्वसूचना पत्र (MAINTENANCE DUES INTIMATION LETTER)
+            </span>
+          </div>
+          <div class="mb-4 text-xs sm:text-sm">
+            <p class="font-bold">प्रति,</p>
+            <p class="font-bold">श्री. / सौ. ${escapeHtml(d.name || 'सभासद')}</p>
+            <p>फ्लॅट क्र. <strong>B/${escapeHtml(d.flat)}</strong>, शिवसाई संकुल बी विंग</p>
+          </div>
+          <p class="font-bold underline mb-3 text-xs sm:text-sm">विषय: फ्लॅट क्र. B/${escapeHtml(d.flat)} चे ₹३,००० पेक्षा जास्त थकीत देखभाल शुल्क भरण्याबाबत पूर्वसूचना पत्र.</p>
+          <p class="mb-3 text-xs sm:text-sm">महोदय / महोदया,</p>
+          <p class="mb-3 text-xs sm:text-sm">
+            सोसायटीच्या दप्तरी नोंदीनुसार (<strong>${escapeHtml(d.month || 'चालू महिना')}</strong> अखेर) आपल्या फ्लॅट क्र. <strong>B/${escapeHtml(d.flat)}</strong> चे देखभाल शुल्क ₹३,००० मर्यादेपेक्षा जास्त थकीत असून आज रोजी एकूण <strong class="text-rose-700">${escapeHtml(formatINR(d.currentBalance))}</strong> भरणे बाकी आहे.
+          </p>
+          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
+            <tbody>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-48">फ्लॅट क्र. व सभासदाचे नाव</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(d.flat)} — ${escapeHtml(d.name || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">अद्ययावत बिल महिना</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(d.month || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">चालू महिन्याचे देखभाल शुल्क</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(formatINR(d.amount || 0))}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">मागील थकबाकी</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-rose-700">${escapeHtml(formatINR(d.prevBalance || 0))}</td></tr>
+              ${Number(d.paidAmt || 0) > 0 ? `<tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">जमा केलेली रक्कम</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-emerald-700">- ${escapeHtml(formatINR(d.paidAmt))}</td></tr>` : ''}
+              <tr class="bg-rose-50"><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-rose-900">एकूण थकीत देखभाल शुल्क</td><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-sm text-rose-800">${escapeHtml(formatINR(d.currentBalance))}</td></tr>
+            </tbody>
+          </table>
+          ${b.accountNumber ? `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs mb-4">
+            <p class="font-bold text-slate-900 mb-1">ऑनलाइन भरणा करण्यासाठी सोसायटी बँक खाते तपशील (NEFT / IMPS / UPI):</p>
+            <p><strong>बँक:</strong> ${escapeHtml(b.bankName || '')} ${b.branch ? '(' + escapeHtml(b.branch) + ')' : ''}</p>
+            <p><strong>खाते नाव:</strong> ${escapeHtml(b.accountName || '')}</p>
+            <p><strong>खाते क्र.:</strong> <span class="font-mono font-bold">${escapeHtml(b.accountNumber)}</span> &nbsp;|&nbsp; <strong>IFSC:</strong> <span class="font-mono font-bold">${escapeHtml(b.ifscCode || '')}</span></p>
+          </div>` : ''}
+          <p class="mb-2 text-xs sm:text-sm font-semibold">तरी कृपया खालील बाबींची नोंद घेऊन सहकार्य करावे:</p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
+            <li>सदर पत्र मिळाल्यापासून <strong>७ दिवसांच्या आत</strong> एकूण थकीत रक्कम <strong>${escapeHtml(formatINR(d.currentBalance))}</strong> सोसायटीकडे जमा करावी.</li>
+            <li>ऑनलाइन पेमेंट केल्यास त्याचा स्क्रीनशॉट व UTR क्रमांक सोसायटीकडे पाठवावा, जेणेकरून तात्काळ ऑटो पावती दिली जाईल.</li>
+            <li>सोसायटीचे दैनंदिन कामकाज (पाणी, लिफ्ट, स्वच्छता व सुरक्षा) सुरळीत चालण्यासाठी व महाराष्ट्र सहकारी संस्था उपविधीनुसार विलंब व्याज/कारवाई टाळण्यासाठी वेळेवर भरणा आवश्यक आहे.</li>
+          </ol>
+          <p class="text-xs sm:text-sm mb-6">आपण सदर रक्कम यापूर्वीच भरली असल्यास कृपया ही सूचना दुर्लक्षित करून पावतीची प्रत सोसायटी कार्यालयात दाखवावी.</p>
+          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] text-slate-500">सोसायटी डिजिटल पोर्टलद्वारे जारी</p>
+              ${d.duesIntimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">✅ इंटिमेशन नोंद: ${escapeHtml(d.duesIntimationSentDate)}</p>` : ''}
+            </div>
+            <div class="text-right font-bold">
+              <p>शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</p>
+              <p class="mt-8">मानद सचिव / खजिनदार</p>
+              <p class="text-xs font-normal text-slate-600">(कार्यकारिणी समिती)</p>
+            </div>
+          </div>`;
+      }
+
+      const personalMsg = buildMaintDuesIntimationMessage(d, activeIntimationLang, false);
+      const groupMsg = buildMaintDuesIntimationMessage(d, activeIntimationLang, true);
+      const personalUrl = buildWhatsAppUrl(d.phone, personalMsg);
+      const lnkPers = document.getElementById('lnk-int-wa-personal');
+      const lnkGrp = document.getElementById('lnk-int-wa-group');
+      if (lnkPers) {
+        if (personalUrl) {
+          lnkPers.href = personalUrl;
+          lnkPers.classList.remove('opacity-50', 'pointer-events-none');
+          lnkPers.title = `सभासद (${d.phone}) यांना वैयक्तिक WhatsApp पाठवा`;
+        } else {
+          lnkPers.href = buildWhatsAppGroupUrl(personalMsg);
+          lnkPers.classList.remove('opacity-50', 'pointer-events-none');
+          lnkPers.title = 'मोबाइल नंबर सेव्ह नाही — WhatsApp मध्ये संपर्क निवडून पाठवा';
+        }
+      }
+      if (lnkGrp) {
+        lnkGrp.href = buildWhatsAppGroupUrl(groupMsg);
+      }
+    }
+
     function renderIntimationLetterContent() {
+      if (activeIntimationMode === 'dues') {
+        renderMaintDuesIntimationLetterContent();
+        return;
+      }
+      const titleEl = document.getElementById('intimation-modal-title');
+      const subEl = document.getElementById('intimation-modal-subtitle');
+      if (titleEl) titleEl.textContent = '📄 भाडेकरार मुदत इंटिमेशन लेटर (१५ दिवस पूर्वसूचना)';
+      if (subEl) subEl.textContent = 'मराठी किंवा इंग्लिश भाषेत अधिकृत PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा';
       const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
       const area = document.getElementById('intimation-letter-print-area');
       if (!t || !area) return;
@@ -12035,7 +12381,18 @@
 
     function openIntimationLetterModal(tenantId, lang) {
       if (!isAdmin()) return;
+      activeIntimationMode = 'tenant';
       activeIntimationTenantId = Number(tenantId);
+      if (lang) activeIntimationLang = lang;
+      renderIntimationLetterContent();
+      openModal('modal-intimation-letter');
+    }
+
+    function openMaintenanceIntimationModal(flat, billId, lang) {
+      if (!isAdmin()) return;
+      activeIntimationMode = 'dues';
+      activeIntimationDuesFlat = String(flat || '');
+      activeIntimationDuesBillId = billId != null && billId !== '' ? Number(billId) : null;
       if (lang) activeIntimationLang = lang;
       renderIntimationLetterContent();
       openModal('modal-intimation-letter');
@@ -12050,9 +12407,26 @@
       recordAuditEvent('भाडेकरार इंटिमेशन पाठवले', `फ्लॅट ${t.flat} — ${t.name} (अंतिम तारीख: ${t.toDate || '—'})`);
       saveState();
       renderAll();
-      if (activeIntimationTenantId === t.id) renderIntimationLetterContent();
+      if (activeIntimationMode === 'tenant' && activeIntimationTenantId === t.id) renderIntimationLetterContent();
       renderAdminNotificationsModal();
-      showToast(`फ्लॅट ${t.flat} चे इंटिमेशन पाठवले म्हणून नोंदवले!`);
+      showToast(`फ्लॅट ${t.flat} चे भाडेकरार इंटिमेशन पाठवले म्हणून नोंदवले!`);
+    }
+
+    function markMaintDuesIntimationSent(flat, billId) {
+      if (!isAdmin()) return;
+      const rec = getMaintDuesRecordForIntimation(flat, billId);
+      if (!rec) return;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const rawBill = (state.maintenance || []).find(m => m.id === Number(rec.id));
+      if (rawBill) rawBill.duesIntimationSentDate = todayISO;
+      const mem = (state.members || []).find(m => String(m.flat) === String(rec.flat));
+      if (mem) mem.duesIntimationSentDate = todayISO;
+      recordAuditEvent('देखभाल थकबाकी इंटिमेशन पाठवले', `फ्लॅट ${rec.flat} — ${rec.name} (थकबाकी: ${formatINR(rec.currentBalance)})`);
+      saveState();
+      renderAll();
+      if (activeIntimationMode === 'dues' && String(activeIntimationDuesFlat) === String(rec.flat)) renderIntimationLetterContent();
+      renderAdminNotificationsModal();
+      showToast(`फ्लॅट ${rec.flat} चे देखभाल थकबाकी इंटिमेशन पाठवले म्हणून नोंदवले!`);
     }
 
     function renderAdminNotificationsModal() {
@@ -12062,16 +12436,45 @@
       const allTenantAlerts = getTenantReminderItems();
       const urgent15 = allTenantAlerts.filter(t => t.urgent15);
       const otherTenantAlerts = allTenantAlerts.filter(t => !t.urgent15);
+      const over3000Dues = getOver3000MaintenanceAlerts();
       const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
 
+      const cntAllEl = document.getElementById('notif-cnt-all');
+      const cntDuesEl = document.getElementById('notif-cnt-dues3000');
+      const cntTenEl = document.getElementById('notif-cnt-tenants');
+      if (cntAllEl) cntAllEl.textContent = String(over3000Dues.length + allTenantAlerts.length + accPending.length);
+      if (cntDuesEl) cntDuesEl.textContent = String(over3000Dues.length);
+      if (cntTenEl) cntTenEl.textContent = String(allTenantAlerts.length);
+
+      document.querySelectorAll('.notif-filter-btn').forEach(btn => {
+        const key = btn.dataset.notifFilter;
+        const active = key === activeAdminNotifFilter;
+        if (key === 'all') {
+          btn.className = active
+            ? 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white transition'
+            : 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        } else if (key === 'dues3000') {
+          btn.className = active
+            ? 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-700 text-white transition'
+            : 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-50 text-rose-800 hover:bg-rose-100 border border-rose-200 transition';
+        } else {
+          btn.className = active
+            ? 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white transition'
+            : 'notif-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition';
+        }
+      });
+
       if (sumEl) {
-        sumEl.textContent = urgent15.length
-          ? `🔴 ${urgent15.length} तातडीचे भाडेकरार (मुदत संपली / ≤१५ दिवस) • एकूण ${allTenantAlerts.length} अलर्ट`
-          : '✅ पुढील १५ दिवसांत कोणताही भाडेकरार संपत नाही.';
+        const parts = [];
+        if (over3000Dues.length) parts.push(`💸 ${over3000Dues.length} फ्लॅटची देखभाल थकबाकी >₹३,०००`);
+        if (urgent15.length) parts.push(`🔴 ${urgent15.length} भाडेकरार (मुदत संपली / ≤१५ दिवस)`);
+        sumEl.textContent = parts.length
+          ? parts.join('  •  ')
+          : '✅ कोणताही तातडीचा अलर्ट (भाडेकरार / >₹३,००० थकबाकी) नाही.';
       }
 
       const cards = [];
-      if (accPending.length) {
+      if (activeAdminNotifFilter === 'all' && accPending.length) {
         cards.push(`
           <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
             <div>
@@ -12081,6 +12484,35 @@
             <button type="button" id="btn-notif-goto-acc" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold self-start sm:self-auto">मंजूर करा →</button>
           </div>`);
       }
+
+      const renderDuesNotifCard = (d) => {
+        const persMsg = buildMaintDuesIntimationMessage(d, 'mr', false);
+        const grpMsg = buildMaintDuesIntimationMessage(d, 'mr', true);
+        const persUrl = buildWhatsAppUrl(d.phone, persMsg) || buildWhatsAppGroupUrl(persMsg);
+        const grpUrl = buildWhatsAppGroupUrl(grpMsg);
+        return `
+          <div class="p-3.5 rounded-xl border-2 bg-rose-50/85 border-rose-300 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(d.flat)} — ${escapeHtml(d.name)}</span>
+                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">💸 थकबाकी: ${escapeHtml(formatINR(d.currentBalance))} (&gt;₹३,०००)</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-0.5">बिल महिना: <strong>${escapeHtml(d.month || '—')}</strong> • मागील बाकी: ${escapeHtml(formatINR(d.prevBalance || 0))}${d.phone ? ` • 📞 ${escapeHtml(d.phone)}` : ' • (मोबाइल नंबर नाही)'}</div>
+              </div>
+              ${d.duesIntimationSentDate
+                ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start">✅ पाठवले: ${escapeHtml(d.duesIntimationSentDate)}</span>`
+                : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 self-start">⏳ इंटिमेशन बाकी</span>`}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-rose-200/80">
+              <button type="button" data-intimation-dues-flat="${escapeHtml(d.flat)}" data-intimation-dues-id="${d.id}" class="open-dues-intimation-btn px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition">📄 इंटिमेशन लेटर (PDF)</button>
+              <a href="${escapeHtml(persUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 पर्सनल WhatsApp</a>
+              <a href="${escapeHtml(grpUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">📢 ग्रुप WhatsApp</a>
+              <button type="button" data-mark-dues-int-flat="${escapeHtml(d.flat)}" data-mark-dues-int-id="${d.id}" class="mark-dues-int-sent-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 text-xs font-bold transition">✓ पाठवले नोंदवा</button>
+              <button type="button" data-notif-pay-id="${d.id}" class="notif-quick-pay-btn px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">₹ रक्कम भरा</button>
+            </div>
+          </div>`;
+      };
 
       const renderTenantNotifCard = (t, isUrgent) => {
         const stText = t.expired
@@ -12092,11 +12524,11 @@
         const persUrl = buildWhatsAppUrl(t.ownerPhone, persMsg) || buildWhatsAppGroupUrl(persMsg);
         const grpUrl = buildWhatsAppGroupUrl(grpMsg);
         return `
-          <div class="p-3.5 rounded-xl border-2 ${isUrgent ? 'bg-rose-50/75 border-rose-300' : 'bg-amber-50/60 border-amber-200'} space-y-2.5">
+          <div class="p-3.5 rounded-xl border-2 ${isUrgent ? 'bg-amber-50/90 border-amber-400' : 'bg-amber-50/50 border-amber-200'} space-y-2.5">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
               <div>
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-sm font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(t.flat)} — ${escapeHtml(t.name)}</span>
+                  <span class="text-sm font-extrabold text-slate-900">📋 फ्लॅट B/${escapeHtml(t.flat)} — ${escapeHtml(t.name)}</span>
                   <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${t.expired ? 'bg-rose-200 text-rose-900' : 'bg-orange-100 text-orange-900'}">${escapeHtml(stText)}</span>
                 </div>
                 <div class="text-xs text-slate-600 mt-0.5">मालक: <strong>${escapeHtml(t.owner || '—')}</strong>${t.ownerPhone ? ` • 📞 ${escapeHtml(t.ownerPhone)}` : ''} • NOC: ${escapeHtml(t.nocStatus || 'बाकी')}</div>
@@ -12114,12 +12546,24 @@
           </div>`;
       };
 
-      urgent15.forEach(t => cards.push(renderTenantNotifCard(t, true)));
-      otherTenantAlerts.forEach(t => cards.push(renderTenantNotifCard(t, false)));
+      if (activeAdminNotifFilter === 'all' || activeAdminNotifFilter === 'dues3000') {
+        if (over3000Dues.length && activeAdminNotifFilter === 'all') {
+          cards.push(`<div class="text-xs font-extrabold text-rose-900 uppercase tracking-wide pt-1">💸 देखभाल शुल्क थकबाकी ₹३,००० पेक्षा जास्त (${over3000Dues.length} फ्लॅट)</div>`);
+        }
+        over3000Dues.forEach(d => cards.push(renderDuesNotifCard(d)));
+      }
+
+      if (activeAdminNotifFilter === 'all' || activeAdminNotifFilter === 'tenants') {
+        if (allTenantAlerts.length && activeAdminNotifFilter === 'all') {
+          cards.push(`<div class="text-xs font-extrabold text-amber-900 uppercase tracking-wide pt-2">📋 भाडेकरार १५-दिवस पूर्वसूचना व NOC अलर्ट (${allTenantAlerts.length})</div>`);
+        }
+        urgent15.forEach(t => cards.push(renderTenantNotifCard(t, true)));
+        otherTenantAlerts.forEach(t => cards.push(renderTenantNotifCard(t, false)));
+      }
 
       host.innerHTML = cards.length
         ? cards.join('')
-        : '<div class="p-6 text-center rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold">🎉 सध्या कोणतेही तातडीचे भाडेकरार नोटिफिकेशन नाही!</div>';
+        : '<div class="p-6 text-center rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold">🎉 या विभागात सध्या कोणतेही तातडीचे नोटिफिकेशन नाही!</div>';
     }
 
     function triggerBrowserPhoneNotif(title, body) {
@@ -12133,19 +12577,22 @@
     function updateAdminAgreementNotifications() {
       const bellBadge = document.getElementById('admin-notif-badge');
       const tabBadge = document.getElementById('tenants-nav-badge');
+      const maintBadge = document.getElementById('maint-nav-badge');
       const dashBar = document.getElementById('dash-agreement-notif-bar');
       const dashText = document.getElementById('dash-agreement-notif-text');
 
       if (!isAdmin()) {
         if (bellBadge) bellBadge.classList.add('hidden');
         if (tabBadge) tabBadge.classList.add('hidden');
+        if (maintBadge) maintBadge.classList.add('hidden');
         if (dashBar) dashBar.classList.add('hidden');
         return;
       }
 
       const urgent15 = getUrgent15DayTenantAlerts();
+      const over3000Dues = getOver3000MaintenanceAlerts();
       const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
-      const totalNotifs = urgent15.length + accPending.length;
+      const totalNotifs = urgent15.length + over3000Dues.length + accPending.length;
 
       if (bellBadge) {
         if (totalNotifs > 0) {
@@ -12163,23 +12610,44 @@
           tabBadge.classList.add('hidden');
         }
       }
+      if (maintBadge) {
+        if (over3000Dues.length > 0) {
+          maintBadge.textContent = String(over3000Dues.length);
+          maintBadge.classList.remove('hidden');
+        } else {
+          maintBadge.classList.add('hidden');
+        }
+      }
       if (dashBar) {
-        if (urgent15.length > 0) {
-          const expCount = urgent15.filter(t => t.expired).length;
-          const soonCount = urgent15.filter(t => t.expiring15).length;
-          const flatSummary = urgent15.map(t => `फ्लॅट ${t.flat} (${t.expired ? 'संपली' : (t.diffDays + ' दिवस')})`).join(', ');
-          if (dashText) {
-            dashText.textContent = `${expCount ? expCount + ' करार मुदत संपली' : ''}${expCount && soonCount ? ' व ' : ''}${soonCount ? soonCount + ' करार ≤१५ दिवसांत संपणार' : ''} — ${flatSummary}`;
+        if (urgent15.length > 0 || over3000Dues.length > 0) {
+          const lines = [];
+          const notifBodyParts = [];
+          if (over3000Dues.length > 0) {
+            const previewFlats = over3000Dues.slice(0, 5).map(d => `फ्लॅट ${d.flat} (${formatINR(d.currentBalance)})`).join(', ') + (over3000Dues.length > 5 ? ` + आणखी ${over3000Dues.length - 5}` : '');
+            lines.push(`<div>💸 <strong>देखभाल थकबाकी &gt;₹३,००० (${over3000Dues.length} फ्लॅट):</strong> ${escapeHtml(previewFlats)}</div>`);
+            notifBodyParts.push(`देखभाल थकबाकी >₹३,०००: ${over3000Dues.length} फ्लॅट`);
           }
+          if (urgent15.length > 0) {
+            const expCount = urgent15.filter(t => t.expired).length;
+            const soonCount = urgent15.filter(t => t.expiring15).length;
+            const flatSummary = urgent15.map(t => `फ्लॅट ${t.flat} (${t.expired ? 'संपली' : (t.diffDays + ' दिवस')})`).join(', ');
+            lines.push(`<div>📋 <strong>भाडेकरार अलर्ट:</strong> ${expCount ? expCount + ' मुदत संपली' : ''}${expCount && soonCount ? ' व ' : ''}${soonCount ? soonCount + ' ≤१५ दिवसांत संपणार' : ''} — ${escapeHtml(flatSummary)}</div>`);
+            notifBodyParts.push(`भाडेकरार अलर्ट: ${urgent15.length}`);
+          }
+          if (dashText) dashText.innerHTML = lines.join('');
           dashBar.classList.remove('hidden');
 
-          // Show one-time phone-style toast/browser alert per Admin session for unsent urgent agreements
+          // Show one-time phone-style toast/browser alert per Admin session for unsent urgent agreements or >₹3,000 dues
           const unsentUrgent = urgent15.filter(t => !t.intimationSentDate);
-          if (!adminAgreementNotifToasted && unsentUrgent.length > 0) {
+          const unsentDues = over3000Dues.filter(d => !d.duesIntimationSentDate);
+          if (!adminAgreementNotifToasted && (unsentUrgent.length > 0 || unsentDues.length > 0)) {
             adminAgreementNotifToasted = true;
-            const alertMsg = `🔔 ${unsentUrgent.length} भाडेकरारांची मुदत संपली / १५ दिवसांत संपणार आहे! वरच्या 🔔 नोटिफिकेशनवरून इंटिमेशन PDF व WhatsApp पाठवा.`;
+            const toastParts = [];
+            if (unsentDues.length > 0) toastParts.push(`${unsentDues.length} फ्लॅटची देखभाल थकबाकी >₹३,०००`);
+            if (unsentUrgent.length > 0) toastParts.push(`${unsentUrgent.length} भाडेकरार १५-दिवस अलर्ट`);
+            const alertMsg = `🔔 ${toastParts.join(' व ')}! वरच्या 🔔 नोटिफिकेशनवरून इंटिमेशन PDF व WhatsApp पाठवा.`;
             setTimeout(() => showToast(alertMsg), 700);
-            triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — भाडेकरार अलर्ट', flatSummary);
+            triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — ॲडमिन अलर्ट', notifBodyParts.join(' | '));
           }
         } else {
           dashBar.classList.add('hidden');
@@ -15044,32 +15512,34 @@
       const btnDashOpenNotif = document.getElementById('btn-dash-open-notif-drawer');
       if (btnDashOpenNotif) btnDashOpenNotif.addEventListener('click', openAdminNotifDrawer);
 
+      function getPhoneNotifSummaryBody() {
+        const urgent15 = getUrgent15DayTenantAlerts();
+        const over3000 = getOver3000MaintenanceAlerts();
+        const parts = [];
+        if (over3000.length) parts.push(`${over3000.length} फ्लॅटची देखभाल थकबाकी >₹३,०००`);
+        if (urgent15.length) parts.push(`${urgent15.length} भाडेकरार १५-दिवस अलर्ट`);
+        return parts.length ? parts.join(' आणि ') + ' उपलब्ध आहेत.' : 'सध्या कोणतेही तातडीचे अलर्ट नाही.';
+      }
+
       function requestPhoneNotifPermission() {
         if (typeof Notification === 'undefined') {
           showToast('या ब्राउझरमध्ये अ‍ॅप-इन नोटिफिकेशन सुरू आहे (वरच्या 🔔 बेलवर सर्व अलर्ट दिसतील).');
           return;
         }
         if (Notification.permission === 'granted') {
-          const urgent15 = getUrgent15DayTenantAlerts();
-          triggerBrowserPhoneNotif(
-            'शिवसाई संकुल बी विंग — नोटिफिकेशन सक्रिय',
-            urgent15.length ? `${urgent15.length} भाडेकरारांचे १५-दिवस अलर्ट उपलब्ध आहेत.` : 'सध्या कोणतेही तातडीचे अलर्ट नाही.'
-          );
+          triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — नोटिफिकेशन सक्रिय', getPhoneNotifSummaryBody());
           showToast('फोन नोटिफिकेशन आधीच सुरू आहे!');
           return;
         }
         Notification.requestPermission().then(perm => {
           if (perm === 'granted') {
             showToast('📲 फोन नोटिफिकेशन यशस्वीरित्या सुरू झाले!');
-            const urgent15 = getUrgent15DayTenantAlerts();
-            if (urgent15.length) {
-              triggerBrowserPhoneNotif('भाडेकरार १५-दिवस अलर्ट', `${urgent15.length} भाडेकरारांची मुदत संपली / १५ दिवसांत संपणार आहे.`);
-            }
+            triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — ॲडमिन अलर्ट', getPhoneNotifSummaryBody());
           } else {
             showToast('फोन नोटिफिकेशन परवानगी दिली नाही — अ‍ॅपमधील 🔔 बेलवर सर्व अलर्ट दिसत राहतील.');
           }
         }).catch(() => {
-          showToast('अ‍ॅपमधील 🔔 बेलवर सर्व १५-दिवस अलर्ट दिसत राहतील.');
+          showToast('अ‍ॅपमधील 🔔 बेलवर सर्व अलर्ट दिसत राहतील.');
         });
       }
 
@@ -15081,8 +15551,20 @@
       const btnNotifSendAllGrp = document.getElementById('btn-notif-send-all-group');
       if (btnNotifSendAllGrp) {
         btnNotifSendAllGrp.addEventListener('click', () => {
-          const msg = buildActiveReminderGroupMessage('tenants');
-          if (!msg) { showToast('पाठवण्यासाठी कोणताही भाडेकरार अलर्ट नाही.'); return; }
+          let msg = '';
+          if (activeAdminNotifFilter === 'dues3000') {
+            msg = buildOver3000DuesGroupSummaryMessage();
+          } else if (activeAdminNotifFilter === 'tenants') {
+            msg = buildActiveReminderGroupMessage('tenants');
+          } else {
+            const parts = [];
+            const duesMsg = buildOver3000DuesGroupSummaryMessage();
+            const tenMsg = buildActiveReminderGroupMessage('tenants');
+            if (duesMsg) parts.push(duesMsg);
+            if (tenMsg) parts.push(tenMsg);
+            msg = parts.join('\n\n━━━━━━━━━━━━━━━\n\n');
+          }
+          if (!msg) { showToast('पाठवण्यासाठी कोणताही तातडीचा अलर्ट नाही.'); return; }
           const a = document.createElement('a');
           a.href = buildWhatsAppGroupUrl(msg);
           a.target = '_blank';
@@ -15090,21 +15572,43 @@
           document.body.appendChild(a);
           a.click();
           a.remove();
-          showToast('WhatsApp उघडले आहे — भाडेकरार अलर्ट सोसायटी ग्रुपवर पाठवा!');
+          showToast('WhatsApp उघडले आहे — अलर्ट यादी सोसायटी ग्रुपवर पाठवा!');
         });
       }
 
-      // Delegated clicks for Intimation Letter PDF & Mark Sent buttons across Tenants tab, Reminders, & Notification Drawer
+      // Delegated clicks for Intimation Letter PDF, Filter Tabs, Quick Pay & Mark Sent buttons across Maintenance, Tenants, Reminders, & Notification Drawer
       document.body.addEventListener('click', (e) => {
         if (!isAdmin()) return;
+        const filterBtn = e.target.closest('.notif-filter-btn');
+        if (filterBtn) {
+          activeAdminNotifFilter = filterBtn.dataset.notifFilter || 'all';
+          renderAdminNotificationsModal();
+          return;
+        }
         const intBtn = e.target.closest('.open-intimation-btn');
         if (intBtn) {
           openIntimationLetterModal(Number(intBtn.dataset.intimationTenant));
           return;
         }
+        const duesIntBtn = e.target.closest('.open-dues-intimation-btn');
+        if (duesIntBtn) {
+          openMaintenanceIntimationModal(duesIntBtn.dataset.intimationDuesFlat, duesIntBtn.dataset.intimationDuesId);
+          return;
+        }
         const markBtn = e.target.closest('.mark-int-sent-btn');
         if (markBtn) {
           markTenantIntimationSent(Number(markBtn.dataset.markIntSent));
+          return;
+        }
+        const markDuesBtn = e.target.closest('.mark-dues-int-sent-btn');
+        if (markDuesBtn) {
+          markMaintDuesIntimationSent(markDuesBtn.dataset.markDuesIntFlat, markDuesBtn.dataset.markDuesIntId);
+          return;
+        }
+        const notifPayBtn = e.target.closest('.notif-quick-pay-btn');
+        if (notifPayBtn) {
+          closeModal('modal-admin-notifications');
+          openPayMaintenanceModal(Number(notifPayBtn.dataset.notifPayId));
           return;
         }
         if (e.target.closest('#btn-notif-goto-acc')) {
@@ -15130,27 +15634,47 @@
       const btnIntMarkSent = document.getElementById('btn-int-mark-sent');
       if (btnIntMarkSent) {
         btnIntMarkSent.addEventListener('click', () => {
-          if (activeIntimationTenantId != null) markTenantIntimationSent(activeIntimationTenantId);
+          if (activeIntimationMode === 'dues') {
+            if (activeIntimationDuesFlat) markMaintDuesIntimationSent(activeIntimationDuesFlat, activeIntimationDuesBillId);
+          } else {
+            if (activeIntimationTenantId != null) markTenantIntimationSent(activeIntimationTenantId);
+          }
         });
       }
       const btnIntCopyMsg = document.getElementById('btn-int-copy-msg');
       if (btnIntCopyMsg) {
         btnIntCopyMsg.addEventListener('click', () => {
-          const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
-          if (!t) return;
-          copyTextVal(buildTenantIntimationMessage(t, activeIntimationLang, false), 'इंटिमेशन WhatsApp मेसेज');
+          if (activeIntimationMode === 'dues') {
+            const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
+            if (!d) return;
+            copyTextVal(buildMaintDuesIntimationMessage(d, activeIntimationLang, false), 'देखभाल थकबाकी WhatsApp मेसेज');
+          } else {
+            const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+            if (!t) return;
+            copyTextVal(buildTenantIntimationMessage(t, activeIntimationLang, false), 'इंटिमेशन WhatsApp मेसेज');
+          }
         });
       }
       const btnIntDownloadPdf = document.getElementById('btn-int-download-pdf');
       if (btnIntDownloadPdf) {
         btnIntDownloadPdf.addEventListener('click', () => {
-          const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
           const area = document.getElementById('intimation-letter-print-area');
-          if (!t || !area) return;
+          if (!area) return;
+          let flatTag = 'Flat';
+          let prefix = 'Intimation_Letter';
+          if (activeIntimationMode === 'dues') {
+            const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
+            if (!d) return;
+            flatTag = String(d.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
+            prefix = 'Maintenance_Dues_Intimation';
+          } else {
+            const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+            if (!t) return;
+            flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
+          }
           if (typeof html2pdf === 'undefined') { window.print(); return; }
-          const flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
           const langTag = activeIntimationLang === 'en' ? 'English' : 'Marathi';
-          const filename = `Intimation_Letter_Flat_${flatTag}_${langTag}.pdf`;
+          const filename = `${prefix}_Flat_${flatTag}_${langTag}.pdf`;
           showToast(`${filename} तयार होत आहे...`);
           html2pdf().set({
             margin: 10,
