@@ -154,6 +154,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 self-start md:self-auto">
+          <button id="btn-admin-notif-bell" type="button" class="admin-only hidden relative text-xs bg-rose-500/95 hover:bg-rose-400 text-white px-3 py-1.5 rounded-lg font-bold transition items-center gap-1.5 border border-rose-200/40 shadow-xs" title="भाडेकरार १५-दिवस अलर्ट व ॲडमिन नोटिफिकेशन">
+            <span>🔔 नोटिफिकेशन</span>
+            <span id="admin-notif-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white text-rose-700 leading-none">0</span>
+          </button>
           <button id="btn-open-security-center" type="button" class="admin-only hidden text-xs bg-emerald-400/90 hover:bg-emerald-300 text-slate-950 px-3 py-1.5 rounded-lg font-bold transition items-center gap-1 border border-emerald-200/40">
             🛡️ Google सुरक्षा
           </button>
@@ -186,7 +190,8 @@
         </button>
         <button data-tab="tenants" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          भाडेकरू व करार
+          <span>भाडेकरू व करार</span>
+          <span id="tenants-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
         </button>
         <button data-tab="maintenance" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
@@ -231,6 +236,25 @@
 
     <!-- TAB 1: DASHBOARD -->
     <section id="tab-dashboard" class="tab-panel space-y-6">
+      <!-- Admin Phone-Style Urgent 15-Day Agreement Expiry Notification Banner -->
+      <div id="dash-agreement-notif-bar" class="hidden bg-gradient-to-r from-rose-50 via-amber-50 to-rose-50 border-2 border-rose-300 rounded-2xl px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center text-base font-extrabold shrink-0 shadow-xs">🔔</span>
+          <div>
+            <div class="text-xs sm:text-sm font-extrabold text-rose-950">तातडीचे भाडेकरार नोटिफिकेशन (१५ दिवस पूर्वसूचना / मुदत संपली)</div>
+            <div id="dash-agreement-notif-text" class="text-xs text-rose-900 mt-0.5 font-medium"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-dash-open-notif-drawer" type="button" class="px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold shadow-xs transition">
+            📄 इंटिमेशन लेटर व WhatsApp पाठवा →
+          </button>
+          <button id="btn-enable-phone-notif" type="button" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 text-rose-800 border border-rose-300 text-xs font-bold transition">
+            📲 फोन नोटिफिकेशन सुरू करा
+          </button>
+        </div>
+      </div>
+
       <!-- Admin Pending Accounting Permission Requests Alert -->
       <div id="dash-acc-req-alert" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 shadow-xs">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm text-amber-950 font-semibold">
@@ -2334,6 +2358,74 @@
     </div>
   </div>
 
+
+  <!-- MODAL: Admin Phone-Style Notification Center (15-Day Agreement Alerts) -->
+  <div id="modal-admin-notifications" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">🔔 ॲडमिन नोटिफिकेशन केंद्र (भाडेकरार १५-दिवस अलर्ट)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">मुदत संपलेले व पुढील १५ दिवसांत संपणारे भाडेकरार आपोआप येथे दिसतात — थेट इंटिमेशन PDF डाउनलोड करा व पर्सनल/ग्रुप WhatsApp पाठवा.</p>
+        </div>
+        <button data-close="modal-admin-notifications" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 py-3 border-b border-slate-100">
+        <span id="notif-modal-summary" class="text-xs font-bold text-rose-800"></span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-notif-send-all-group" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
+            📢 सर्व तातडीचे अलर्ट्स ग्रुपवर पाठवा
+          </button>
+          <button id="btn-notif-enable-browser" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+            📲 फोन नोटिफिकेशन
+          </button>
+        </div>
+      </div>
+
+      <div id="admin-notif-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: 15-Day Agreement Expiry Intimation Letter (Marathi & English PDF + Personal/Group WhatsApp) -->
+  <div id="modal-intimation-letter" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-200 no-print">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📄 भाडेकरार मुदत इंटिमेशन लेटर (१५ दिवस पूर्वसूचना)</h3>
+          <p class="text-xs text-slate-500">मराठी किंवा इंग्लिश भाषेत अधिकृत PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="btn-int-lang-mr" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition">मराठी</button>
+          <button id="btn-int-lang-en" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">English</button>
+          <button data-close="modal-intimation-letter" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none ml-2">&times;</button>
+        </div>
+      </div>
+
+      <div id="intimation-letter-preview-wrap" class="flex-1 overflow-y-auto mt-3 bg-slate-100/80 p-3 sm:p-4 rounded-xl border border-slate-200">
+        <div id="intimation-letter-print-area" class="bg-white text-slate-900 p-6 sm:p-8 rounded-lg shadow-xs border border-slate-300 max-w-2xl mx-auto text-sm leading-relaxed"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-200 no-print">
+        <button id="btn-int-mark-sent" type="button" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 text-xs font-bold transition">
+          ✅ इंटिमेशन पाठवले म्हणून नोंदवा
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <a id="lnk-int-wa-personal" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+            💬 पर्सनल WhatsApp
+          </a>
+          <a id="lnk-int-wa-group" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+            📢 ग्रुप WhatsApp
+          </a>
+          <button id="btn-int-copy-msg" type="button" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
+            📋 मेसेज कॉपी
+          </button>
+          <button id="btn-int-download-pdf" type="button" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            ⬇️ PDF डाउनलोड करा
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL: Auto Monthly Report (Printable / PDF / WhatsApp Summary) -->
   <div id="modal-monthly-report" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
@@ -8887,14 +8979,16 @@
     }
 
     function getAgreementStatus(toDateStr) {
-      if (!toDateStr) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700' };
+      if (!toDateStr) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700', diffDays: null, urgent15: false, subText: '' };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const end = new Date(toDateStr);
+      if (isNaN(end.getTime())) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700', diffDays: null, urgent15: false, subText: '' };
       const diffDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) return { label: 'मुदत संपली', cls: 'bg-rose-100 text-rose-700' };
-      if (diffDays <= 30) return { label: 'लवकरच संपणार', cls: 'bg-amber-100 text-amber-800' };
-      return { label: 'सक्रिय', cls: 'bg-emerald-100 text-emerald-800' };
+      if (diffDays < 0) return { label: 'मुदत संपली', cls: 'bg-rose-100 text-rose-700', diffDays, urgent15: true, subText: `${Math.abs(diffDays)} दिवसांपूर्वी संपली` };
+      if (diffDays <= 15) return { label: 'लवकरच संपणार', cls: 'bg-orange-100 text-orange-800 border border-orange-300', diffDays, urgent15: true, subText: diffDays === 0 ? 'आज मुदत संपत आहे!' : `${diffDays} दिवसांत संपणार (१५-दिवस अलर्ट)` };
+      if (diffDays <= 30) return { label: 'लवकरच संपणार', cls: 'bg-amber-100 text-amber-800', diffDays, urgent15: false, subText: `${diffDays} दिवस बाकी` };
+      return { label: 'सक्रिय', cls: 'bg-emerald-100 text-emerald-800', diffDays, urgent15: false, subText: '' };
     }
 
     function computeAutomatedLoan(l) {
@@ -9271,9 +9365,12 @@
               </td>
               <td class="py-3 px-3">
                 <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${st.cls}">${st.label}</span>
+                ${st.subText ? `<div class="text-[11px] font-semibold ${st.urgent15 ? 'text-rose-700' : 'text-amber-700'} mt-0.5">${escapeHtml(st.subText)}</div>` : ''}
+                ${t.intimationSentDate ? `<div class="text-[10px] font-bold text-emerald-700 mt-0.5">✅ इंटिमेशन: ${escapeHtml(t.intimationSentDate)}</div>` : ''}
               </td>
               ${isAdmin() ? `
-                <td class="py-3 px-3 text-right space-x-2 whitespace-nowrap">
+                <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
+                  <button data-intimation-tenant="${t.id}" class="open-intimation-btn px-2 py-1 rounded-lg text-xs font-bold transition ${st.urgent15 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-xs' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200'}">📄 इंटिमेशन PDF</button>
                   <button data-edit-tenant="${t.id}" class="edit-tenant-btn text-xs font-semibold text-teal-700 hover:underline">संपादित</button>
                   <button data-del-tenant="${t.id}" class="del-tenant-btn text-xs font-semibold text-rose-600 hover:underline">काढा</button>
                 </td>` : ''}
@@ -11338,7 +11435,9 @@
           if (!isNaN(end.getTime())) diffDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
         }
         const expired = diffDays !== null && diffDays < 0;
+        const expiring15 = diffDays !== null && diffDays >= 0 && diffDays <= 15;
         const expiringSoon = diffDays !== null && diffDays >= 0 && diffDays <= 30;
+        const urgent15 = expired || expiring15;
         const nocPending = t.nocStatus !== 'मिळाले';
         if (expired || expiringSoon || nocPending) {
           const mem = (state.members || []).find(x => String(x.flat) === String(t.flat));
@@ -11346,6 +11445,8 @@
             ...t,
             diffDays,
             expired,
+            expiring15,
+            urgent15,
             expiringSoon,
             nocPending,
             ownerPhone: (mem && mem.phone) || t.phone || ''
@@ -11467,9 +11568,10 @@
                     <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${badgeCls}">${escapeHtml(statusText)}</span>
                     ${t.nocPending ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700">NOC बाकी</span>' : ''}
                   </div>
-                  <div class="text-[11px] text-slate-600 mt-0.5">मालक: ${escapeHtml(t.owner || '—')} • करार अंतिम तारीख: ${escapeHtml(t.toDate || '—')}</div>
+                  <div class="text-[11px] text-slate-600 mt-0.5">मालक: ${escapeHtml(t.owner || '—')} • करार अंतिम तारीख: ${escapeHtml(t.toDate || '—')}${t.intimationSentDate ? ` • <span class="font-bold text-emerald-700">✅ इंटिमेशन पाठवले (${escapeHtml(t.intimationSentDate)})</span>` : ''}</div>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-intimation-tenant="${t.id}" class="open-intimation-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">📄 इंटिमेशन PDF</button>
                   ${waUrl
                     ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition" title="वैयक्तिक WhatsApp पाठवा">💬 पर्सनल</a>`
                     : `<button type="button" data-copy-rem-msg="${escapeHtml(waText)}" class="copy-rem-btn px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">📋 कॉपी</button>`}
@@ -11683,12 +11785,415 @@
       openModal('modal-monthly-report');
     }
 
+    // ================= 15-DAY INTIMATION LETTER (PDF + WHATSAPP) & ADMIN NOTIFICATIONS =================
+    let activeIntimationTenantId = null;
+    let activeIntimationLang = 'mr';
+    let adminAgreementNotifToasted = false;
+
+    function getUrgent15DayTenantAlerts() {
+      return getTenantReminderItems().filter(t => t.urgent15);
+    }
+
+    function buildTenantIntimationMessage(t, lang, forGroup) {
+      const st = getAgreementStatus(t.toDate);
+      const isExp = st.diffDays !== null && st.diffDays < 0;
+      const daysTxtMr = isExp
+        ? `मुदत ${Math.abs(st.diffDays)} दिवसांपूर्वी (${t.toDate}) संपली आहे`
+        : (st.diffDays === 0 ? `मुदत आज (${t.toDate}) संपत आहे` : `मुदत फक्त ${st.diffDays} दिवसांत (${t.toDate} रोजी) संपणार आहे`);
+      const daysTxtEn = isExp
+        ? `expired ${Math.abs(st.diffDays)} day(s) ago on ${t.toDate}`
+        : (st.diffDays === 0 ? `is expiring TODAY (${t.toDate})` : `is expiring in ${st.diffDays} day(s) on ${t.toDate}`);
+
+      if (lang === 'en') {
+        if (forGroup) {
+          return [
+            "🏢 *SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.*",
+            '📢 *15-Day Leave & License Agreement Expiry Intimation*',
+            '',
+            `• Flat No.: *B/${t.flat}* (Owner: ${t.owner || '—'})`,
+            `• Tenant Name: ${t.name}`,
+            `• Agreement Status: *${daysTxtEn}*`,
+            ...(t.nocStatus !== 'मिळाले' ? ['• Society NOC: *Pending*'] : []),
+            '',
+            'Kindly submit the renewed Registered Agreement copy, Police Verification Certificate & Society NOC clearance to the Society Office before expiry.',
+            '— Hon. Secretary / Managing Committee'
+          ].join('\n');
+        }
+        return [
+          `Dear ${t.owner || 'Member'} (Flat No. B/${t.flat}),`,
+          '',
+          "🏢 *SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.*",
+          '*Subject: 15-Day Prior Intimation — Leave & License Agreement Expiry*',
+          '',
+          `This is to inform you that the Leave & License Agreement for your tenant *${t.name}* (Flat B/${t.flat}, Period: ${t.fromDate || '—'} to ${t.toDate || '—'}) *${daysTxtEn}*.`,
+          '',
+          'Please submit the following within 15 days / before expiry:',
+          '1. Renewed Registered Leave & License Agreement Copy (or vacating notice)',
+          '2. Valid Police Verification Certificate',
+          '3. Society NOC & Non-Occupancy Charges Clearance',
+          '',
+          'Thank you for your cooperation.',
+          '— Hon. Secretary / Managing Committee'
+        ].join('\n');
+      }
+
+      if (forGroup) {
+        return [
+          '🏢 *शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.*',
+          '📢 *भाडेकरार मुदत १५-दिवस पूर्वसूचना (इंटिमेशन)*',
+          '',
+          `• फ्लॅट क्र.: *B/${t.flat}* (मालक: ${t.owner || '—'})`,
+          `• भाडेकरूचे नाव: ${t.name}`,
+          `• करार स्थिती: *${daysTxtMr}*`,
+          ...(t.nocStatus !== 'मिळाले' ? ['• सोसायटी NOC: *प्रलंबित (बाकी)*'] : []),
+          '',
+          'कृपया नवीन नोंदणीकृत भाडेकरार प्रत, पोलीस पडताळणी प्रमाणपत्र व सोसायटी NOC मुदत संपण्यापूर्वी कार्यालयात जमा करावी.',
+          '— मानद सचिव / कार्यकारिणी समिती'
+        ].join('\n');
+      }
+
+      return [
+        `नमस्कार ${t.owner || 'सभासद'} (फ्लॅट क्र. B/${t.flat}),`,
+        '',
+        '🏢 *शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड*',
+        '*विषय: भाडेकरार मुदत समाप्तीबाबत १५ दिवस पूर्वसूचना (Intimation Letter)*',
+        '',
+        `आपल्या फ्लॅट क्र. B/${t.flat} मधील भाडेकरू *${t.name}* यांचा भाडेकरार (कालावधी: ${t.fromDate || '—'} ते ${t.toDate || '—'}) याची *${daysTxtMr}*.`,
+        '',
+        'कृपया मुदत संपण्यापूर्वी खालील कागदपत्रे सोसायटी कार्यालयात जमा करावीत:',
+        '१. नवीन नोंदणीकृत भाडेकरार प्रत (किंवा फ्लॅट रिकामा करण्याची पूर्वसूचना)',
+        '२. अद्ययावत पोलीस पडताळणी प्रमाणपत्र (Police Verification)',
+        '३. सोसायटी NOC व नॉन-ऑक्युपन्सी शुल्क पूर्तता',
+        '',
+        'आपल्या सहकार्याबद्दल धन्यवाद!',
+        '— मानद सचिव / कार्यकारिणी समिती'
+      ].join('\n');
+    }
+
+    function renderIntimationLetterContent() {
+      const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+      const area = document.getElementById('intimation-letter-print-area');
+      if (!t || !area) return;
+
+      const mem = (state.members || []).find(m => String(m.flat) === String(t.flat));
+      const ownerPhone = (mem && mem.phone) || t.phone || '';
+      const st = getAgreementStatus(t.toDate);
+      const isExp = st.diffDays !== null && st.diffDays < 0;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const fy = getFinancialYearTag(todayISO);
+      const refNo = `SSB/INT/${fy}/${String(t.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
+      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+
+      // Update language toggle buttons
+      const btnMr = document.getElementById('btn-int-lang-mr');
+      const btnEn = document.getElementById('btn-int-lang-en');
+      if (btnMr && btnEn) {
+        btnMr.className = activeIntimationLang === 'mr'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        btnEn.className = activeIntimationLang === 'en'
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-700 text-white transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      }
+
+      if (activeIntimationLang === 'en') {
+        const statusLine = isExp
+          ? `has EXPIRED ${Math.abs(st.diffDays)} day(s) ago on ${t.toDate}`
+          : (st.diffDays === 0 ? `is expiring TODAY (${t.toDate})` : `is scheduled to expire in ${st.diffDays} day(s) on ${t.toDate}`);
+        area.innerHTML = `
+          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h2>
+            <p class="text-xs font-medium text-slate-700">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</p>
+            <p class="text-xs text-slate-600">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</p>
+          </div>
+          <div class="flex justify-between text-xs font-semibold mb-4">
+            <span>Ref. No.: ${escapeHtml(refNo)}</span>
+            <span>Date: ${escapeHtml(todayDispEn)}</span>
+          </div>
+          <div class="text-center mb-4">
+            <span class="inline-block px-4 py-1 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+              INTIMATION NOTICE — LEAVE &amp; LICENSE AGREEMENT EXPIRY
+            </span>
+          </div>
+          <div class="mb-4 text-xs sm:text-sm">
+            <p class="font-bold">To,</p>
+            <p class="font-bold">Shri / Smt. ${escapeHtml(t.owner || 'Flat Owner')}</p>
+            <p>Flat No. <strong>B/${escapeHtml(t.flat)}</strong>, Shiv Sai Sankul 'B' Wing</p>
+          </div>
+          <p class="font-bold underline mb-3 text-xs sm:text-sm">Subject: 15-Day Prior Intimation for Renewal / Completion of Leave &amp; License Agreement (Flat B/${escapeHtml(t.flat)})</p>
+          <p class="mb-3 text-xs sm:text-sm">Dear Member,</p>
+          <p class="mb-3 text-xs sm:text-sm">
+            As per Society records, your flat <strong>B/${escapeHtml(t.flat)}</strong> has been given on Leave &amp; License basis to <strong>${escapeHtml(t.name)}</strong> for the period from <strong>${escapeHtml(t.fromDate || '—')}</strong> to <strong>${escapeHtml(t.toDate || '—')}</strong>. Please note that this agreement <strong>${escapeHtml(statusLine)}</strong>.
+          </p>
+          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
+            <tbody>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-44">Flat No. / Owner</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(t.flat)} — ${escapeHtml(t.owner || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Tenant Name &amp; Contact</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.name)} (${escapeHtml(t.phone || '—')})</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Agreement Period</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.fromDate || '—')} to <strong>${escapeHtml(t.toDate || '—')}</strong></td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Society NOC Status</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold">${t.nocStatus === 'मिळाले' ? 'Received / Clear' : 'Pending'}</td></tr>
+            </tbody>
+          </table>
+          <p class="mb-2 text-xs sm:text-sm font-semibold">You are requested to submit the following documents to the Society Office before expiry / within 15 days:</p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
+            <li>Copy of renewed Registered Leave &amp; License Agreement (or written vacating intimation).</li>
+            <li>Updated Police Verification Certificate of the tenant(s).</li>
+            <li>Society NOC Application &amp; clearance of applicable Non-Occupancy / Maintenance dues.</li>
+            <li>Copy of KYC / Photo ID proof of tenant &amp; family members.</li>
+          </ol>
+          <p class="text-xs sm:text-sm mb-6">Cooperation from all members helps maintain complete society safety and statutory compliance under MCS Bye-laws.</p>
+          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] text-slate-500">Issued via Society Portal</p>
+              ${t.intimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">Intimation Logged: ${escapeHtml(t.intimationSentDate)}</p>` : ''}
+            </div>
+            <div class="text-right font-bold">
+              <p>For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</p>
+              <p class="mt-8">Hon. Secretary / Chairman</p>
+              <p class="text-xs font-normal text-slate-600">(Managing Committee)</p>
+            </div>
+          </div>`;
+      } else {
+        const statusLineMr = isExp
+          ? `मुदत ${Math.abs(st.diffDays)} दिवसांपूर्वी (दिनांक ${t.toDate} रोजी) संपलेली आहे`
+          : (st.diffDays === 0 ? `मुदत आज (दिनांक ${t.toDate} रोजी) संपत आहे` : `मुदत पुढील ${st.diffDays} दिवसांत (दिनांक ${t.toDate} रोजी) संपणार आहे`);
+        area.innerHTML = `
+          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
+            <h2 class="text-base sm:text-lg font-extrabold">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</h2>
+            <p class="text-xs font-medium text-slate-700">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</p>
+            <p class="text-xs text-slate-600">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</p>
+          </div>
+          <div class="flex justify-between text-xs font-semibold mb-4">
+            <span>संदर्भ क्र.: ${escapeHtml(refNo)}</span>
+            <span>दिनांक: ${escapeHtml(todayDispMr)}</span>
+          </div>
+          <div class="text-center mb-4">
+            <span class="inline-block px-4 py-1 border-2 border-slate-900 font-extrabold text-xs sm:text-sm">
+              भाडेकरार मुदत समाप्ती पूर्वसूचना पत्र (INTIMATION LETTER)
+            </span>
+          </div>
+          <div class="mb-4 text-xs sm:text-sm">
+            <p class="font-bold">प्रति,</p>
+            <p class="font-bold">श्री. / सौ. ${escapeHtml(t.owner || 'फ्लॅट मालक')}</p>
+            <p>फ्लॅट क्र. <strong>B/${escapeHtml(t.flat)}</strong>, शिवसाई संकुल बी विंग</p>
+          </div>
+          <p class="font-bold underline mb-3 text-xs sm:text-sm">विषय: फ्लॅट क्र. B/${escapeHtml(t.flat)} च्या भाडेकराराची मुदत संपण्याबाबत १५ दिवस पूर्वसूचना.</p>
+          <p class="mb-3 text-xs sm:text-sm">महोदय / महोदया,</p>
+          <p class="mb-3 text-xs sm:text-sm">
+            सोसायटीच्या दप्तरी नोंदीनुसार आपला फ्लॅट क्र. <strong>B/${escapeHtml(t.flat)}</strong> हा श्री./सौ. <strong>${escapeHtml(t.name)}</strong> यांना दिनांक <strong>${escapeHtml(t.fromDate || '—')}</strong> ते दिनांक <strong>${escapeHtml(t.toDate || '—')}</strong> या कालावधीसाठी भाडेतत्त्वावर दिलेला आहे. सदर भाडेकराराची <strong>${escapeHtml(statusLineMr)}</strong>.
+          </p>
+          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
+            <tbody>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-44">फ्लॅट क्र. व मालकाचे नाव</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(t.flat)} — ${escapeHtml(t.owner || '—')}</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">भाडेकरूचे नाव व संपर्क</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.name)} (${escapeHtml(t.phone || '—')})</td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">कराराचा कालावधी</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.fromDate || '—')} ते <strong>${escapeHtml(t.toDate || '—')}</strong></td></tr>
+              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">सोसायटी NOC स्थिती</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold">${escapeHtml(t.nocStatus || 'बाकी')}</td></tr>
+            </tbody>
+          </table>
+          <p class="mb-2 text-xs sm:text-sm font-semibold">तरी कृपया मुदत संपण्यापूर्वी (१५ दिवसांच्या आत) खालील कागदपत्रे सोसायटी कार्यालयात जमा करून सहकार्य करावे:</p>
+          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
+            <li>नवीन नोंदणीकृत भाडेकरारनामा प्रत (Registered Leave &amp; License Agreement) किंवा फ्लॅट रिकामा करण्याची लेखी पूर्वसूचना.</li>
+            <li>भाडेकरूंचे अद्ययावत पोलीस पडताळणी प्रमाणपत्र (Police Verification Certificate).</li>
+            <li>सोसायटी NOC अर्ज व थकीत देखभाल / नॉन-ऑक्युपन्सी शुल्काची पूर्तता.</li>
+            <li>भाडेकरू व कुटुंबीयांचे आधार/ओळखपत्र प्रत.</li>
+          </ol>
+          <p class="text-xs sm:text-sm mb-6">सोसायटीची सुरक्षितता व महाराष्ट्र सहकारी संस्था उपविधींच्या पालनासाठी आपले सहकार्य अपेक्षित आहे.</p>
+          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
+            <div>
+              <p class="text-[11px] text-slate-500">सोसायटी डिजिटल पोर्टलद्वारे जारी</p>
+              ${t.intimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">✅ इंटिमेशन नोंद: ${escapeHtml(t.intimationSentDate)}</p>` : ''}
+            </div>
+            <div class="text-right font-bold">
+              <p>शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</p>
+              <p class="mt-8">मानद सचिव / अध्यक्ष</p>
+              <p class="text-xs font-normal text-slate-600">(कार्यकारिणी समिती)</p>
+            </div>
+          </div>`;
+      }
+
+      // Wire personal & group WhatsApp links directly on the modal
+      const personalMsg = buildTenantIntimationMessage(t, activeIntimationLang, false);
+      const groupMsg = buildTenantIntimationMessage(t, activeIntimationLang, true);
+      const personalUrl = buildWhatsAppUrl(ownerPhone, personalMsg);
+      const lnkPers = document.getElementById('lnk-int-wa-personal');
+      const lnkGrp = document.getElementById('lnk-int-wa-group');
+      if (lnkPers) {
+        if (personalUrl) {
+          lnkPers.href = personalUrl;
+          lnkPers.classList.remove('opacity-50', 'pointer-events-none');
+          lnkPers.title = `मालक (${ownerPhone}) यांना वैयक्तिक WhatsApp पाठवा`;
+        } else {
+          lnkPers.href = buildWhatsAppGroupUrl(personalMsg);
+          lnkPers.classList.remove('opacity-50', 'pointer-events-none');
+          lnkPers.title = 'मोबाइल नंबर सेव्ह नाही — WhatsApp मध्ये संपर्क निवडून पाठवा';
+        }
+      }
+      if (lnkGrp) {
+        lnkGrp.href = buildWhatsAppGroupUrl(groupMsg);
+      }
+    }
+
+    function openIntimationLetterModal(tenantId, lang) {
+      if (!isAdmin()) return;
+      activeIntimationTenantId = Number(tenantId);
+      if (lang) activeIntimationLang = lang;
+      renderIntimationLetterContent();
+      openModal('modal-intimation-letter');
+    }
+
+    function markTenantIntimationSent(tenantId) {
+      if (!isAdmin()) return;
+      const t = (state.tenants || []).find(x => x.id === Number(tenantId));
+      if (!t) return;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      t.intimationSentDate = todayISO;
+      recordAuditEvent('भाडेकरार इंटिमेशन पाठवले', `फ्लॅट ${t.flat} — ${t.name} (अंतिम तारीख: ${t.toDate || '—'})`);
+      saveState();
+      renderAll();
+      if (activeIntimationTenantId === t.id) renderIntimationLetterContent();
+      renderAdminNotificationsModal();
+      showToast(`फ्लॅट ${t.flat} चे इंटिमेशन पाठवले म्हणून नोंदवले!`);
+    }
+
+    function renderAdminNotificationsModal() {
+      const host = document.getElementById('admin-notif-list');
+      const sumEl = document.getElementById('notif-modal-summary');
+      if (!host) return;
+      const allTenantAlerts = getTenantReminderItems();
+      const urgent15 = allTenantAlerts.filter(t => t.urgent15);
+      const otherTenantAlerts = allTenantAlerts.filter(t => !t.urgent15);
+      const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
+
+      if (sumEl) {
+        sumEl.textContent = urgent15.length
+          ? `🔴 ${urgent15.length} तातडीचे भाडेकरार (मुदत संपली / ≤१५ दिवस) • एकूण ${allTenantAlerts.length} अलर्ट`
+          : '✅ पुढील १५ दिवसांत कोणताही भाडेकरार संपत नाही.';
+      }
+
+      const cards = [];
+      if (accPending.length) {
+        cards.push(`
+          <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-amber-950">🔐 आर्थिक हिशोब परवानगी विनंत्या (${accPending.length})</div>
+              <div class="text-[11px] text-amber-800">फ्लॅट: ${escapeHtml(accPending.map(p => p.flat).join(', '))}</div>
+            </div>
+            <button type="button" id="btn-notif-goto-acc" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold self-start sm:self-auto">मंजूर करा →</button>
+          </div>`);
+      }
+
+      const renderTenantNotifCard = (t, isUrgent) => {
+        const stText = t.expired
+          ? `🔴 मुदत संपली (${Math.abs(t.diffDays)} दिवसांपूर्वी — ${t.toDate})`
+          : (t.expiring15 ? `🟠 ${t.diffDays === 0 ? 'आज संपणार!' : t.diffDays + ' दिवसांत संपणार'} (${t.toDate})`
+            : (t.expiringSoon ? `🟡 ${t.diffDays} दिवसांत संपणार (${t.toDate})` : '🟡 NOC बाकी'));
+        const persMsg = buildTenantIntimationMessage(t, 'mr', false);
+        const grpMsg = buildTenantIntimationMessage(t, 'mr', true);
+        const persUrl = buildWhatsAppUrl(t.ownerPhone, persMsg) || buildWhatsAppGroupUrl(persMsg);
+        const grpUrl = buildWhatsAppGroupUrl(grpMsg);
+        return `
+          <div class="p-3.5 rounded-xl border-2 ${isUrgent ? 'bg-rose-50/75 border-rose-300' : 'bg-amber-50/60 border-amber-200'} space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(t.flat)} — ${escapeHtml(t.name)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${t.expired ? 'bg-rose-200 text-rose-900' : 'bg-orange-100 text-orange-900'}">${escapeHtml(stText)}</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-0.5">मालक: <strong>${escapeHtml(t.owner || '—')}</strong>${t.ownerPhone ? ` • 📞 ${escapeHtml(t.ownerPhone)}` : ''} • NOC: ${escapeHtml(t.nocStatus || 'बाकी')}</div>
+              </div>
+              ${t.intimationSentDate
+                ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start">✅ पाठवले: ${escapeHtml(t.intimationSentDate)}</span>`
+                : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 self-start">⏳ इंटिमेशन बाकी</span>`}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+              <button type="button" data-intimation-tenant="${t.id}" class="open-intimation-btn px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition">📄 इंटिमेशन लेटर (PDF)</button>
+              <a href="${escapeHtml(persUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 पर्सनल WhatsApp</a>
+              <a href="${escapeHtml(grpUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">📢 ग्रुप WhatsApp</a>
+              <button type="button" data-mark-int-sent="${t.id}" class="mark-int-sent-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 text-xs font-bold transition">✓ पाठवले नोंदवा</button>
+            </div>
+          </div>`;
+      };
+
+      urgent15.forEach(t => cards.push(renderTenantNotifCard(t, true)));
+      otherTenantAlerts.forEach(t => cards.push(renderTenantNotifCard(t, false)));
+
+      host.innerHTML = cards.length
+        ? cards.join('')
+        : '<div class="p-6 text-center rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold">🎉 सध्या कोणतेही तातडीचे भाडेकरार नोटिफिकेशन नाही!</div>';
+    }
+
+    function triggerBrowserPhoneNotif(title, body) {
+      try {
+        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+          new Notification(title, { body, icon: '/favicon.ico' });
+        }
+      } catch (e) {}
+    }
+
+    function updateAdminAgreementNotifications() {
+      const bellBadge = document.getElementById('admin-notif-badge');
+      const tabBadge = document.getElementById('tenants-nav-badge');
+      const dashBar = document.getElementById('dash-agreement-notif-bar');
+      const dashText = document.getElementById('dash-agreement-notif-text');
+
+      if (!isAdmin()) {
+        if (bellBadge) bellBadge.classList.add('hidden');
+        if (tabBadge) tabBadge.classList.add('hidden');
+        if (dashBar) dashBar.classList.add('hidden');
+        return;
+      }
+
+      const urgent15 = getUrgent15DayTenantAlerts();
+      const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
+      const totalNotifs = urgent15.length + accPending.length;
+
+      if (bellBadge) {
+        if (totalNotifs > 0) {
+          bellBadge.textContent = String(totalNotifs);
+          bellBadge.classList.remove('hidden');
+        } else {
+          bellBadge.classList.add('hidden');
+        }
+      }
+      if (tabBadge) {
+        if (urgent15.length > 0) {
+          tabBadge.textContent = String(urgent15.length);
+          tabBadge.classList.remove('hidden');
+        } else {
+          tabBadge.classList.add('hidden');
+        }
+      }
+      if (dashBar) {
+        if (urgent15.length > 0) {
+          const expCount = urgent15.filter(t => t.expired).length;
+          const soonCount = urgent15.filter(t => t.expiring15).length;
+          const flatSummary = urgent15.map(t => `फ्लॅट ${t.flat} (${t.expired ? 'संपली' : (t.diffDays + ' दिवस')})`).join(', ');
+          if (dashText) {
+            dashText.textContent = `${expCount ? expCount + ' करार मुदत संपली' : ''}${expCount && soonCount ? ' व ' : ''}${soonCount ? soonCount + ' करार ≤१५ दिवसांत संपणार' : ''} — ${flatSummary}`;
+          }
+          dashBar.classList.remove('hidden');
+
+          // Show one-time phone-style toast/browser alert per Admin session for unsent urgent agreements
+          const unsentUrgent = urgent15.filter(t => !t.intimationSentDate);
+          if (!adminAgreementNotifToasted && unsentUrgent.length > 0) {
+            adminAgreementNotifToasted = true;
+            const alertMsg = `🔔 ${unsentUrgent.length} भाडेकरारांची मुदत संपली / १५ दिवसांत संपणार आहे! वरच्या 🔔 नोटिफिकेशनवरून इंटिमेशन PDF व WhatsApp पाठवा.`;
+            setTimeout(() => showToast(alertMsg), 700);
+            triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — भाडेकरार अलर्ट', flatSummary);
+          }
+        } else {
+          dashBar.classList.add('hidden');
+        }
+      }
+    }
+
     function renderAll() {
       renderWaterTaxInfo();
       applyRoleUI();
       renderDashboard();
       renderMembers();
       renderTenants();
+      updateAdminAgreementNotifications();
       renderMaintenance();
       renderNotices();
       renderAccounting();
@@ -14520,6 +15025,137 @@
             margin: 8,
             filename,
             image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          }).from(area).save();
+        });
+      }
+
+      // ================= 15-DAY INTIMATION & ADMIN NOTIFICATION LISTENERS =================
+      function openAdminNotifDrawer() {
+        if (!isAdmin()) return;
+        renderAdminNotificationsModal();
+        openModal('modal-admin-notifications');
+      }
+
+      const btnAdminNotifBell = document.getElementById('btn-admin-notif-bell');
+      if (btnAdminNotifBell) btnAdminNotifBell.addEventListener('click', openAdminNotifDrawer);
+
+      const btnDashOpenNotif = document.getElementById('btn-dash-open-notif-drawer');
+      if (btnDashOpenNotif) btnDashOpenNotif.addEventListener('click', openAdminNotifDrawer);
+
+      function requestPhoneNotifPermission() {
+        if (typeof Notification === 'undefined') {
+          showToast('या ब्राउझरमध्ये अ‍ॅप-इन नोटिफिकेशन सुरू आहे (वरच्या 🔔 बेलवर सर्व अलर्ट दिसतील).');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          const urgent15 = getUrgent15DayTenantAlerts();
+          triggerBrowserPhoneNotif(
+            'शिवसाई संकुल बी विंग — नोटिफिकेशन सक्रिय',
+            urgent15.length ? `${urgent15.length} भाडेकरारांचे १५-दिवस अलर्ट उपलब्ध आहेत.` : 'सध्या कोणतेही तातडीचे अलर्ट नाही.'
+          );
+          showToast('फोन नोटिफिकेशन आधीच सुरू आहे!');
+          return;
+        }
+        Notification.requestPermission().then(perm => {
+          if (perm === 'granted') {
+            showToast('📲 फोन नोटिफिकेशन यशस्वीरित्या सुरू झाले!');
+            const urgent15 = getUrgent15DayTenantAlerts();
+            if (urgent15.length) {
+              triggerBrowserPhoneNotif('भाडेकरार १५-दिवस अलर्ट', `${urgent15.length} भाडेकरारांची मुदत संपली / १५ दिवसांत संपणार आहे.`);
+            }
+          } else {
+            showToast('फोन नोटिफिकेशन परवानगी दिली नाही — अ‍ॅपमधील 🔔 बेलवर सर्व अलर्ट दिसत राहतील.');
+          }
+        }).catch(() => {
+          showToast('अ‍ॅपमधील 🔔 बेलवर सर्व १५-दिवस अलर्ट दिसत राहतील.');
+        });
+      }
+
+      const btnEnablePhoneNotif = document.getElementById('btn-enable-phone-notif');
+      if (btnEnablePhoneNotif) btnEnablePhoneNotif.addEventListener('click', requestPhoneNotifPermission);
+      const btnNotifEnableBrowser = document.getElementById('btn-notif-enable-browser');
+      if (btnNotifEnableBrowser) btnNotifEnableBrowser.addEventListener('click', requestPhoneNotifPermission);
+
+      const btnNotifSendAllGrp = document.getElementById('btn-notif-send-all-group');
+      if (btnNotifSendAllGrp) {
+        btnNotifSendAllGrp.addEventListener('click', () => {
+          const msg = buildActiveReminderGroupMessage('tenants');
+          if (!msg) { showToast('पाठवण्यासाठी कोणताही भाडेकरार अलर्ट नाही.'); return; }
+          const a = document.createElement('a');
+          a.href = buildWhatsAppGroupUrl(msg);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          showToast('WhatsApp उघडले आहे — भाडेकरार अलर्ट सोसायटी ग्रुपवर पाठवा!');
+        });
+      }
+
+      // Delegated clicks for Intimation Letter PDF & Mark Sent buttons across Tenants tab, Reminders, & Notification Drawer
+      document.body.addEventListener('click', (e) => {
+        if (!isAdmin()) return;
+        const intBtn = e.target.closest('.open-intimation-btn');
+        if (intBtn) {
+          openIntimationLetterModal(Number(intBtn.dataset.intimationTenant));
+          return;
+        }
+        const markBtn = e.target.closest('.mark-int-sent-btn');
+        if (markBtn) {
+          markTenantIntimationSent(Number(markBtn.dataset.markIntSent));
+          return;
+        }
+        if (e.target.closest('#btn-notif-goto-acc')) {
+          closeModal('modal-admin-notifications');
+          switchTab('accounting');
+        }
+      });
+
+      const btnIntLangMr = document.getElementById('btn-int-lang-mr');
+      if (btnIntLangMr) {
+        btnIntLangMr.addEventListener('click', () => {
+          activeIntimationLang = 'mr';
+          renderIntimationLetterContent();
+        });
+      }
+      const btnIntLangEn = document.getElementById('btn-int-lang-en');
+      if (btnIntLangEn) {
+        btnIntLangEn.addEventListener('click', () => {
+          activeIntimationLang = 'en';
+          renderIntimationLetterContent();
+        });
+      }
+      const btnIntMarkSent = document.getElementById('btn-int-mark-sent');
+      if (btnIntMarkSent) {
+        btnIntMarkSent.addEventListener('click', () => {
+          if (activeIntimationTenantId != null) markTenantIntimationSent(activeIntimationTenantId);
+        });
+      }
+      const btnIntCopyMsg = document.getElementById('btn-int-copy-msg');
+      if (btnIntCopyMsg) {
+        btnIntCopyMsg.addEventListener('click', () => {
+          const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+          if (!t) return;
+          copyTextVal(buildTenantIntimationMessage(t, activeIntimationLang, false), 'इंटिमेशन WhatsApp मेसेज');
+        });
+      }
+      const btnIntDownloadPdf = document.getElementById('btn-int-download-pdf');
+      if (btnIntDownloadPdf) {
+        btnIntDownloadPdf.addEventListener('click', () => {
+          const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+          const area = document.getElementById('intimation-letter-print-area');
+          if (!t || !area) return;
+          if (typeof html2pdf === 'undefined') { window.print(); return; }
+          const flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
+          const langTag = activeIntimationLang === 'en' ? 'English' : 'Marathi';
+          const filename = `Intimation_Letter_Flat_${flatTag}_${langTag}.pdf`;
+          showToast(`${filename} तयार होत आहे...`);
+          html2pdf().set({
+            margin: 10,
+            filename,
+            image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
           }).from(area).save();
