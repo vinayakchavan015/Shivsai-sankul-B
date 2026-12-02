@@ -624,6 +624,10 @@
             <button id="btn-top-view-cert" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">📜 शेअर सर्टिफिकेट पहा</button>
             <button id="btn-top-nom-mr" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition">📝 नॉमिनेशन फॉर्म (मराठी)</button>
             <button id="btn-top-nom-en" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition">📝 Nomination Form (English)</button>
+            <button id="btn-open-mobile-update-entry" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 shadow-xs">
+              📱 मोबाइल नंबर अपडेट
+              <span id="mob-req-badge" class="hidden px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-none">0</span>
+            </button>
             <button id="btn-open-member-modal" type="button" class="admin-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2 self-start sm:self-auto">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             नवीन सभासद जोडा
@@ -2337,6 +2341,98 @@
     </div>
   </div>
 
+  <!-- MODAL: Quick Single-Flat Mobile Number Update (Admin Direct Save / Member Request) -->
+  <div id="modal-quick-mobile-update" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-200">
+        <div>
+          <h3 id="qmob-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">📱 मोबाइल नंबर अपडेट करा</h3>
+          <p id="qmob-modal-sub" class="text-xs text-slate-500 mt-0.5">फ्लॅट धारकाचा चालू १० अंकी मोबाइल / WhatsApp नंबर</p>
+        </div>
+        <button data-close="modal-quick-mobile-update" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="form-quick-mobile-update" class="space-y-3.5 mt-4">
+        <input type="hidden" id="qmob-flat" />
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="text-slate-500">फ्लॅट व सभासद:</div>
+          <div id="qmob-member-label" class="font-bold text-slate-900 text-sm mt-0.5">—</div>
+          <div class="text-slate-500 mt-1">सध्याचा नंबर: <span id="qmob-current-phone" class="font-semibold text-slate-800">—</span></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">नवीन १० अंकी मोबाइल नंबर *</label>
+          <input id="qmob-new-phone" type="tel" required inputmode="numeric" maxlength="15" placeholder="उदा. 9820123456" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">WhatsApp पावत्या व सूचनांसाठी चालू १० अंकी नंबर टाका.</p>
+        </div>
+        <label id="qmob-pin-sync-wrap" class="admin-only hidden flex items-start gap-2 p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs text-teal-950 cursor-pointer">
+          <input id="qmob-sync-pin" type="checkbox" class="mt-0.5 rounded accent-teal-700" />
+          <span>या नवीन नंबरचे शेवटचे ४ अंक लॉगिन PIN म्हणूनही अपडेट करा</span>
+        </label>
+        <div id="qmob-member-note" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
+          तुमची मोबाइल अपडेट विनंती ॲडमिनकडे पाठवली जाईल. ॲडमिनने मंजूर केल्यावर तुमचा नंबर लगेच अपडेट होईल.
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="modal-quick-mobile-update" class="close-modal-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">रद्द करा</button>
+          <button id="qmob-submit-btn" type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs">💾 सेव्ह करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Admin Bulk Mobile Number Updater -->
+  <div id="modal-bulk-mobile-update" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[93vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📱 सर्व सभासदांचे मोबाइल नंबर अपडेट (Bulk Mobile Updater)</h3>
+          <p class="text-xs text-slate-500 mt-0.5">सर्व फ्लॅट्सचे मोबाइल नंबर एकाच ठिकाणी पटकन अपडेट करा व सभासदांच्या विनंत्या मंजूर करा</p>
+        </div>
+        <button data-close="modal-bulk-mobile-update" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+
+      <!-- Pending Member Mobile Requests Strip -->
+      <div id="bmob-pending-wrap" class="hidden mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-2">
+        <div class="text-xs font-extrabold text-amber-950">📩 सभासदांकडून आलेल्या मोबाइल अपडेट विनंत्या:</div>
+        <div id="bmob-pending-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Filter & Stats Bar -->
+      <div class="mt-3 flex flex-wrap items-center gap-2 pb-3 border-b border-slate-100">
+        <input id="bmob-search" type="text" placeholder="फ्लॅट क्र. किंवा मालकाचे नाव शोधा..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-900 cursor-pointer select-none">
+          <input id="bmob-only-missing" type="checkbox" class="rounded accent-rose-600" />
+          फक्त अपडेट बाकी
+        </label>
+        <div id="bmob-stats" class="text-[11px] font-bold text-slate-600 px-2.5 py-1 rounded-lg bg-slate-100"></div>
+      </div>
+
+      <!-- Editable Flats Table -->
+      <div class="flex-1 overflow-auto mt-2.5 border border-slate-200 rounded-xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+            <tr>
+              <th class="py-2.5 px-3 w-20">फ्लॅट</th>
+              <th class="py-2.5 px-3">मालकाचे नाव</th>
+              <th class="py-2.5 px-3 w-56">मोबाइल / WhatsApp नंबर (१० अंक)</th>
+              <th class="py-2.5 px-3 w-28 text-center">स्थिती</th>
+            </tr>
+          </thead>
+          <tbody id="bmob-table-body" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-3 pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-teal-900 cursor-pointer">
+          <input id="bmob-sync-empty-pin" type="checkbox" class="rounded accent-teal-700" />
+          <span>ज्या सभासदांचा लॉगिन PIN रिकामा आहे, त्यांना नवीन नंबरचे शेवटचे ४ अंक PIN सेट करा</span>
+        </label>
+        <div class="flex items-center gap-2 self-end sm:self-auto shrink-0">
+          <button data-close="modal-bulk-mobile-update" type="button" class="close-modal-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100">बंद करा</button>
+          <button id="btn-bmob-save-all" type="button" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition">💾 सर्व बदल एकत्र सेव्ह करा</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Save Property Tax Number -->
   <div id="modal-prop-no" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
@@ -2582,6 +2678,9 @@
           </a>
           <button id="btn-int-copy-msg" type="button" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
             📋 मेसेज कॉपी
+          </button>
+          <button id="btn-int-print-letter" type="button" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+            🖨️ प्रिंट
           </button>
           <button id="btn-int-download-pdf" type="button" class="px-4 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
             ⬇️ PDF डाउनलोड करा
@@ -9462,13 +9561,36 @@
         m.phone.toLowerCase().includes(query)
       ).sort((a, b) => String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true }));
 
+      const mobMap = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
+      const pendingMobReqs = Object.values(mobMap).filter(x => x && x.type === 'mobile_update' && x.reqStatus === 'pending');
+      const mobReqBadge = document.getElementById('mob-req-badge');
+      if (mobReqBadge) {
+        if (isAdmin() && pendingMobReqs.length > 0) {
+          mobReqBadge.textContent = String(pendingMobReqs.length);
+          mobReqBadge.classList.remove('hidden');
+        } else {
+          mobReqBadge.classList.add('hidden');
+        }
+      }
+
       const tbody = document.getElementById('members-table-body');
       tbody.innerHTML = filtered.length
-        ? filtered.map(m => `
+        ? filtered.map(m => {
+          const pendReq = mobMap['__mob_' + String(m.flat)];
+          const hasPendReq = Boolean(pendReq && pendReq.type === 'mobile_update' && pendReq.reqStatus === 'pending' && pendReq.newPhone);
+          return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 px-3 font-bold text-teal-800">${escapeHtml(m.flat)}</td>
             <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(m.name)}</td>
-            <td class="py-3 px-3 text-slate-600">${m.phone ? `<a href="tel:${escapeHtml(m.phone)}" class="text-teal-700 font-medium hover:underline">${escapeHtml(m.phone)}</a>` : '<span class="text-xs text-slate-400">अपडेट बाकी</span>'}</td>
+            <td class="py-3 px-3 text-slate-600">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${m.phone ? `<a href="tel:${escapeHtml(m.phone)}" class="text-teal-700 font-medium hover:underline">${escapeHtml(m.phone)}</a>` : '<span class="text-xs text-slate-400">अपडेट बाकी</span>'}
+                <button type="button" data-mobile-flat="${escapeHtml(m.flat)}" class="quick-mobile-btn text-[11px] px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-semibold transition" title="मोबाइल नंबर अपडेट करा">✏️ अपडेट</button>
+              </div>
+              ${hasPendReq ? (isAdmin()
+                ? `<div class="mt-1 flex items-center gap-1 flex-wrap"><span class="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">📩 विनंती: ${escapeHtml(pendReq.newPhone)}</span><button type="button" data-approve-mob-flat="${escapeHtml(m.flat)}" class="approve-mobile-req-btn text-[10px] px-1.5 py-0.5 rounded bg-emerald-700 hover:bg-emerald-800 text-white font-bold">✓ मंजूर</button></div>`
+                : `<div class="mt-1 text-[10px] font-semibold text-amber-700">⏳ विनंती पाठवली: ${escapeHtml(pendReq.newPhone)} (मंजुरी बाकी)</div>`) : ''}
+            </td>
             <td class="py-3 px-3 text-xs">
               <div class="font-bold text-amber-800">क्र. ${escapeHtml(m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2,'0'))}</div>
               <div class="text-[11px] text-slate-500 mb-1">शेअर्स: ${escapeHtml(m.shareFrom || String(((parseInt(m.flat,10)||1)-1)*10+1).padStart(3,'0'))} ते ${escapeHtml(m.shareTo || String((parseInt(m.flat,10)||1)*10).padStart(3,'0'))}</div>
@@ -9489,7 +9611,8 @@
                 <button data-edit-member="${m.id}" class="edit-member-btn text-xs font-semibold text-teal-700 hover:underline">संपादित</button>
                 <button data-del-member="${m.id}" class="del-member-btn text-xs font-semibold text-rose-600 hover:underline">काढा</button>
               </td>` : ''}
-          </tr>`).join('')
+          </tr>`;
+        }).join('')
         : `<tr><td colspan="${isAdmin() ? 7 : 6}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
     }
 
@@ -15063,6 +15186,18 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
       });
 
       document.getElementById('members-table-body').addEventListener('click', (e) => {
+        const quickMobBtn = e.target.closest('.quick-mobile-btn');
+        if (quickMobBtn) {
+          const fl = quickMobBtn.dataset.mobileFlat;
+          if (fl && typeof window.openQuickMobileModal === 'function') window.openQuickMobileModal(fl);
+          return;
+        }
+        const approveMobBtn = e.target.closest('.approve-mobile-req-btn');
+        if (approveMobBtn && isAdmin()) {
+          const fl = approveMobBtn.dataset.approveMobFlat;
+          if (fl && typeof window.approveMemberMobileRequest === 'function') window.approveMemberMobileRequest(fl);
+          return;
+        }
         const nomBtn = e.target.closest('.open-nom-btn');
         if (nomBtn) {
           const m = state.members.find(x => String(x.id) === String(nomBtn.dataset.id));
@@ -15081,6 +15216,298 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         if (!m) return;
         openShareCertForMember(m);
       });
+
+      // ================= MOBILE NUMBER UPDATE FACILITY (ADMIN BULK + QUICK + MEMBER REQUEST) =================
+      (function initMobileNumberUpdater() {
+        function cleanPhoneInput(raw) {
+          let d = String(raw || '').replace(/\D/g, '');
+          if (d.length === 12 && d.startsWith('91')) d = d.slice(2);
+          else if (d.length === 11 && d.startsWith('0')) d = d.slice(1);
+          return d;
+        }
+
+        function isValidIndianMobile(raw) {
+          const d = cleanPhoneInput(raw);
+          return /^[6-9]\d{9}$/.test(d) || /^\d{10}$/.test(d);
+        }
+
+        function getMobReqMap() {
+          if (!state.accountingAccess || typeof state.accountingAccess !== 'object') state.accountingAccess = {};
+          return state.accountingAccess;
+        }
+
+        window.openQuickMobileModal = function openQuickMobileModal(flat) {
+          const targetFlat = (!isAdmin() && loggedInFlat) ? String(loggedInFlat) : String(flat || '');
+          const mem = (state.members || []).find(m => String(m.flat) === targetFlat);
+          if (!mem) return;
+          document.getElementById('qmob-flat').value = targetFlat;
+          document.getElementById('qmob-member-label').textContent = `फ्लॅट ${mem.flat} — ${mem.name}`;
+          document.getElementById('qmob-current-phone').textContent = mem.phone || 'अपडेट बाकी';
+          const inp = document.getElementById('qmob-new-phone');
+          const req = getMobReqMap()['__mob_' + targetFlat];
+          inp.value = (req && req.reqStatus === 'pending' && req.newPhone) ? req.newPhone : (mem.phone || '');
+          const pinWrap = document.getElementById('qmob-pin-sync-wrap');
+          const pinChk = document.getElementById('qmob-sync-pin');
+          const memNote = document.getElementById('qmob-member-note');
+          const subBtn = document.getElementById('qmob-submit-btn');
+          if (pinChk) pinChk.checked = false;
+          if (isAdmin()) {
+            if (pinWrap) pinWrap.classList.remove('hidden');
+            if (memNote) memNote.classList.add('hidden');
+            if (subBtn) subBtn.textContent = '💾 मोबाइल नंबर सेव्ह करा';
+          } else {
+            if (pinWrap) pinWrap.classList.add('hidden');
+            if (memNote) memNote.classList.remove('hidden');
+            if (subBtn) subBtn.textContent = '📩 अपडेट विनंती पाठवा';
+          }
+          openModal('modal-quick-mobile-update');
+          setTimeout(() => { try { inp.focus(); inp.select(); } catch {} }, 80);
+        };
+
+        window.approveMemberMobileRequest = function approveMemberMobileRequest(flat) {
+          if (!isAdmin()) return;
+          const map = getMobReqMap();
+          const key = '__mob_' + String(flat);
+          const req = map[key];
+          if (!req || !req.newPhone) return;
+          const mem = (state.members || []).find(m => String(m.flat) === String(flat));
+          if (!mem) return;
+          const cleaned = cleanPhoneInput(req.newPhone);
+          mem.phone = cleaned;
+          delete map[key];
+          recordAuditEvent('मोबाइल नंबर विनंती मंजूर', `फ्लॅट ${flat} → ${cleaned}`);
+          saveState();
+          renderAll();
+          if (!document.getElementById('modal-bulk-mobile-update').classList.contains('hidden')) {
+            renderBulkMobileModal();
+          }
+          showToast(`✅ फ्लॅट ${flat} चा मोबाइल नंबर (${cleaned}) अपडेट झाला!`);
+        };
+
+        function rejectMemberMobileRequest(flat) {
+          if (!isAdmin()) return;
+          const map = getMobReqMap();
+          const key = '__mob_' + String(flat);
+          if (map[key]) {
+            delete map[key];
+            saveState();
+            renderAll();
+            renderBulkMobileModal();
+            showToast(`फ्लॅट ${flat} ची मोबाइल अपडेट विनंती नाकारली.`);
+          }
+        }
+
+        const qForm = document.getElementById('form-quick-mobile-update');
+        if (qForm) {
+          qForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fl = document.getElementById('qmob-flat').value;
+            const rawPhone = (document.getElementById('qmob-new-phone').value || '').trim();
+            const cleaned = cleanPhoneInput(rawPhone);
+            if (!isValidIndianMobile(cleaned)) {
+              showToast('कृपया वैध १० अंकी मोबाइल नंबर टाका (उदा. 9820123456).');
+              return;
+            }
+            const mem = (state.members || []).find(m => String(m.flat) === String(fl));
+            if (!mem) return;
+
+            if (isAdmin()) {
+              mem.phone = cleaned;
+              const syncPin = Boolean((document.getElementById('qmob-sync-pin') || {}).checked);
+              if (syncPin) mem.pin = cleaned.slice(-4);
+              const map = getMobReqMap();
+              delete map['__mob_' + String(fl)];
+              recordAuditEvent('मोबाइल नंबर अपडेट', `फ्लॅट ${fl} → ${cleaned}`);
+              saveState();
+              closeModal('modal-quick-mobile-update');
+              renderAll();
+              showToast(`✅ फ्लॅट ${fl} चा मोबाइल नंबर (${cleaned}) सेव्ह झाला!`);
+            } else {
+              const map = getMobReqMap();
+              map['__mob_' + String(fl)] = {
+                type: 'mobile_update',
+                flat: String(fl),
+                memberName: mem.name || '',
+                oldPhone: mem.phone || '',
+                newPhone: cleaned,
+                requestedAt: Date.now(),
+                reqStatus: 'pending'
+              };
+              recordAuditEvent('सभासद मोबाइल अपडेट विनंती', `फ्लॅट ${fl} → ${cleaned}`);
+              saveState(['accountingAccess', 'auditLog']);
+              closeModal('modal-quick-mobile-update');
+              renderAll();
+              showToast(`📩 फ्लॅट ${fl} साठी मोबाइल नंबर (${cleaned}) अपडेट विनंती ॲडमिनकडे पाठवली!`);
+            }
+          });
+        }
+
+        function renderBulkMobileModal() {
+          if (!isAdmin()) return;
+          const searchQ = ((document.getElementById('bmob-search') || {}).value || '').trim().toLowerCase();
+          const onlyMissing = Boolean((document.getElementById('bmob-only-missing') || {}).checked);
+
+          const map = getMobReqMap();
+          const pendReqs = Object.values(map).filter(x => x && x.type === 'mobile_update' && x.reqStatus === 'pending');
+          const pendWrap = document.getElementById('bmob-pending-wrap');
+          const pendList = document.getElementById('bmob-pending-list');
+          if (pendWrap && pendList) {
+            if (pendReqs.length) {
+              pendWrap.classList.remove('hidden');
+              pendList.innerHTML = pendReqs.map(r => `
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-amber-200 rounded-lg px-3 py-1.5 text-xs">
+                  <div>
+                    <strong class="text-slate-900">फ्लॅट ${escapeHtml(r.flat)}</strong> (${escapeHtml(r.memberName || '')}):
+                    <span class="text-slate-500">${escapeHtml(r.oldPhone || 'नाही')}</span> →
+                    <strong class="text-emerald-800">${escapeHtml(r.newPhone)}</strong>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-bmob-approve="${escapeHtml(r.flat)}" class="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold">✓ स्वीकारा</button>
+                    <button type="button" data-bmob-reject="${escapeHtml(r.flat)}" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-[11px] font-bold">✗ नाकारा</button>
+                  </div>
+                </div>`).join('');
+            } else {
+              pendWrap.classList.add('hidden');
+            }
+          }
+
+          const allMembers = [...(state.members || [])].sort((a, b) =>
+            String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+          );
+          const withPhoneCount = allMembers.filter(m => String(m.phone || '').replace(/\D/g, '').length >= 10).length;
+          const missingCount = allMembers.length - withPhoneCount;
+          const statsEl = document.getElementById('bmob-stats');
+          if (statsEl) {
+            statsEl.textContent = `✅ अपडेट: ${withPhoneCount}/${allMembers.length} • ⏳ बाकी: ${missingCount}`;
+          }
+
+          const visible = allMembers.filter(m => {
+            if (onlyMissing && String(m.phone || '').replace(/\D/g, '').length >= 10) return false;
+            if (searchQ && !String(m.flat).toLowerCase().includes(searchQ) && !String(m.name || '').toLowerCase().includes(searchQ) && !String(m.phone || '').toLowerCase().includes(searchQ)) return false;
+            return true;
+          });
+
+          const tbody = document.getElementById('bmob-table-body');
+          if (!tbody) return;
+          tbody.innerHTML = visible.length
+            ? visible.map(m => {
+              const digits = cleanPhoneInput(m.phone);
+              const ok = digits.length === 10;
+              return `<tr class="hover:bg-slate-50/80">
+                <td class="py-2 px-3 font-extrabold text-teal-800 whitespace-nowrap">${escapeHtml(m.flat)}</td>
+                <td class="py-2 px-3 text-slate-800 font-medium">${escapeHtml(m.name)}</td>
+                <td class="py-2 px-3">
+                  <input type="tel" inputmode="numeric" maxlength="15" data-bmob-input-flat="${escapeHtml(m.flat)}" value="${escapeHtml(m.phone || '')}" placeholder="10 अंकी नंबर टाका..." class="bmob-phone-input w-full px-2.5 py-1.5 rounded-lg border ${ok ? 'border-emerald-300 bg-emerald-50/30' : 'border-slate-300 bg-white'} text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none" />
+                </td>
+                <td class="py-2 px-3 text-center whitespace-nowrap">
+                  <span data-bmob-status="${escapeHtml(m.flat)}" class="text-[11px] font-bold ${ok ? 'text-emerald-700' : 'text-amber-600'}">${ok ? '✅ वैध' : '⏳ बाकी'}</span>
+                </td>
+              </tr>`;
+            }).join('')
+            : '<tr><td colspan="4" class="py-8 text-center text-slate-500">कोणतेही फ्लॅट आढळले नाहीत.</td></tr>';
+        }
+
+        const btnEntry = document.getElementById('btn-open-mobile-update-entry');
+        if (btnEntry) {
+          btnEntry.addEventListener('click', () => {
+            if (isAdmin()) {
+              const sEl = document.getElementById('bmob-search');
+              const mEl = document.getElementById('bmob-only-missing');
+              if (sEl) sEl.value = '';
+              if (mEl) mEl.checked = false;
+              renderBulkMobileModal();
+              openModal('modal-bulk-mobile-update');
+            } else if (loggedInFlat) {
+              window.openQuickMobileModal(loggedInFlat);
+            }
+          });
+        }
+
+        const bmobSearch = document.getElementById('bmob-search');
+        const bmobOnlyMiss = document.getElementById('bmob-only-missing');
+        if (bmobSearch) bmobSearch.addEventListener('input', renderBulkMobileModal);
+        if (bmobOnlyMiss) bmobOnlyMiss.addEventListener('change', renderBulkMobileModal);
+
+        const bmobPendList = document.getElementById('bmob-pending-list');
+        if (bmobPendList) {
+          bmobPendList.addEventListener('click', (ev) => {
+            const appBtn = ev.target.closest('[data-bmob-approve]');
+            if (appBtn) { window.approveMemberMobileRequest(appBtn.dataset.bmobApprove); return; }
+            const rejBtn = ev.target.closest('[data-bmob-reject]');
+            if (rejBtn) { rejectMemberMobileRequest(rejBtn.dataset.bmobReject); }
+          });
+        }
+
+        const bmobTbody = document.getElementById('bmob-table-body');
+        if (bmobTbody) {
+          bmobTbody.addEventListener('input', (ev) => {
+            const inp = ev.target.closest('.bmob-phone-input');
+            if (!inp) return;
+            const fl = inp.dataset.bmobInputFlat;
+            const val = inp.value.trim();
+            const stEl = document.querySelector(`[data-bmob-status="${CSS.escape(fl)}"]`);
+            if (!val) {
+              inp.className = 'bmob-phone-input w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none';
+              if (stEl) { stEl.textContent = '⏳ बाकी'; stEl.className = 'text-[11px] font-bold text-amber-600'; }
+            } else if (isValidIndianMobile(val)) {
+              inp.className = 'bmob-phone-input w-full px-2.5 py-1.5 rounded-lg border border-emerald-400 bg-emerald-50/40 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-emerald-500 outline-none';
+              if (stEl) { stEl.textContent = '✅ वैध'; stEl.className = 'text-[11px] font-bold text-emerald-700'; }
+            } else {
+              inp.className = 'bmob-phone-input w-full px-2.5 py-1.5 rounded-lg border border-rose-400 bg-rose-50/50 text-xs sm:text-sm font-semibold focus:ring-2 focus:ring-rose-500 outline-none';
+              if (stEl) { stEl.textContent = '❌ १० अंक हवे'; stEl.className = 'text-[11px] font-bold text-rose-600'; }
+            }
+          });
+        }
+
+        const btnSaveAllMob = document.getElementById('btn-bmob-save-all');
+        if (btnSaveAllMob) {
+          btnSaveAllMob.addEventListener('click', () => {
+            if (!isAdmin()) return;
+            const inputs = Array.from(document.querySelectorAll('.bmob-phone-input'));
+            const invalidFlats = [];
+            const updates = [];
+            inputs.forEach(inp => {
+              const fl = inp.dataset.bmobInputFlat;
+              const raw = inp.value.trim();
+              if (!raw) {
+                updates.push({ flat: fl, phone: '' });
+              } else if (isValidIndianMobile(raw)) {
+                updates.push({ flat: fl, phone: cleanPhoneInput(raw) });
+              } else {
+                invalidFlats.push(fl);
+              }
+            });
+            if (invalidFlats.length) {
+              showToast(`❌ चुकीचा नंबर (१० अंक आवश्यक): फ्लॅट ${invalidFlats.slice(0, 5).join(', ')}`);
+              return;
+            }
+            const syncEmptyPin = Boolean((document.getElementById('bmob-sync-empty-pin') || {}).checked);
+            let changed = 0;
+            const map = getMobReqMap();
+            updates.forEach(u => {
+              const mem = (state.members || []).find(m => String(m.flat) === String(u.flat));
+              if (!mem) return;
+              if (String(mem.phone || '') !== u.phone) {
+                mem.phone = u.phone;
+                if (syncEmptyPin && u.phone.length === 10 && !String(mem.pin || '').trim()) {
+                  mem.pin = u.phone.slice(-4);
+                }
+                delete map['__mob_' + String(u.flat)];
+                changed++;
+              }
+            });
+            if (changed === 0) {
+              showToast('कोणताही नवीन बदल आढळला नाही.');
+              return;
+            }
+            recordAuditEvent('बल्क मोबाइल नंबर अपडेट', `${changed} फ्लॅट्सचे नंबर अपडेट केले`);
+            saveState();
+            renderAll();
+            closeModal('modal-bulk-mobile-update');
+            showToast(`✅ ${changed} फ्लॅट्सचे मोबाइल नंबर यशस्वीरित्या सेव्ह झाले!`);
+          });
+        }
+      })();
 
       document.getElementById('btn-download-share-cert').addEventListener('click', () => downloadShareCertificatePDF(currentCertMember));
       document.getElementById('btn-download-share-cert-img').addEventListener('click', () => downloadShareCertificateImage(currentCertMember));
@@ -16287,9 +16714,75 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
           }
         });
       }
+      function normalizeColorsForHtml2Canvas(rootEl) {
+        try {
+          const cvs = document.createElement('canvas');
+          cvs.width = 1; cvs.height = 1;
+          const ctx = cvs.getContext('2d', { willReadFrequently: true });
+          const toSafeRgba = (cssColor) => {
+            if (!cssColor || cssColor === 'transparent' || cssColor === 'rgba(0, 0, 0, 0)') return cssColor;
+            if (!/oklch|oklab|lab\(|lch\(|color-mix/i.test(cssColor)) return cssColor;
+            try {
+              ctx.clearRect(0, 0, 1, 1);
+              ctx.fillStyle = '#000000';
+              ctx.fillStyle = cssColor;
+              ctx.fillRect(0, 0, 1, 1);
+              const px = ctx.getImageData(0, 0, 1, 1).data;
+              return `rgba(${px[0]}, ${px[1]}, ${px[2]}, ${(px[3] / 255).toFixed(3)})`;
+            } catch {
+              return '#0f172a';
+            }
+          };
+          const props = ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor'];
+          const all = [rootEl, ...rootEl.querySelectorAll('*')];
+          all.forEach(el => {
+            const cs = window.getComputedStyle(el);
+            props.forEach(p => {
+              const v = cs[p];
+              if (v && /oklch|oklab|lab\(|lch\(|color-mix/i.test(v)) {
+                el.style[p] = toSafeRgba(v);
+              }
+            });
+          });
+        } catch {}
+      }
+
+      const btnIntPrintLetter = document.getElementById('btn-int-print-letter');
+      if (btnIntPrintLetter) {
+        btnIntPrintLetter.addEventListener('click', () => {
+          const area = document.getElementById('intimation-letter-print-area');
+          if (!area) return;
+          const iframe = document.createElement('iframe');
+          iframe.style.position = 'fixed';
+          iframe.style.right = '0';
+          iframe.style.bottom = '0';
+          iframe.style.width = '0';
+          iframe.style.height = '0';
+          iframe.style.border = '0';
+          document.body.appendChild(iframe);
+          const doc = iframe.contentWindow.document;
+          const htmlStr = '<' + 'html lang="mr">' + '<' + 'head><meta charset="UTF-8" /><title>Intimation Letter</title><style>' +
+            '@page{size:A4 portrait;margin:10mm;}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#0f172a;font-size:12.5px;line-height:1.5;margin:0;padding:8px 12px;}' +
+            'table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #64748b;padding:5px 8px;font-size:11.5px;}' +
+            '.text-center{text-align:center;}.text-right{text-align:right;}.font-bold,.font-extrabold,.font-semibold{font-weight:700;}' +
+            '.underline{text-decoration:underline;}.uppercase{text-transform:uppercase;}.flex{display:flex;}.justify-between{justify-content:space-between;}.items-end{align-items:flex-end;}' +
+            '.border-b-2{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;}.border-2{border:2px solid #0f172a;padding:4px 12px;display:inline-block;}' +
+            '.mb-4{margin-bottom:12px;}.mb-3{margin-bottom:9px;}.mb-2{margin-bottom:6px;}.mt-6{margin-top:20px;}.pt-4{padding-top:12px;}.pl-5{padding-left:20px;}' +
+            '.bg-slate-50{background:#f8fafc;}.bg-amber-50{background:#fffbeb;}.bg-rose-50{background:#fff1f2;}.text-rose-700{color:#be123c;}' +
+            '</style>' + '<' + '/head>' + '<' + 'body>' + area.innerHTML + '<' + '/body>' + '<' + '/html>';
+          doc.open();
+          doc.write(htmlStr);
+          doc.close();
+          setTimeout(() => {
+            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch {}
+            setTimeout(() => iframe.remove(), 2500);
+          }, 250);
+        });
+      }
+
       const btnIntDownloadPdf = document.getElementById('btn-int-download-pdf');
       if (btnIntDownloadPdf) {
-        btnIntDownloadPdf.addEventListener('click', () => {
+        btnIntDownloadPdf.addEventListener('click', async () => {
           const area = document.getElementById('intimation-letter-print-area');
           if (!area) return;
           let flatTag = 'Flat';
@@ -16304,17 +16797,94 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
             if (!t) return;
             flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
           }
-          if (typeof html2pdf === 'undefined') { window.print(); return; }
+          if (typeof html2pdf === 'undefined') {
+            if (btnIntPrintLetter) btnIntPrintLetter.click();
+            return;
+          }
           const langTag = activeIntimationLang === 'en' ? 'English' : 'Marathi';
           const filename = `${prefix}_Flat_${flatTag}_${langTag}.pdf`;
           showToast(`${filename} तयार होत आहे...`);
-          html2pdf().set({
-            margin: 10,
-            filename,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(area).save();
+
+          // Render from a clean, unclipped full-height A4 stage outside the scrollable modal
+          const stage = document.createElement('div');
+          stage.style.position = 'fixed';
+          stage.style.top = '0';
+          stage.style.left = '0';
+          stage.style.width = '730px';
+          stage.style.zIndex = '-9999';
+          stage.style.pointerEvents = 'none';
+          stage.style.background = '#ffffff';
+          stage.style.overflow = 'visible';
+
+          const clone = area.cloneNode(true);
+          clone.removeAttribute('id');
+          clone.style.width = '730px';
+          clone.style.maxWidth = '730px';
+          clone.style.margin = '0';
+          clone.style.padding = '22px 28px';
+          clone.style.boxSizing = 'border-box';
+          clone.style.background = '#ffffff';
+          clone.style.color = '#0f172a';
+          clone.style.border = '1px solid #cbd5e1';
+          clone.style.borderRadius = '0';
+          clone.style.boxShadow = 'none';
+          clone.style.overflow = 'visible';
+          clone.style.height = 'auto';
+          clone.style.maxHeight = 'none';
+          stage.appendChild(clone);
+          document.body.appendChild(stage);
+
+          try {
+            if (document.fonts && document.fonts.ready) {
+              await document.fonts.ready;
+            }
+            normalizeColorsForHtml2Canvas(clone);
+            const fullH = Math.ceil(clone.scrollHeight + 12);
+
+            const worker = html2pdf().set({
+              margin: 0,
+              filename,
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                backgroundColor: '#ffffff',
+                scrollX: 0,
+                scrollY: 0,
+                x: 0,
+                y: 0,
+                width: 730,
+                height: fullH,
+                windowWidth: 794,
+                windowHeight: fullH + 40
+              },
+              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            }).from(clone);
+
+            const canvas = await worker.toCanvas().get('canvas');
+            const pdf = await worker.toPdf().get('pdf');
+            // Fit entire captured letter cleanly onto 1 crisp A4 page (with 8mm margins) so nothing is ever cut off
+            while (pdf.getNumberOfPages() > 1) {
+              pdf.deletePage(pdf.getNumberOfPages());
+            }
+            pdf.setPage(1);
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(0, 0, 210, 297, 'F');
+            const maxW = 194;
+            const maxH = 281;
+            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+            const drawW = canvas.width * ratio;
+            const drawH = canvas.height * ratio;
+            const drawX = (210 - drawW) / 2;
+            const drawY = 8;
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', drawX, drawY, drawW, drawH);
+            pdf.save(filename);
+            showToast(`✅ ${filename} पूर्णपणे डाउनलोड झाले!`);
+          } catch (err) {
+            showToast('PDF डाउनलोडमध्ये अडचण आली — "🖨️ प्रिंट" बटनाने Save as PDF करा.');
+          } finally {
+            stage.remove();
+          }
         });
       }
 
