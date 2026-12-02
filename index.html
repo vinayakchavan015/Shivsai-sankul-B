@@ -742,6 +742,9 @@
             <button id="btn-maint-audit" type="button" class="admin-only hidden bg-indigo-700 hover:bg-indigo-800 text-white px-3.5 py-2 rounded-xl text-sm font-semibold transition items-center gap-1.5">
               पडताळणी / बल्क अपडेट
             </button>
+            <button id="btn-member-charges-register" type="button" class="inline-flex bg-violet-700 hover:bg-violet-800 text-white px-3.5 py-2 rounded-xl text-sm font-semibold transition items-center gap-1.5 shadow-xs">
+              📋 मासिक चार्जेस तपशील
+            </button>
             <button id="btn-export-maint-csv" type="button" class="admin-only hidden bg-slate-700 hover:bg-slate-800 text-white px-3.5 py-2 rounded-xl text-sm font-semibold transition items-center gap-1.5">
               Excel / CSV डाउनलोड
             </button>
@@ -2271,6 +2274,66 @@
           <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-amber-600 hover:bg-amber-700 text-white">शुल्कात जोडा</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Member Month-wise Charges Register -->
+  <div id="modal-member-charges-register" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-6xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-200">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">📋 सभासदनिहाय मासिक चार्जेस तपशील (Month-wise Charges)</h3>
+          <p class="text-xs text-slate-500">प्रत्येक सभासदाला कोणत्या महिन्यात नियमित देखभाल, पाणीपट्टी, अतिरिक्त शुल्क व व्याज किती लावले याचा संपूर्ण हिशोब</p>
+        </div>
+        <div class="flex items-center gap-2 self-end sm:self-auto">
+          <button id="btn-mcr-export-csv" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">📥 Excel / CSV</button>
+          <button id="btn-mcr-print" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">🖨️ प्रिंट</button>
+          <button data-close="modal-member-charges-register" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none px-1.5">&times;</button>
+        </div>
+      </div>
+
+      <!-- View Tabs & Filters -->
+      <div class="mt-3 flex flex-wrap items-center gap-2 pb-3 border-b border-slate-100">
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl">
+          <button id="btn-mcr-view-detail" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-700 text-white shadow-xs transition">👤 सभासदनिहाय सविस्तर</button>
+          <button id="btn-mcr-view-matrix" type="button" class="admin-only hidden px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">🗓️ सर्व सभासद × महिने तक्ता</button>
+        </div>
+        <select id="mcr-flat-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-violet-500 outline-none"></select>
+        <select id="mcr-fy-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-violet-500 outline-none"></select>
+        <select id="mcr-month-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold text-slate-800 focus:ring-2 focus:ring-violet-500 outline-none"></select>
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900 cursor-pointer select-none">
+          <input id="mcr-only-special" type="checkbox" class="rounded accent-amber-600" />
+          फक्त अतिरिक्त / पाणी / व्याज
+        </label>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-3">
+        <div class="p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div class="text-[11px] font-semibold text-slate-500">एकूण बिले / नोंदी</div>
+          <div id="mcr-kpi-count" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-teal-50/70 border border-teal-200">
+          <div class="text-[11px] font-semibold text-teal-800">नियमित मासिक शुल्क</div>
+          <div id="mcr-kpi-base" class="text-base sm:text-lg font-extrabold text-teal-900 mt-0.5">₹0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-amber-50/80 border border-amber-200">
+          <div class="text-[11px] font-semibold text-amber-900">पाणी + अतिरिक्त + व्याज</div>
+          <div id="mcr-kpi-extras" class="text-base sm:text-lg font-extrabold text-amber-800 mt-0.5">₹0</div>
+        </div>
+        <div class="p-2.5 sm:p-3 rounded-xl bg-violet-50 border border-violet-200">
+          <div class="text-[11px] font-semibold text-violet-900">एकूण आकारलेले चार्जेस</div>
+          <div id="mcr-kpi-total" class="text-base sm:text-lg font-extrabold text-violet-900 mt-0.5">₹0</div>
+        </div>
+      </div>
+
+      <!-- Table Area -->
+      <div id="mcr-table-container" class="flex-1 overflow-auto border border-slate-200 rounded-xl bg-white"></div>
+
+      <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2 text-[11px] text-slate-500">
+        <span>टीप: या तक्त्यात फक्त त्या-त्या महिन्यात नव्याने आकारलेले चार्जेस दाखवले आहेत (मागील थकबाकी वेगळी मोजली जाते).</span>
+        <button data-close="modal-member-charges-register" type="button" class="close-modal-btn px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0">बंद करा</button>
+      </div>
     </div>
   </div>
 
@@ -14294,6 +14357,481 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         renderAll();
         showToast(count ? `${count} बिलांमध्ये "${label}" (₹${amt}) जोडले!` : 'निवडलेल्या महिन्याचे बिल आढळले नाही.');
       });
+
+      // ================= MEMBER MONTH-WISE CHARGES REGISTER =================
+      (function initMemberChargesRegister() {
+        let mcrViewMode = 'detail'; // 'detail' | 'matrix'
+
+        function getFYForYM(ym) {
+          if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return '';
+          const [yStr, mStr] = ym.split('-');
+          const y = Number(yStr), m = Number(mStr);
+          const startY = m >= 4 ? y : y - 1;
+          return `${startY}-${String(startY + 1).slice(-2)}`;
+        }
+
+        function computeBillChargeParts(item) {
+          const baseCurrAmt = Number(item.amount || 0);
+          const waterAmt = Number(item.waterCharge || 0);
+          const lateInt = Number(item.lateInterest || 0);
+          const extras = Array.isArray(item.extraCharges) ? item.extraCharges.filter(ex => Number(ex && ex.amount) !== 0) : [];
+          const extraSum = Math.round(extras.reduce((s, ex) => s + (Number(ex.amount) || 0), 0) * 100) / 100;
+          const regularBase = Math.round((baseCurrAmt - extraSum) * 100) / 100;
+          const totalCharges = Math.round((baseCurrAmt + waterAmt + lateInt) * 100) / 100;
+          const specialTotal = Math.round((waterAmt + extraSum + lateInt) * 100) / 100;
+          const mem = (state.members || []).find(x => String(x.flat) === String(item.flat));
+          const cb = mem && mem.chargeBreakdown ? mem.chargeBreakdown : null;
+          return {
+            item,
+            ym: marathiMonthToYYYYMM(item.month) || '0000-00',
+            fy: getFYForYM(marathiMonthToYYYYMM(item.month) || ''),
+            regularBase,
+            waterAmt,
+            extras,
+            extraSum,
+            lateInt,
+            specialTotal,
+            totalCharges,
+            cb
+          };
+        }
+
+        function getAllEnrichedBills() {
+          const src = (!isAdmin() && loggedInFlat)
+            ? (state.maintenance || []).filter(m => String(m.flat) === String(loggedInFlat))
+            : (state.maintenance || []);
+          return src.map(computeBillChargeParts);
+        }
+
+        function populateMcrFilters(preserveSelection) {
+          const flatSel = document.getElementById('mcr-flat-select');
+          const fySel = document.getElementById('mcr-fy-select');
+          const moSel = document.getElementById('mcr-month-select');
+          if (!flatSel || !fySel || !moSel) return;
+
+          const prevFlat = preserveSelection ? flatSel.value : '';
+          const prevFy = preserveSelection ? fySel.value : '';
+          const prevMo = preserveSelection ? moSel.value : '';
+
+          const sortedMembers = [...(state.members || [])].sort((a, b) =>
+            String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+          );
+
+          if (!isAdmin() && loggedInFlat) {
+            const ownMem = sortedMembers.find(m => String(m.flat) === String(loggedInFlat));
+            flatSel.innerHTML = `<option value="${escapeHtml(loggedInFlat)}">फ्लॅट ${escapeHtml(loggedInFlat)}${ownMem ? ' — ' + escapeHtml(ownMem.name) : ''}</option>`;
+            flatSel.value = String(loggedInFlat);
+            flatSel.disabled = true;
+          } else {
+            flatSel.disabled = false;
+            flatSel.innerHTML = '<option value="ALL">सर्व सभासद (All Flats)</option>' +
+              sortedMembers.map(m => `<option value="${escapeHtml(m.flat)}">फ्लॅट ${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('');
+            if (prevFlat && (prevFlat === 'ALL' || sortedMembers.some(m => String(m.flat) === prevFlat))) {
+              flatSel.value = prevFlat;
+            } else {
+              flatSel.value = 'ALL';
+            }
+          }
+
+          const allBills = getAllEnrichedBills();
+          const fySet = Array.from(new Set(allBills.map(b => b.fy).filter(Boolean))).sort().reverse();
+          fySel.innerHTML = '<option value="ALL">सर्व आर्थिक वर्षे (All)</option>' +
+            fySet.map(fy => `<option value="${escapeHtml(fy)}">आर्थिक वर्ष ${escapeHtml(fy)}</option>`).join('');
+          if (prevFy && (prevFy === 'ALL' || fySet.includes(prevFy))) {
+            fySel.value = prevFy;
+          } else if (fySet.length) {
+            fySel.value = fySet[0];
+          } else {
+            fySel.value = 'ALL';
+          }
+
+          const selectedFy = fySel.value;
+          const monthsMap = new Map();
+          allBills
+            .filter(b => selectedFy === 'ALL' || b.fy === selectedFy)
+            .forEach(b => { if (b.item.month) monthsMap.set(b.item.month, b.ym); });
+          const sortedMonths = Array.from(monthsMap.entries())
+            .sort((a, b) => a[1].localeCompare(b[1]))
+            .map(e => e[0]);
+
+          moSel.innerHTML = '<option value="ALL">सर्व महिने (All Months)</option>' +
+            sortedMonths.map(mo => `<option value="${escapeHtml(mo)}">${escapeHtml(mo)}</option>`).join('');
+          if (prevMo && (prevMo === 'ALL' || sortedMonths.includes(prevMo))) {
+            moSel.value = prevMo;
+          } else {
+            moSel.value = 'ALL';
+          }
+        }
+
+        function syncMcrViewButtons() {
+          const btnDetail = document.getElementById('btn-mcr-view-detail');
+          const btnMatrix = document.getElementById('btn-mcr-view-matrix');
+          const moSel = document.getElementById('mcr-month-select');
+          const flatSel = document.getElementById('mcr-flat-select');
+          if (!isAdmin() && mcrViewMode === 'matrix') mcrViewMode = 'detail';
+
+          if (btnDetail) {
+            btnDetail.className = mcrViewMode === 'detail'
+              ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-700 text-white shadow-xs transition'
+              : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition';
+          }
+          if (btnMatrix) {
+            btnMatrix.className = (isAdmin() ? '' : 'admin-only hidden ') + (mcrViewMode === 'matrix'
+              ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-700 text-white shadow-xs transition'
+              : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition');
+          }
+          if (moSel) moSel.classList.toggle('hidden', mcrViewMode === 'matrix');
+          if (flatSel && isAdmin()) flatSel.classList.toggle('hidden', mcrViewMode === 'matrix');
+        }
+
+        function getFilteredMcrBills() {
+          const flatVal = (document.getElementById('mcr-flat-select') || {}).value || 'ALL';
+          const fyVal = (document.getElementById('mcr-fy-select') || {}).value || 'ALL';
+          const moVal = (document.getElementById('mcr-month-select') || {}).value || 'ALL';
+          const onlySpecial = Boolean((document.getElementById('mcr-only-special') || {}).checked);
+
+          return getAllEnrichedBills().filter(b => {
+            if (mcrViewMode === 'detail' && flatVal !== 'ALL' && String(b.item.flat) !== String(flatVal)) return false;
+            if (fyVal !== 'ALL' && b.fy !== fyVal) return false;
+            if (mcrViewMode === 'detail' && moVal !== 'ALL' && b.item.month !== moVal) return false;
+            if (onlySpecial && b.specialTotal <= 0) return false;
+            return true;
+          }).sort((a, b) =>
+            String(a.item.flat).localeCompare(String(b.item.flat), undefined, { numeric: true }) ||
+            a.ym.localeCompare(b.ym)
+          );
+        }
+
+        function renderMemberChargesRegister() {
+          syncMcrViewButtons();
+          const container = document.getElementById('mcr-table-container');
+          if (!container) return;
+
+          const rows = getFilteredMcrBills();
+          const sumBase = rows.reduce((s, r) => s + r.regularBase, 0);
+          const sumWater = rows.reduce((s, r) => s + r.waterAmt, 0);
+          const sumExtra = rows.reduce((s, r) => s + r.extraSum, 0);
+          const sumInt = rows.reduce((s, r) => s + r.lateInt, 0);
+          const sumSpecial = sumWater + sumExtra + sumInt;
+          const sumTotal = rows.reduce((s, r) => s + r.totalCharges, 0);
+
+          const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+          setTxt('mcr-kpi-count', String(rows.length));
+          setTxt('mcr-kpi-base', formatINR(sumBase));
+          setTxt('mcr-kpi-extras', formatINR(sumSpecial));
+          setTxt('mcr-kpi-total', formatINR(sumTotal));
+
+          if (!rows.length) {
+            container.innerHTML = '<div class="py-10 text-center text-sm text-slate-500">निवडलेल्या फिल्टरसाठी कोणतेही मासिक चार्जेस आढळले नाहीत.</div>';
+            return;
+          }
+
+          if (mcrViewMode === 'matrix' && isAdmin()) {
+            const monthEntries = new Map();
+            const flatEntries = new Map();
+            const gridMap = new Map();
+
+            rows.forEach(r => {
+              monthEntries.set(r.item.month, r.ym);
+              const fKey = String(r.item.flat);
+              if (!flatEntries.has(fKey)) flatEntries.set(fKey, r.item.name || '');
+              const cellKey = fKey + '||' + r.item.month;
+              if (!gridMap.has(cellKey)) {
+                gridMap.set(cellKey, { total: 0, extra: 0, water: 0, lateInt: 0, extrasList: [], billId: r.item.id });
+              }
+              const cell = gridMap.get(cellKey);
+              cell.total += r.totalCharges;
+              cell.extra += r.extraSum;
+              cell.water += r.waterAmt;
+              cell.lateInt += r.lateInt;
+              r.extras.forEach(ex => cell.extrasList.push(`${ex.label}: ₹${Number(ex.amount || 0)}`));
+            });
+
+            const sortedMonths = Array.from(monthEntries.entries()).sort((a, b) => a[1].localeCompare(b[1])).map(e => e[0]);
+            const sortedFlats = Array.from(flatEntries.entries()).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+            const monthTotals = {};
+            sortedMonths.forEach(mo => { monthTotals[mo] = 0; });
+            let grandTotal = 0;
+
+            const bodyHtml = sortedFlats.map(([flat, name]) => {
+              let rowTotal = 0;
+              const cellsHtml = sortedMonths.map(mo => {
+                const c = gridMap.get(flat + '||' + mo);
+                if (!c) return '<td class="py-2 px-2.5 text-right text-slate-300 text-xs border-l border-slate-100">—</td>';
+                rowTotal += c.total;
+                monthTotals[mo] += c.total;
+                const tags = [];
+                if (c.extra > 0) tags.push(`<span class="text-[10px] font-bold text-amber-700">+अति.₹${Math.round(c.extra)}</span>`);
+                if (c.water > 0) tags.push(`<span class="text-[10px] font-bold text-cyan-700">+पाणी₹${Math.round(c.water)}</span>`);
+                if (c.lateInt > 0) tags.push(`<span class="text-[10px] font-bold text-rose-700">+व्याज₹${Math.round(c.lateInt)}</span>`);
+                const tipParts = [`फ्लॅट ${flat} (${mo}): एकूण ${formatINR(c.total)}`];
+                if (c.extrasList.length) tipParts.push('अतिरिक्त: ' + c.extrasList.join(', '));
+                if (c.water > 0) tipParts.push('पाणीपट्टी: ' + formatINR(c.water));
+                if (c.lateInt > 0) tipParts.push('व्याज: ' + formatINR(c.lateInt));
+                const highlight = (c.extra > 0 || c.water > 0 || c.lateInt > 0) ? 'bg-amber-50/50' : '';
+                return `<td class="py-2 px-2.5 text-right border-l border-slate-100 whitespace-nowrap cursor-pointer hover:bg-violet-50 transition ${highlight}" data-mcr-open-bill="${c.billId}" title="${escapeHtml(tipParts.join(' | '))}">
+                  <div class="text-xs font-bold text-slate-900 tabular-nums">${formatINR(c.total)}</div>
+                  ${tags.length ? `<div class="flex flex-wrap justify-end gap-1 mt-0.5">${tags.join('')}</div>` : ''}
+                </td>`;
+              }).join('');
+              grandTotal += rowTotal;
+              return `<tr class="hover:bg-slate-50/80 border-b border-slate-100">
+                <td class="py-2 px-3 sticky left-0 bg-white z-10 border-r border-slate-200 whitespace-nowrap cursor-pointer hover:text-violet-700" data-mcr-pick-flat="${escapeHtml(flat)}" title="या फ्लॅटचा सविस्तर तपशील पहा">
+                  <span class="font-extrabold text-slate-900">${escapeHtml(flat)}</span>
+                  <span class="text-[11px] text-slate-500 ml-1">${escapeHtml(name.length > 18 ? name.slice(0, 18) + '…' : name)}</span>
+                </td>
+                ${cellsHtml}
+                <td class="py-2 px-3 text-right font-extrabold text-violet-900 bg-violet-50/40 border-l border-violet-200 whitespace-nowrap tabular-nums">${formatINR(rowTotal)}</td>
+              </tr>`;
+            }).join('');
+
+            const footerCells = sortedMonths.map(mo =>
+              `<td class="py-2.5 px-2.5 text-right font-extrabold text-slate-900 border-l border-slate-200 whitespace-nowrap tabular-nums">${formatINR(monthTotals[mo])}</td>`
+            ).join('');
+
+            container.innerHTML = `
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="sticky top-0 z-20 bg-slate-100 border-b border-slate-300 text-[11px] font-bold text-slate-700">
+                  <tr>
+                    <th class="py-2.5 px-3 sticky left-0 bg-slate-100 z-30 border-r border-slate-300 whitespace-nowrap">फ्लॅट / सभासद</th>
+                    ${sortedMonths.map(mo => `<th class="py-2.5 px-2.5 text-right border-l border-slate-200 whitespace-nowrap">${escapeHtml(mo)}</th>`).join('')}
+                    <th class="py-2.5 px-3 text-right bg-violet-100 text-violet-950 border-l border-violet-300 whitespace-nowrap">एकूण चार्जेस</th>
+                  </tr>
+                </thead>
+                <tbody>${bodyHtml}</tbody>
+                <tfoot class="sticky bottom-0 z-20 bg-slate-100 border-t-2 border-slate-300">
+                  <tr>
+                    <td class="py-2.5 px-3 sticky left-0 bg-slate-100 z-30 border-r border-slate-300 font-extrabold text-slate-900">एकूण (सर्व फ्लॅट्स)</td>
+                    ${footerCells}
+                    <td class="py-2.5 px-3 text-right font-extrabold text-violet-950 bg-violet-100 border-l border-violet-300 whitespace-nowrap tabular-nums">${formatINR(grandTotal)}</td>
+                  </tr>
+                </tfoot>
+              </table>`;
+            return;
+          }
+
+          // DETAIL VIEW
+          const flatVal = (document.getElementById('mcr-flat-select') || {}).value || 'ALL';
+          const showFlatCols = flatVal === 'ALL';
+
+          const bodyRows = rows.map(r => {
+            const m = r.item;
+            const extraBadges = r.extras.length
+              ? r.extras.map(ex => `<span class="inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-bold mr-1 mb-0.5">${escapeHtml(ex.label || 'अतिरिक्त')}: ${formatINR(ex.amount)}</span>`).join('')
+              : '<span class="text-xs text-slate-300">—</span>';
+
+            let baseSub = '';
+            if (!showFlatCols && r.cb) {
+              const parts = [];
+              if (Number(r.cb.service)) parts.push(`सेवा ₹${r.cb.service}`);
+              if (Number(r.cb.sinking)) parts.push(`सिंकिंग ₹${r.cb.sinking}`);
+              if (Number(r.cb.repair)) parts.push(`दुरुस्ती ₹${r.cb.repair}`);
+              if (Number(r.cb.buildingRepair)) parts.push(`इमारत ₹${r.cb.buildingRepair}`);
+              if (Number(r.cb.festival)) parts.push(`उत्सव ₹${r.cb.festival}`);
+              if (Number(r.cb.waterTax)) parts.push(`स्थिर पाणी ₹${r.cb.waterTax}`);
+              if (parts.length) baseSub = `<div class="text-[10px] text-slate-400 leading-tight mt-0.5">${escapeHtml(parts.join(' • '))}</div>`;
+            }
+
+            return `<tr class="hover:bg-slate-50/90 border-b border-slate-100 text-xs sm:text-sm">
+              ${showFlatCols ? `<td class="py-2.5 px-3 font-extrabold text-slate-900 whitespace-nowrap cursor-pointer hover:text-violet-700" data-mcr-pick-flat="${escapeHtml(m.flat)}">${escapeHtml(m.flat)}</td>
+                <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">${escapeHtml(m.name)}</td>` : ''}
+              <td class="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(m.month)}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums">
+                <div class="font-semibold text-slate-800">${formatINR(r.regularBase)}</div>
+                ${baseSub}
+              </td>
+              <td class="py-2.5 px-3 text-right tabular-nums ${r.waterAmt > 0 ? 'font-bold text-cyan-800' : 'text-slate-300'}">${r.waterAmt > 0 ? formatINR(r.waterAmt) : '—'}</td>
+              <td class="py-2.5 px-3">${extraBadges}</td>
+              <td class="py-2.5 px-3 text-right tabular-nums ${r.lateInt > 0 ? 'font-bold text-rose-700' : 'text-slate-300'}">${r.lateInt > 0 ? formatINR(r.lateInt) : '—'}</td>
+              <td class="py-2.5 px-3 text-right font-extrabold text-violet-900 bg-violet-50/40 whitespace-nowrap tabular-nums">${formatINR(r.totalCharges)}</td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${m.status === 'भरलेले' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'}">${escapeHtml(m.status)}</span>
+                <button type="button" data-mcr-open-bill="${m.id}" class="ml-1.5 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold">बिल पहा</button>
+              </td>
+            </tr>`;
+          }).join('');
+
+          container.innerHTML = `
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 z-10 bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+                <tr>
+                  ${showFlatCols ? '<th class="py-2.5 px-3">फ्लॅट</th><th class="py-2.5 px-3">सभासद</th>' : ''}
+                  <th class="py-2.5 px-3">महिना</th>
+                  <th class="py-2.5 px-3 text-right">नियमित शुल्क</th>
+                  <th class="py-2.5 px-3 text-right">पाणीपट्टी</th>
+                  <th class="py-2.5 px-3">अतिरिक्त चार्जेस (कारण व रक्कम)</th>
+                  <th class="py-2.5 px-3 text-right">व्याज</th>
+                  <th class="py-2.5 px-3 text-right bg-violet-100/70 text-violet-950">एकूण चार्जेस</th>
+                  <th class="py-2.5 px-3 text-right">स्थिती / बिल</th>
+                </tr>
+              </thead>
+              <tbody>${bodyRows}</tbody>
+              <tfoot class="sticky bottom-0 z-10 bg-slate-100 border-t-2 border-slate-300 text-xs sm:text-sm font-extrabold">
+                <tr>
+                  <td colspan="${showFlatCols ? 3 : 1}" class="py-2.5 px-3 text-slate-900">एकूण बेरीज (${rows.length} महिने)</td>
+                  <td class="py-2.5 px-3 text-right text-slate-900 tabular-nums">${formatINR(sumBase)}</td>
+                  <td class="py-2.5 px-3 text-right text-cyan-900 tabular-nums">${formatINR(sumWater)}</td>
+                  <td class="py-2.5 px-3 text-amber-900 tabular-nums">अतिरिक्त एकूण: ${formatINR(sumExtra)}</td>
+                  <td class="py-2.5 px-3 text-right text-rose-800 tabular-nums">${formatINR(sumInt)}</td>
+                  <td class="py-2.5 px-3 text-right text-violet-950 bg-violet-100 tabular-nums">${formatINR(sumTotal)}</td>
+                  <td class="py-2.5 px-3"></td>
+                </tr>
+              </tfoot>
+            </table>`;
+        }
+
+        function exportMcrCsv() {
+          const rows = getFilteredMcrBills();
+          if (!rows.length) { showToast('डाउनलोड करण्यासाठी नोंदी नाहीत.'); return; }
+          const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+          let lines = [];
+
+          if (mcrViewMode === 'matrix' && isAdmin()) {
+            const monthMap = new Map();
+            const flatMap = new Map();
+            const cellMap = new Map();
+            rows.forEach(r => {
+              monthMap.set(r.item.month, r.ym);
+              flatMap.set(String(r.item.flat), r.item.name || '');
+              const k = r.item.flat + '||' + r.item.month;
+              cellMap.set(k, (cellMap.get(k) || 0) + r.totalCharges);
+            });
+            const months = Array.from(monthMap.entries()).sort((a, b) => a[1].localeCompare(b[1])).map(e => e[0]);
+            const flats = Array.from(flatMap.entries()).sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }));
+            lines.push(['फ्लॅट', 'सभासद', ...months, 'एकूण चार्जेस'].map(esc).join(','));
+            flats.forEach(([fl, nm]) => {
+              let tot = 0;
+              const vals = months.map(mo => {
+                const v = cellMap.get(fl + '||' + mo) || 0;
+                tot += v;
+                return v ? v.toFixed(2) : '';
+              });
+              lines.push([fl, nm, ...vals, tot.toFixed(2)].map(esc).join(','));
+            });
+          } else {
+            lines.push(['फ्लॅट', 'सभासद', 'महिना', 'नियमित देखभाल', 'पाणीपट्टी', 'अतिरिक्त चार्जेस तपशील', 'अतिरिक्त एकूण', 'व्याज', 'त्या महिन्याचे एकूण चार्जेस', 'स्थिती'].map(esc).join(','));
+            rows.forEach(r => {
+              const exStr = r.extras.map(ex => `${ex.label || 'अतिरिक्त'}: ${Number(ex.amount || 0)}`).join(' | ');
+              lines.push([
+                r.item.flat,
+                r.item.name,
+                r.item.month,
+                r.regularBase.toFixed(2),
+                r.waterAmt.toFixed(2),
+                exStr,
+                r.extraSum.toFixed(2),
+                r.lateInt.toFixed(2),
+                r.totalCharges.toFixed(2),
+                r.item.status
+              ].map(esc).join(','));
+            });
+          }
+
+          const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `shivsai_monthly_charges_${mcrViewMode}_${getTodayISO()}.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast('मासिक चार्जेस Excel / CSV फाइल डाउनलोड झाली!');
+        }
+
+        function printMcrRegister() {
+          const tableHtml = (document.getElementById('mcr-table-container') || {}).innerHTML || '';
+          if (!tableHtml) return;
+          const flatTxt = (() => {
+            const s = document.getElementById('mcr-flat-select');
+            return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent : '';
+          })();
+          const fyTxt = (() => {
+            const s = document.getElementById('mcr-fy-select');
+            return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent : '';
+          })();
+
+          const iframe = document.createElement('iframe');
+          iframe.style.position = 'fixed';
+          iframe.style.right = '0';
+          iframe.style.bottom = '0';
+          iframe.style.width = '0';
+          iframe.style.height = '0';
+          iframe.style.border = '0';
+          document.body.appendChild(iframe);
+
+          const doc = iframe.contentWindow.document;
+          const oH = '<' + 'html lang="mr">' + '<' + 'head><meta charset="UTF-8" /><title>मासिक चार्जेस तपशील</title><style>' +
+            '@page{size:A4 landscape;margin:10mm;}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#0f172a;font-size:11px;margin:0;}' +
+            'h2{margin:0 0 4px;font-size:15px;text-align:center;}p{margin:0 0 10px;font-size:11px;text-align:center;color:#475569;}' +
+            'table{width:100%;border-collapse:collapse;}th,td{border:1px solid #cbd5e1;padding:4px 6px;vertical-align:top;}' +
+            'th{background:#f1f5f9;font-weight:700;}tfoot td{background:#f1f5f9;font-weight:700;}button{display:none!important;}' +
+            '.text-right{text-align:right;}.font-extrabold,.font-bold{font-weight:700;}' +
+            '</style>' + '<' + '/head>' + '<' + 'body>' +
+            '<h2>शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड — मासिक चार्जेस रजिस्टर</h2>' +
+            '<p>' + escapeHtml(flatTxt) + ' | ' + escapeHtml(fyTxt) + ' | दिनांक: ' + escapeHtml(getTodayISO()) + '</p>' +
+            tableHtml +
+            '<' + '/body>' + '<' + '/html>';
+          doc.open();
+          doc.write(oH);
+          doc.close();
+          setTimeout(() => {
+            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch {}
+            setTimeout(() => iframe.remove(), 2500);
+          }, 250);
+        }
+
+        const btnOpenMcr = document.getElementById('btn-member-charges-register');
+        if (btnOpenMcr) {
+          btnOpenMcr.addEventListener('click', () => {
+            mcrViewMode = 'detail';
+            const onlySp = document.getElementById('mcr-only-special');
+            if (onlySp) onlySp.checked = false;
+            populateMcrFilters(false);
+            renderMemberChargesRegister();
+            openModal('modal-member-charges-register');
+          });
+        }
+
+        const btnViewDetail = document.getElementById('btn-mcr-view-detail');
+        const btnViewMatrix = document.getElementById('btn-mcr-view-matrix');
+        if (btnViewDetail) btnViewDetail.addEventListener('click', () => { mcrViewMode = 'detail'; renderMemberChargesRegister(); });
+        if (btnViewMatrix) btnViewMatrix.addEventListener('click', () => { if (!isAdmin()) return; mcrViewMode = 'matrix'; renderMemberChargesRegister(); });
+
+        const mcrFlatSel = document.getElementById('mcr-flat-select');
+        const mcrFySel = document.getElementById('mcr-fy-select');
+        const mcrMoSel = document.getElementById('mcr-month-select');
+        const mcrOnlySp = document.getElementById('mcr-only-special');
+        if (mcrFlatSel) mcrFlatSel.addEventListener('change', renderMemberChargesRegister);
+        if (mcrFySel) mcrFySel.addEventListener('change', () => { populateMcrFilters(true); renderMemberChargesRegister(); });
+        if (mcrMoSel) mcrMoSel.addEventListener('change', renderMemberChargesRegister);
+        if (mcrOnlySp) mcrOnlySp.addEventListener('change', renderMemberChargesRegister);
+
+        const btnMcrCsv = document.getElementById('btn-mcr-export-csv');
+        const btnMcrPrint = document.getElementById('btn-mcr-print');
+        if (btnMcrCsv) btnMcrCsv.addEventListener('click', exportMcrCsv);
+        if (btnMcrPrint) btnMcrPrint.addEventListener('click', printMcrRegister);
+
+        const mcrContainer = document.getElementById('mcr-table-container');
+        if (mcrContainer) {
+          mcrContainer.addEventListener('click', (ev) => {
+            const billBtn = ev.target.closest('[data-mcr-open-bill]');
+            if (billBtn) {
+              const billId = Number(billBtn.dataset.mcrOpenBill);
+              if (billId) openReceipt(billId);
+              return;
+            }
+            const pickFlat = ev.target.closest('[data-mcr-pick-flat]');
+            if (pickFlat && isAdmin()) {
+              const fl = pickFlat.dataset.mcrPickFlat;
+              mcrViewMode = 'detail';
+              if (mcrFlatSel) mcrFlatSel.value = fl;
+              if (mcrMoSel) mcrMoSel.value = 'ALL';
+              renderMemberChargesRegister();
+            }
+          });
+        }
+      })();
 
       // ===== SHARE CERTIFICATE (moved out of member-modal handler) =====
       const SHARE_WORDS = ['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE','TEN','ELEVEN','TWELVE','THIRTEEN','FOURTEEN','FIFTEEN','SIXTEEN','SEVENTEEN','EIGHTEEN','NINETEEN','TWENTY'];
