@@ -54,7 +54,7 @@
     }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
+<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="min-h-screen flex flex-col">
 
   <!-- LOGIN OVERLAY -->
@@ -661,21 +661,33 @@
     <!-- TAB 3: TENANTS & RENT AGREEMENTS -->
     <section id="tab-tenants" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
           <div>
             <h2 class="text-lg font-bold text-slate-900">भाडेकरू नोंदवही आणि भाडे करार मुदत</h2>
-            <p class="text-xs text-slate-500">भाडेकरूंची स्वतंत्र माहिती आणि भाडे करार सुरू व समाप्ती दिनांक</p>
+            <p class="text-xs text-slate-500">भाडेकरूंची स्वतंत्र माहिती आणि भाडे करार सुरू व समाप्ती दिनांक (करार संपण्याच्या १५ दिवस आधी ॲडमिनला ऑटो अलर्ट)</p>
           </div>
-          <button id="btn-open-tenant-modal" type="button" class="admin-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2 self-start sm:self-auto">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            नवीन भाडेकरू जोडा
-          </button>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+            <button id="btn-tenant-phone-notif" type="button" class="admin-only hidden bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="मोबाइल व ब्राउझरवर १५-दिवस भाडेकरार नोटिफिकेशन सुरू करा">
+              🔔 फोन अलर्ट
+            </button>
+            <button id="btn-export-rent-ics" type="button" class="admin-only hidden bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="सर्व भाडेकरारांचे १५-दिवस पूर्वसूचना अलार्म फोन कॅलेंडरमध्ये जोडा (.ics)">
+              📅 १५-दिवस कॅलेंडर अलर्ट
+            </button>
+            <button id="btn-open-tenant-modal" type="button" class="admin-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              नवीन भाडेकरू जोडा
+            </button>
+          </div>
         </div>
+
+        <!-- Admin-only Dedicated 15-Day Rental Agreement Expiry Alert Strip -->
+        <div id="tenants-15day-alert-panel" class="hidden mb-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-rose-50/70 to-amber-50 p-4 shadow-xs space-y-3"></div>
 
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
           <input id="tenant-search" type="text" placeholder="फ्लॅट क्र., भाडेकरूचे नाव किंवा मालक शोधा..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
           <select id="tenant-filter-status" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
             <option value="all">सर्व करार स्थिती</option>
+            <option value="15days">🔔 १५ दिवसांत संपणारे / मुदत संपलेले</option>
             <option value="सक्रिय">सक्रिय करार</option>
             <option value="लवकरच संपणार">लवकरच संपणार (३० दिवसांत)</option>
             <option value="मुदत संपली">मुदत संपली</option>
@@ -2636,6 +2648,9 @@
           <button id="btn-notif-send-all-group" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">
             📢 सर्व अलर्ट्स ग्रुपवर पाठवा
           </button>
+          <button id="btn-notif-export-ics" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition" title="सर्व भाडेकरारांचे १५-दिवस अलार्म कॅलेंडर फाइल डाउनलोड करा">
+            📅 १५-दिवस कॅलेंडर (.ics)
+          </button>
           <button id="btn-notif-enable-browser" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             📲 फोन नोटिफिकेशन
           </button>
@@ -2643,6 +2658,30 @@
       </div>
 
       <div id="admin-notif-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Automatic Admin 15-Day Rental Agreement Expiry Notification Popup -->
+  <div id="modal-rent-15day-alert" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-[62] overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] flex flex-col border-2 border-amber-400">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-amber-200">
+        <div class="flex items-start gap-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg font-extrabold shrink-0 shadow-xs">🔔</span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">भाडेकरार मुदत समाप्ती पूर्वसूचना (१५ दिवस अलर्ट)</h3>
+            <p id="rent-15day-popup-sub" class="text-xs text-amber-900 font-semibold mt-0.5">खालील भाडेकरार १५ दिवसांच्या आत संपणार आहेत किंवा त्यांची मुदत संपली आहे.</p>
+          </div>
+        </div>
+        <button data-close="modal-rent-15day-alert" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <div id="rent-15day-popup-list" class="flex-1 overflow-y-auto py-3 space-y-2.5"></div>
+      <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-popup-rent-phone-notif" type="button" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">📲 फोन नोटिफिकेशन सुरू करा</button>
+          <button id="btn-popup-rent-ics" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">📅 कॅलेंडर रिमाइंडर (.ics)</button>
+        </div>
+        <button id="btn-popup-rent-dismiss-today" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">आजसाठी बंद करा</button>
+      </div>
     </div>
   </div>
 
@@ -9241,13 +9280,28 @@
       if (tabName === 'nomination') renderNomination(true);
     }
 
+    function parseAgreementDateLocal(dateStr) {
+      if (!dateStr) return null;
+      const s = String(dateStr).trim();
+      let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+      if (m) {
+        const y = m[3].length === 2 ? Number('20' + m[3]) : Number(m[3]);
+        return new Date(y, Number(m[2]) - 1, Number(m[1]));
+      }
+      const d = new Date(s);
+      if (isNaN(d.getTime())) return null;
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+
     function getAgreementStatus(toDateStr) {
       if (!toDateStr) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700', diffDays: null, urgent15: false, subText: '' };
       const today = new Date();
       today.setHours(0, 0, 0, 0);
-      const end = new Date(toDateStr);
-      if (isNaN(end.getTime())) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700', diffDays: null, urgent15: false, subText: '' };
-      const diffDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+      const end = parseAgreementDateLocal(toDateStr);
+      if (!end || isNaN(end.getTime())) return { label: 'तारीख नाही', cls: 'bg-slate-100 text-slate-700', diffDays: null, urgent15: false, subText: '' };
+      const diffDays = Math.round((end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
       if (diffDays < 0) return { label: 'मुदत संपली', cls: 'bg-rose-100 text-rose-700', diffDays, urgent15: true, subText: `${Math.abs(diffDays)} दिवसांपूर्वी संपली` };
       if (diffDays <= 15) return { label: 'लवकरच संपणार', cls: 'bg-orange-100 text-orange-800 border border-orange-300', diffDays, urgent15: true, subText: diffDays === 0 ? 'आज मुदत संपत आहे!' : `${diffDays} दिवसांत संपणार (१५-दिवस अलर्ट)` };
       if (diffDays <= 30) return { label: 'लवकरच संपणार', cls: 'bg-amber-100 text-amber-800', diffDays, urgent15: false, subText: `${diffDays} दिवस बाकी` };
@@ -9624,8 +9678,9 @@
         ? state.tenants.filter(t => t.flat === loggedInFlat)
         : state.tenants;
       const filtered = baseTenants.filter(t => {
-        const st = getAgreementStatus(t.toDate).label;
-        const matchStatus = statusFilter === 'all' || st === statusFilter;
+        const stObj = getAgreementStatus(t.toDate);
+        const matchStatus = statusFilter === 'all'
+          || (statusFilter === '15days' ? stObj.urgent15 : stObj.label === statusFilter);
         const matchQuery = !query ||
           t.flat.toLowerCase().includes(query) ||
           t.name.toLowerCase().includes(query) ||
@@ -11736,8 +11791,8 @@
       (state.tenants || []).forEach(t => {
         let diffDays = null;
         if (t.toDate) {
-          const end = new Date(t.toDate);
-          if (!isNaN(end.getTime())) diffDays = Math.ceil((end - today) / (1000 * 60 * 60 * 24));
+          const end = parseAgreementDateLocal(t.toDate);
+          if (end && !isNaN(end.getTime())) diffDays = Math.round((end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
         }
         const expired = diffDays !== null && diffDays < 0;
         const expiring15 = diffDays !== null && diffDays >= 0 && diffDays <= 15;
@@ -12689,6 +12744,8 @@
       renderAll();
       if (activeIntimationMode === 'tenant' && activeIntimationTenantId === t.id) renderIntimationLetterContent();
       renderAdminNotificationsModal();
+      const rentPop = document.getElementById('modal-rent-15day-alert');
+      if (rentPop && !rentPop.classList.contains('hidden')) openRent15DayPopupModal(true);
       showToast(`फ्लॅट ${t.flat} चे भाडेकरार इंटिमेशन पाठवले म्हणून नोंदवले!`);
     }
 
@@ -12846,13 +12903,223 @@
         : '<div class="p-6 text-center rounded-xl bg-emerald-50 text-emerald-800 text-sm font-bold">🎉 या विभागात सध्या कोणतेही तातडीचे नोटिफिकेशन नाही!</div>';
     }
 
-    function triggerBrowserPhoneNotif(title, body) {
+    function triggerBrowserPhoneNotif(title, body, opts) {
       try {
-        if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
-          new Notification(title, { body, icon: '/favicon.ico' });
+        if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+        const tag = (opts && opts.tag) || 'shivsai-admin-alert';
+        const notifOpts = {
+          body,
+          icon: './pwa-192x192.png',
+          badge: './pwa-192x192.png',
+          tag,
+          renotify: true,
+          vibrate: [200, 100, 200],
+          data: { url: './' }
+        };
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistration().then(reg => {
+            if (reg && typeof reg.showNotification === 'function') {
+              return reg.showNotification(title, notifOpts);
+            }
+            try { new Notification(title, notifOpts); } catch (e2) {}
+          }).catch(() => {
+            try { new Notification(title, notifOpts); } catch (e3) {}
+          });
+        } else {
+          new Notification(title, notifOpts);
         }
       } catch (e) {}
     }
+
+    function getLocalTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function exportTenant15DayCalendarICS() {
+      if (!isAdmin()) return;
+      const tenantsWithDate = (state.tenants || []).filter(t => parseAgreementDateLocal(t.toDate));
+      if (!tenantsWithDate.length) {
+        showToast('भाडेकरूंच्या कराराची समाप्ती तारीख उपलब्ध नाही.');
+        return;
+      }
+      const pad2 = n => String(n).padStart(2, '0');
+      const fmtYMD = d => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+      const escIcs = s => String(s || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+      const lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Shivsai Sankul B Wing//Rent Agreement 15-Day Alerts//MR',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+        'X-WR-CALNAME:शिवसाई संकुल बी विंग — भाडेकरार अलर्ट'
+      ];
+      tenantsWithDate.forEach(t => {
+        const endDate = parseAgreementDateLocal(t.toDate);
+        const nextDay = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() + 1);
+        const alert15Date = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() - 15);
+        const alert15Next = new Date(alert15Date.getFullYear(), alert15Date.getMonth(), alert15Date.getDate() + 1);
+        const mem = (state.members || []).find(m => String(m.flat) === String(t.flat));
+        const phone = (mem && mem.phone) || t.phone || '';
+        const summaryExpiry = `भाडेकरार मुदत समाप्ती — फ्लॅट B/${t.flat} (${t.name})`;
+        const summary15 = `🔔 १५ दिवस बाकी: भाडेकरार अलर्ट — फ्लॅट B/${t.flat} (${t.name})`;
+        const desc = `शिवसाई संकुल बी विंग सोसायटी\\nफ्लॅट: B/${t.flat}\\nमालक: ${t.owner || '-'}\\nभाडेकरू: ${t.name}\\nसंपर्क: ${phone || '-'}\\nकरार अंतिम तारीख: ${t.toDate}\\nकृपया नवीन करारनामा व पोलीस पडताळणी इंटिमेशन पाठवा.`;
+        // 1) Dedicated event exactly 15 days before expiry (9:00 AM alert)
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:shivsai-rent15-${t.id || t.flat}-${fmtYMD(alert15Date)}@shivsaisankul`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART;VALUE=DATE:${fmtYMD(alert15Date)}`,
+          `DTEND;VALUE=DATE:${fmtYMD(alert15Next)}`,
+          `SUMMARY:${escIcs(summary15)}`,
+          `DESCRIPTION:${escIcs(desc)}`,
+          'BEGIN:VALARM',
+          'TRIGGER:PT9H',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escIcs(summary15)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+        // 2) Expiry date event with 15-day prior & 1-day prior VALARM
+        lines.push(
+          'BEGIN:VEVENT',
+          `UID:shivsai-rentexp-${t.id || t.flat}-${fmtYMD(endDate)}@shivsaisankul`,
+          `DTSTAMP:${nowStamp}`,
+          `DTSTART;VALUE=DATE:${fmtYMD(endDate)}`,
+          `DTEND;VALUE=DATE:${fmtYMD(nextDay)}`,
+          `SUMMARY:${escIcs(summaryExpiry)}`,
+          `DESCRIPTION:${escIcs(desc)}`,
+          'BEGIN:VALARM',
+          'TRIGGER:-P15D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escIcs(summary15)}`,
+          'END:VALARM',
+          'BEGIN:VALARM',
+          'TRIGGER:-P1D',
+          'ACTION:DISPLAY',
+          `DESCRIPTION:${escIcs('उद्या भाडेकरार मुदत संपणार: फ्लॅट B/' + t.flat)}`,
+          'END:VALARM',
+          'END:VEVENT'
+        );
+      });
+      lines.push('END:VCALENDAR');
+      const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Shivsai_Rent_15Day_Alerts_${getLocalTodayISO()}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(`📅 ${tenantsWithDate.length} भाडेकरारांचे १५-दिवस अलार्म कॅलेंडर फाइल (.ics) डाउनलोड झाले! फोन कॅलेंडरमध्ये Import करा.`);
+    }
+
+    function renderTenants15DayAlertPanel(urgent15) {
+      const panel = document.getElementById('tenants-15day-alert-panel');
+      if (!panel) return;
+      if (!isAdmin() || !urgent15.length) {
+        panel.classList.add('hidden');
+        panel.innerHTML = '';
+        return;
+      }
+      const expCount = urgent15.filter(t => t.expired).length;
+      const soonCount = urgent15.filter(t => t.expiring15).length;
+      const cardsHtml = urgent15.map(t => {
+        const dayBadge = t.expired
+          ? `🔴 ${Math.abs(t.diffDays)} दिवसांपूर्वी मुदत संपली (${t.toDate})`
+          : (t.diffDays === 0 ? `🔴 आज मुदत संपत आहे! (${t.toDate})` : `🟠 फक्त ${t.diffDays} दिवस बाकी (${t.toDate})`);
+        const persMsg = buildTenantIntimationMessage(t, 'mr', false);
+        const persUrl = buildWhatsAppUrl(t.ownerPhone, persMsg) || buildWhatsAppGroupUrl(persMsg);
+        return `
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white/95 border ${t.expired ? 'border-rose-300' : 'border-amber-300'} rounded-xl px-3.5 py-2.5">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-xs sm:text-sm font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(t.flat)} — ${escapeHtml(t.name)}</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${t.expired ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}">${escapeHtml(dayBadge)}</span>
+                ${t.intimationSentDate ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✅ पाठवले (${escapeHtml(t.intimationSentDate)})</span>` : ''}
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">मालक: ${escapeHtml(t.owner || '—')}${t.ownerPhone ? ` • 📞 ${escapeHtml(t.ownerPhone)}` : ''}</div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button type="button" data-intimation-tenant="${t.id}" class="open-intimation-btn px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">📄 इंटिमेशन PDF</button>
+              <a href="${escapeHtml(persUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 WhatsApp</a>
+              ${!t.intimationSentDate ? `<button type="button" data-mark-int-sent="${t.id}" class="mark-int-sent-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-300 text-xs font-bold transition">✓ पाठवले</button>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm font-extrabold">🔔</span>
+            <div>
+              <div class="text-xs sm:text-sm font-extrabold text-amber-950">भाडेकरार १५-दिवस पूर्वसूचना अलर्ट (${urgent15.length} करार)</div>
+              <div class="text-[11px] font-semibold text-amber-900">${expCount ? expCount + ' मुदत संपलेले' : ''}${expCount && soonCount ? ' • ' : ''}${soonCount ? soonCount + ' करार पुढील १५ दिवसांत संपणार' : ''}</div>
+            </div>
+          </div>
+          <button type="button" id="btn-panel-open-rent-popup" class="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">सर्व अलर्ट पहा →</button>
+        </div>
+        <div class="space-y-2">${cardsHtml}</div>`;
+      panel.classList.remove('hidden');
+      const btnP = document.getElementById('btn-panel-open-rent-popup');
+      if (btnP) btnP.addEventListener('click', () => openRent15DayPopupModal(true));
+    }
+
+    function openRent15DayPopupModal(forceShow) {
+      if (!isAdmin()) return;
+      const urgent15 = getUrgent15DayTenantAlerts();
+      if (!urgent15.length) return;
+      const todayKey = 'shivsai_rent15_seen_' + getLocalTodayISO();
+      const unsent = urgent15.filter(t => !t.intimationSentDate);
+      if (!forceShow) {
+        if (!unsent.length) return;
+        try {
+          if (localStorage.getItem(todayKey) === '1') return;
+        } catch (e) {}
+      }
+      const listEl = document.getElementById('rent-15day-popup-list');
+      const subEl = document.getElementById('rent-15day-popup-sub');
+      if (!listEl) return;
+      const expCount = urgent15.filter(t => t.expired).length;
+      const soonCount = urgent15.filter(t => t.expiring15).length;
+      if (subEl) {
+        subEl.textContent = `एकूण ${urgent15.length} भाडेकरारांसाठी तातडीचे अलर्ट (${expCount ? expCount + ' मुदत संपलेले' : ''}${expCount && soonCount ? ', ' : ''}${soonCount ? soonCount + ' ≤१५ दिवसांत संपणारे' : ''}) — कृपया वेळेत इंटिमेशन पाठवा.`;
+      }
+      listEl.innerHTML = urgent15.map(t => {
+        const dayText = t.expired
+          ? `🔴 मुदत संपली (${Math.abs(t.diffDays)} दिवसांपूर्वी — ${t.toDate})`
+          : (t.diffDays === 0 ? `🔴 आज करार संपत आहे! (${t.toDate})` : `🟠 करार संपण्यास फक्त ${t.diffDays} दिवस बाकी (${t.toDate})`);
+        const persMsg = buildTenantIntimationMessage(t, 'mr', false);
+        const grpMsg = buildTenantIntimationMessage(t, 'mr', true);
+        const persUrl = buildWhatsAppUrl(t.ownerPhone, persMsg) || buildWhatsAppGroupUrl(persMsg);
+        const grpUrl = buildWhatsAppGroupUrl(grpMsg);
+        return `
+          <div class="p-3.5 rounded-xl border-2 ${t.expired ? 'bg-rose-50/85 border-rose-300' : 'bg-amber-50/90 border-amber-300'} space-y-2">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(t.flat)} — ${escapeHtml(t.name)}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${t.expired ? 'bg-rose-200 text-rose-900' : 'bg-orange-100 text-orange-900'}">${escapeHtml(dayText)}</span>
+                </div>
+                <div class="text-xs text-slate-600 mt-0.5">मालक: <strong>${escapeHtml(t.owner || '—')}</strong>${t.ownerPhone ? ` • 📞 ${escapeHtml(t.ownerPhone)}` : ''} • NOC: ${escapeHtml(t.nocStatus || 'बाकी')}</div>
+              </div>
+              ${t.intimationSentDate
+                ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start">✅ पाठवले: ${escapeHtml(t.intimationSentDate)}</span>`
+                : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 self-start">⏳ इंटिमेशन बाकी</span>`}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+              <button type="button" data-intimation-tenant="${t.id}" class="open-intimation-btn px-3 py-1.5 rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-bold transition">📄 इंटिमेशन PDF</button>
+              <a href="${escapeHtml(persUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">💬 पर्सनल WhatsApp</a>
+              <a href="${escapeHtml(grpUrl)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">📢 ग्रुप WhatsApp</a>
+              <button type="button" data-mark-int-sent="${t.id}" class="mark-int-sent-btn px-2.5 py-1.5 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 text-xs font-bold transition">✓ पाठवले नोंदवा</button>
+            </div>
+          </div>`;
+      }).join('');
+      openModal('modal-rent-15day-alert');
+    }
+
+    let adminRentPopupCheckedDate = '';
 
     function updateAdminAgreementNotifications() {
       const bellBadge = document.getElementById('admin-notif-badge');
@@ -12866,6 +13133,7 @@
         if (tabBadge) tabBadge.classList.add('hidden');
         if (maintBadge) maintBadge.classList.add('hidden');
         if (dashBar) dashBar.classList.add('hidden');
+        renderTenants15DayAlertPanel([]);
         return;
       }
 
@@ -12873,6 +13141,8 @@
       const over3000Dues = getOver3000MaintenanceAlerts();
       const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
       const totalNotifs = urgent15.length + over3000Dues.length + accPending.length;
+
+      renderTenants15DayAlertPanel(urgent15);
 
       if (bellBadge) {
         if (totalNotifs > 0) {
@@ -12902,17 +13172,17 @@
         if (urgent15.length > 0 || over3000Dues.length > 0) {
           const lines = [];
           const notifBodyParts = [];
+          if (urgent15.length > 0) {
+            const expCount = urgent15.filter(t => t.expired).length;
+            const soonCount = urgent15.filter(t => t.expiring15).length;
+            const flatSummary = urgent15.map(t => `फ्लॅट ${t.flat} (${t.expired ? 'संपली' : (t.diffDays === 0 ? 'आज संपणार' : t.diffDays + ' दिवस')})`).join(', ');
+            lines.push(`<div>📋 <strong>भाडेकरार १५-दिवस अलर्ट:</strong> ${expCount ? expCount + ' मुदत संपली' : ''}${expCount && soonCount ? ' व ' : ''}${soonCount ? soonCount + ' ≤१५ दिवसांत संपणार' : ''} — ${escapeHtml(flatSummary)}</div>`);
+            notifBodyParts.push(`भाडेकरार १५-दिवस अलर्ट: ${flatSummary}`);
+          }
           if (over3000Dues.length > 0) {
             const previewFlats = over3000Dues.slice(0, 5).map(d => `फ्लॅट ${d.flat} (${formatINR(d.currentBalance)})`).join(', ') + (over3000Dues.length > 5 ? ` + आणखी ${over3000Dues.length - 5}` : '');
             lines.push(`<div>💸 <strong>देखभाल थकबाकी &gt;₹३,००० (${over3000Dues.length} फ्लॅट):</strong> ${escapeHtml(previewFlats)}</div>`);
             notifBodyParts.push(`देखभाल थकबाकी >₹३,०००: ${over3000Dues.length} फ्लॅट`);
-          }
-          if (urgent15.length > 0) {
-            const expCount = urgent15.filter(t => t.expired).length;
-            const soonCount = urgent15.filter(t => t.expiring15).length;
-            const flatSummary = urgent15.map(t => `फ्लॅट ${t.flat} (${t.expired ? 'संपली' : (t.diffDays + ' दिवस')})`).join(', ');
-            lines.push(`<div>📋 <strong>भाडेकरार अलर्ट:</strong> ${expCount ? expCount + ' मुदत संपली' : ''}${expCount && soonCount ? ' व ' : ''}${soonCount ? soonCount + ' ≤१५ दिवसांत संपणार' : ''} — ${escapeHtml(flatSummary)}</div>`);
-            notifBodyParts.push(`भाडेकरार अलर्ट: ${urgent15.length}`);
           }
           if (dashText) dashText.innerHTML = lines.join('');
           dashBar.classList.remove('hidden');
@@ -12920,14 +13190,32 @@
           // Show one-time phone-style toast/browser alert per Admin session for unsent urgent agreements or >₹3,000 dues
           const unsentUrgent = urgent15.filter(t => !t.intimationSentDate);
           const unsentDues = over3000Dues.filter(d => !d.duesIntimationSentDate);
+          const todayISO = getLocalTodayISO();
           if (!adminAgreementNotifToasted && (unsentUrgent.length > 0 || unsentDues.length > 0)) {
             adminAgreementNotifToasted = true;
             const toastParts = [];
-            if (unsentDues.length > 0) toastParts.push(`${unsentDues.length} फ्लॅटची देखभाल थकबाकी >₹३,०००`);
             if (unsentUrgent.length > 0) toastParts.push(`${unsentUrgent.length} भाडेकरार १५-दिवस अलर्ट`);
+            if (unsentDues.length > 0) toastParts.push(`${unsentDues.length} फ्लॅटची देखभाल थकबाकी >₹३,०००`);
             const alertMsg = `🔔 ${toastParts.join(' व ')}! वरच्या 🔔 नोटिफिकेशनवरून इंटिमेशन PDF व WhatsApp पाठवा.`;
             setTimeout(() => showToast(alertMsg), 700);
-            triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — ॲडमिन अलर्ट', notifBodyParts.join(' | '));
+            if (unsentUrgent.length > 0) {
+              const rentNotifText = unsentUrgent.map(t => `फ्लॅट B/${t.flat} (${t.name}): ${t.expired ? 'मुदत संपली' : (t.diffDays === 0 ? 'आज संपणार' : t.diffDays + ' दिवस बाकी')}`).join(' | ');
+              triggerBrowserPhoneNotif('🔔 भाडेकरार १५-दिवस अलर्ट — शिवसाई संकुल', rentNotifText, { tag: 'shivsai-rent-15day-' + todayISO });
+            } else {
+              triggerBrowserPhoneNotif('शिवसाई संकुल बी विंग — ॲडमिन अलर्ट', notifBodyParts.join(' | '), { tag: 'shivsai-admin-alert-' + todayISO });
+            }
+          }
+          // Auto-open dedicated 15-Day Rental Agreement Expiry Popup once per day for Admin
+          if (unsentUrgent.length > 0 && adminRentPopupCheckedDate !== todayISO) {
+            adminRentPopupCheckedDate = todayISO;
+            const modalAppEl = document.getElementById('app-shell');
+            const isAppVisible = modalAppEl && !modalAppEl.classList.contains('hidden');
+            if (isAppVisible) {
+              setTimeout(() => {
+                const openAny = document.querySelector('#modal-rent-15day-alert:not(.hidden), #modal-intimation-letter:not(.hidden), #modal-admin-notifications:not(.hidden)');
+                if (!openAny && isAdmin()) openRent15DayPopupModal(false);
+              }, 900);
+            }
           }
         } else {
           dashBar.classList.add('hidden');
@@ -15620,7 +15908,9 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         if (idVal) {
           const idx = state.tenants.findIndex(t => t.id === Number(idVal));
           if (idx !== -1) {
-            state.tenants[idx] = { id: Number(idVal), flat, name, owner, phone, fromDate, toDate, nocStatus, nocAmount };
+            const prev = state.tenants[idx];
+            const keepSentDate = prev && prev.toDate === toDate ? prev.intimationSentDate : '';
+            state.tenants[idx] = { id: Number(idVal), flat, name, owner, phone, fromDate, toDate, nocStatus, nocAmount, ...(keepSentDate ? { intimationSentDate: keepSentDate } : {}) };
             showToast('भाडेकरू व करार माहिती अद्ययावत केली!');
           }
         } else {
@@ -15630,6 +15920,14 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         saveState();
         closeModal('modal-tenant');
         renderAll();
+        const savedSt = getAgreementStatus(toDate);
+        if (savedSt.urgent15) {
+          const warnTxt = savedSt.diffDays < 0
+            ? `⚠️ फ्लॅट B/${flat} (${name}) च्या भाडेकराराची मुदत संपली आहे!`
+            : `🔔 अलर्ट: फ्लॅट B/${flat} (${name}) चा भाडेकरार फक्त ${savedSt.diffDays} दिवसांत संपणार आहे!`;
+          setTimeout(() => showToast(warnTxt), 650);
+          triggerBrowserPhoneNotif('🔔 भाडेकरार १५-दिवस अलर्ट', warnTxt, { tag: 'shivsai-rent-save-' + flat });
+        }
       });
 
       // Loan Modal (Admin only)
@@ -16606,6 +16904,45 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
       if (btnEnablePhoneNotif) btnEnablePhoneNotif.addEventListener('click', requestPhoneNotifPermission);
       const btnNotifEnableBrowser = document.getElementById('btn-notif-enable-browser');
       if (btnNotifEnableBrowser) btnNotifEnableBrowser.addEventListener('click', requestPhoneNotifPermission);
+      const btnTenantPhoneNotif = document.getElementById('btn-tenant-phone-notif');
+      if (btnTenantPhoneNotif) btnTenantPhoneNotif.addEventListener('click', requestPhoneNotifPermission);
+      const btnPopupRentPhoneNotif = document.getElementById('btn-popup-rent-phone-notif');
+      if (btnPopupRentPhoneNotif) btnPopupRentPhoneNotif.addEventListener('click', requestPhoneNotifPermission);
+
+      const btnExportRentIcs = document.getElementById('btn-export-rent-ics');
+      if (btnExportRentIcs) btnExportRentIcs.addEventListener('click', exportTenant15DayCalendarICS);
+      const btnNotifExportIcs = document.getElementById('btn-notif-export-ics');
+      if (btnNotifExportIcs) btnNotifExportIcs.addEventListener('click', exportTenant15DayCalendarICS);
+      const btnPopupRentIcs = document.getElementById('btn-popup-rent-ics');
+      if (btnPopupRentIcs) btnPopupRentIcs.addEventListener('click', exportTenant15DayCalendarICS);
+
+      const btnPopupRentDismiss = document.getElementById('btn-popup-rent-dismiss-today');
+      if (btnPopupRentDismiss) {
+        btnPopupRentDismiss.addEventListener('click', () => {
+          try { localStorage.setItem('shivsai_rent15_seen_' + getLocalTodayISO(), '1'); } catch (e) {}
+          closeModal('modal-rent-15day-alert');
+        });
+      }
+
+      // Auto-recheck 15-day rental agreement notifications on new day / app resume (PWA)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && isAdmin()) {
+          const todayISO = getLocalTodayISO();
+          if (adminRentPopupCheckedDate !== todayISO) {
+            adminAgreementNotifToasted = false;
+            updateAdminAgreementNotifications();
+          }
+        }
+      });
+      setInterval(() => {
+        if (isAdmin()) {
+          const todayISO = getLocalTodayISO();
+          if (adminRentPopupCheckedDate !== todayISO) {
+            adminAgreementNotifToasted = false;
+            updateAdminAgreementNotifications();
+          }
+        }
+      }, 30 * 60 * 1000);
 
       const btnNotifSendAllGrp = document.getElementById('btn-notif-send-all-group');
       if (btnNotifSendAllGrp) {
@@ -17283,11 +17620,12 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
 
         function getSwBlob() {
           const swCode = [
-            "const CACHE_NAME = 'shivsai-b-wing-v3';",
+            "const CACHE_NAME = 'shivsai-b-wing-v4';",
             "const CORE = ['./', './index.html', './manifest.json', './pwa-192x192.png', './pwa-512x512.png'];",
             "self.addEventListener('install', e => e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE).catch(() => {})).then(() => self.skipWaiting())));",
             "self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim())));",
-            "self.addEventListener('fetch', e => { if (e.request.method !== 'GET') return; const u = new URL(e.request.url); if (u.origin !== self.location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r && r.status === 200) { const cl = r.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, cl)).catch(() => {}); } return r; }).catch(() => caches.match(e.request).then(c => c || caches.match('./index.html')))); });"
+            "self.addEventListener('fetch', e => { if (e.request.method !== 'GET') return; const u = new URL(e.request.url); if (u.origin !== self.location.origin) return; e.respondWith(fetch(e.request).then(r => { if (r && r.status === 200) { const cl = r.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, cl)).catch(() => {}); } return r; }).catch(() => caches.match(e.request).then(c => c || caches.match('./index.html')))); });",
+            "self.addEventListener('notificationclick', e => { e.notification.close(); e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => { for (const c of list) { if ('focus' in c) return c.focus(); } if (self.clients.openWindow) return self.clients.openWindow('./'); })); });"
           ].join('\n');
           return new Blob([swCode], { type: 'application/javascript' });
         }
