@@ -232,6 +232,12 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
           तक्रार व मतदान
         </button>
+        <button data-tab="blueprints" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span>ब्ल्यूप्रिंट</span>
+          <span id="bp-nav-lock-icon" class="text-[11px] opacity-85" title="ॲडमिन परवानगी आवश्यक">🔒</span>
+          <span id="bp-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -1180,6 +1186,45 @@
     </section>
 
 
+    <!-- TAB: SOCIETY BLUEPRINTS (Full HD, Zero-Bloat Lazy Load, Admin Approval Required) -->
+    <section id="tab-blueprints" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg font-bold text-slate-900">📐 सोसायटी जागेची ब्ल्यूप्रिंट व नकाशे (Full HD)</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">🔒 ॲडमिन परवानगी आवश्यक</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-0.5">Google Drive लिंक किंवा GitHub स्वतंत्र फाइलद्वारे पूर्ण HD क्वालिटीमध्ये झूम करून पहा — ॲप व डेटाबेसवर कोणताही भार न टाकता.</p>
+          </div>
+          <button id="btn-open-add-blueprint" type="button" class="admin-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition items-center gap-1.5 self-start sm:self-auto shadow-xs">
+            ➕ नवीन ब्ल्यूप्रिंट जोडा
+          </button>
+        </div>
+
+        <!-- Admin-Only Member Blueprint Access Requests Panel -->
+        <div id="bp-admin-access-panel" class="admin-only hidden rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-3"></div>
+
+        <!-- Member Lock Gate (Shown when non-admin does NOT have approved access) -->
+        <div id="bp-member-gate" class="hidden rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 via-white to-slate-50 p-6 text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl shadow-xs">🔒</div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ब्ल्यूप्रिंट पाहण्यासाठी ॲडमिनची परवानगी आवश्यक आहे</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+            सोसायटीच्या जागेची व इमारतीची ब्ल्यूप्रिंट गोपनीय दस्तऐवज आहे. ॲडमिनने परवानगी मंजूर केल्यानंतरच तुम्हाला ती पूर्ण HD क्वालिटीमध्ये पाहता येईल.
+          </p>
+          <div id="bp-member-gate-status" class="pt-1"></div>
+        </div>
+
+        <!-- Member Approved Status Bar -->
+        <div id="bp-member-approved-bar" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900"></div>
+
+        <!-- Blueprint Cards Grid (ONLY populated when isAdmin() or approved member!) -->
+        <div id="bp-gallery-wrap" class="hidden space-y-3">
+          <div id="bp-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB: NOMINATION FORMS (MARATHI & ENGLISH - VISIBLE TO ALL MEMBERS) -->
     <section id="tab-nomination" class="tab-panel hidden space-y-5">
       <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
@@ -1564,10 +1609,17 @@
         <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 space-y-2">
           <label class="block text-xs font-bold text-amber-950">शिल्लक कर्ज मोजणी पद्धत (Calculation Mode)</label>
           <select id="edit-loan-mode" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
-            <option value="manual">✓ अचूक मॅन्युअल शिल्लक (बँक पासबुकप्रमाणे — खालील रक्कमच दिसेल)</option>
-            <option value="auto">🔄 ऑटो-कपात (दरमहा EMI तारखेला आपोआप कमी होणारी)</option>
+            <option value="anchor_auto">✓ अचूक बँक शिल्लक + पुढे दरमहा ऑटो-कपात (शिफारस केलेले)</option>
+            <option value="manual">📌 स्थिर मॅन्युअल शिल्लक (ऑटो-कपात पूर्ण बंद)</option>
+            <option value="auto">🔄 सुरुवातीपासून पूर्ण ऑटो-कपात</option>
           </select>
-          <p class="text-[11px] text-amber-900">टीप: बँक स्टेटमेंटनुसार अचूक शिल्लक दाखवण्यासाठी <strong>अचूक मॅन्युअल शिल्लक</strong> निवडा आणि खाली अचूक शिल्लक कर्ज टाका.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5 items-center">
+            <div>
+              <label class="block text-[11px] font-semibold text-amber-950 mb-0.5">अचूक शिल्लक तारीख (As-Of Date)</label>
+              <input id="edit-loan-anchor-date" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-amber-300 bg-white text-xs focus:ring-2 focus:ring-amber-500 outline-none" />
+            </div>
+            <p class="text-[11px] text-amber-900 leading-snug">या तारखेची अचूक शिल्लक सेव्ह केल्यावर पुढील प्रत्येक महिन्याच्या EMI तारखेला शिल्लक आपोआप कमी होईल.</p>
+          </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1706,6 +1758,16 @@
               <input id="edp-manual-value" type="number" step="0.01" min="0" placeholder="ऑटो" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-sm font-bold focus:ring-2 focus:ring-teal-500 outline-none" />
             </div>
           </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 items-center border-t border-teal-200/70">
+            <div>
+              <label class="block text-[11px] font-semibold text-teal-950 mb-0.5">अचूक नोंदीची तारीख (As-Of Date)</label>
+              <input id="edp-manual-date" type="date" class="w-full px-2.5 py-1.5 rounded-lg border border-teal-300 bg-white text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <label class="flex items-start gap-2 text-[11px] font-semibold text-teal-950 cursor-pointer pt-2 sm:pt-3">
+              <input id="edp-manual-autocont" type="checkbox" checked class="mt-0.5 rounded border-teal-400 text-teal-700 focus:ring-teal-500" />
+              <span>या तारखेपासून पुढे दरमहा ऑटो मोजणी सुरू ठेवा (RD हप्ते व व्याज आपोआप वाढेल)</span>
+            </label>
+          </div>
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">टीप</label>
@@ -1716,6 +1778,92 @@
           <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">बदल जतन करा</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add / Edit Society Blueprint (Admin Only — Google Drive Link or GitHub File, 0 KB Bloat) -->
+  <div id="modal-add-blueprint" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-3">
+        <div>
+          <h3 id="bp-modal-heading" class="text-base sm:text-lg font-extrabold text-slate-900">📐 नवीन ब्ल्यूप्रिंट जोडा</h3>
+          <p class="text-[11px] text-slate-500">फक्त लिंक / फाइलचे नाव सेव्ह होते — ॲप व Firestore वर ० KB भार!</p>
+        </div>
+        <button data-close="modal-add-blueprint" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="form-blueprint" class="space-y-3.5">
+        <input id="bp-edit-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">ब्ल्यूप्रिंटचे नाव / शीर्षक *</label>
+          <input id="bp-title" type="text" required placeholder="उदा. सोसायटी प्लॉट व बी विंग मंजूर ब्ल्यूप्रिंट" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">स्रोत (Source) *</label>
+            <select id="bp-source-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold focus:ring-2 focus:ring-teal-500 outline-none">
+              <option value="gdrive">☁️ Google Drive लिंक</option>
+              <option value="github">📁 GitHub स्वतंत्र फाइल</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">फाइल प्रकार</label>
+            <select id="bp-file-kind" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+              <option value="image">🖼️ पूर्ण HD इमेज (JPG / PNG)</option>
+              <option value="pdf">📄 PDF नकाशा / दस्तऐवज</option>
+            </select>
+          </div>
+        </div>
+        <div id="bp-gdrive-fields" class="space-y-2 p-3 rounded-xl bg-sky-50/80 border border-sky-200">
+          <label class="block text-xs font-bold text-sky-950">Google Drive शेअर लिंक पेस्ट करा *</label>
+          <input id="bp-gdrive-url" type="url" placeholder="https://drive.google.com/file/d/.../view?usp=sharing" class="w-full px-3 py-2 rounded-xl border border-sky-300 bg-white text-xs sm:text-sm focus:ring-2 focus:ring-sky-500 outline-none" />
+          <p class="text-[11px] text-sky-900">💡 Google Drive मध्ये फाइलवर <strong>Share → Anyone with the link (Viewer)</strong> निवडा व लिंक येथे पेस्ट करा. (ॲपमध्ये ॲडमिनच्या परवानगीशिवाय ही लिंक कोणालाही दिसणार नाही.)</p>
+        </div>
+        <div id="bp-github-fields" class="hidden space-y-2 p-3 rounded-xl bg-indigo-50/80 border border-indigo-200">
+          <label class="block text-xs font-bold text-indigo-950">GitHub वर अपलोड केलेल्या फाइलचे अचूक नाव *</label>
+          <input id="bp-github-filename" type="text" placeholder="उदा. blueprint.jpg किंवा society-plan.pdf" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs sm:text-sm font-mono focus:ring-2 focus:ring-indigo-500 outline-none" />
+          <p class="text-[11px] text-indigo-900">💡 तुमच्या GitHub Repository मध्ये ज्या फोल्डरमध्ये <code>index.html</code> आहे तिथेच ही फाइल अपलोड करा (उदा. <code>blueprint.jpg</code>) — १००% मूळ HD क्वालिटीमध्ये झूम करून दिसेल.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">तपशील / टीप (ऐच्छिक)</label>
+          <input id="bp-note" type="text" placeholder="उदा. मंजूर नकाशा — तळमजला व पार्किंग आराखडा" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" data-close="modal-add-blueprint" class="close-modal-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करा</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold bg-teal-700 hover:bg-teal-800 text-white">जतन करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Full HD Interactive Blueprint Viewer (Zoom / Pan / Rotate / PDF Preview) -->
+  <div id="modal-blueprint-viewer" class="fixed inset-0 bg-slate-950/95 hidden flex-col z-[70]">
+    <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2.5 bg-slate-900 text-white border-b border-slate-800 shrink-0">
+      <div class="min-w-0">
+        <h3 id="bpv-title" class="text-sm sm:text-base font-extrabold truncate">ब्ल्यूप्रिंट (Full HD)</h3>
+        <p id="bpv-sub" class="text-[11px] text-slate-400 truncate"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div id="bpv-img-controls" class="flex items-center gap-1">
+          <button id="bpv-zoom-out" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" title="झूम कमी">➖</button>
+          <span id="bpv-zoom-pct" class="px-2 text-xs font-mono font-bold text-teal-300 min-w-[46px] text-center">100%</span>
+          <button id="bpv-zoom-in" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" title="झूम वाढवा">➕</button>
+          <button id="bpv-rotate" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" title="९०° फिरवा">↻</button>
+          <button id="bpv-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold" title="मूळ आकार">फिट</button>
+        </div>
+        <button id="bpv-toggle-preview" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-bold">📄 Drive Preview</button>
+        <a id="bpv-open-orig" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-xs font-bold">↗️ मूळ HD उघडा</a>
+        <button data-close="modal-blueprint-viewer" class="close-modal-btn px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-extrabold">✕ बंद</button>
+      </div>
+    </div>
+    <div id="bpv-stage" class="flex-1 relative overflow-hidden flex items-center justify-center select-none touch-none bg-slate-950">
+      <div id="bpv-loading" class="hidden text-center text-slate-300 text-sm font-semibold">⏳ पूर्ण HD ब्ल्यूप्रिंट लोड होत आहे...</div>
+      <img id="bpv-img" alt="Society Blueprint Full HD" class="hidden max-w-none transition-transform duration-100 ease-out cursor-grab active:cursor-grabbing shadow-2xl" draggable="false" />
+      <iframe id="bpv-iframe" title="Blueprint Full HD Preview" class="hidden w-full h-full border-0 bg-white" allowfullscreen></iframe>
+      <div id="bpv-error" class="hidden max-w-md mx-auto p-5 rounded-2xl bg-slate-900 border border-rose-500/40 text-center space-y-2.5 text-slate-200">
+        <div class="text-2xl">⚠️</div>
+        <div id="bpv-error-msg" class="text-xs sm:text-sm font-semibold"></div>
+        <p class="text-[11px] text-slate-400">वरील <strong>"📄 Drive Preview"</strong> किंवा <strong>"↗️ मूळ HD उघडा"</strong> बटनावर क्लिक करून थेट पूर्ण HD मध्ये पहा.</p>
+      </div>
     </div>
   </div>
 
@@ -9345,6 +9493,12 @@
         el.classList.add('hidden');
         el.classList.remove('flex');
       }
+      if (id === 'modal-blueprint-viewer') {
+        const ifr = document.getElementById('bpv-iframe');
+        const img = document.getElementById('bpv-img');
+        if (ifr) { ifr.classList.add('hidden'); ifr.removeAttribute('src'); }
+        if (img) { img.classList.add('hidden'); img.removeAttribute('src'); }
+      }
     }
 
     function askConfirm(title, msg, onConfirm) {
@@ -9452,18 +9606,58 @@
       const maxMonths = Number(l.totalMonths) || 60;
       const emiDay = Number(l.emiDay) || 2;
 
-      // Count how many 2nd-of-month dates have passed since April 2023 up to today
       const now = new Date();
       let startY = 2023, startM = 3; // April 2023 (0-indexed month 3)
       if (l.startDate) {
-        const sd = new Date(l.startDate);
-        if (!isNaN(sd)) {
+        const sd = parseAgreementDateLocal(l.startDate) || new Date(l.startDate);
+        if (sd && !isNaN(sd)) {
           startY = sd.getFullYear();
           startM = sd.getMonth() + 1;
           if (startM > 11) { startM = 0; startY += 1; }
         }
       }
 
+      // Mode: Anchor-Date Accurate Balance + Auto-Continue monthly EMI deduction
+      if (l.calcMode === 'anchor_auto' && l.anchorDate) {
+        const anchor = parseAgreementDateLocal(l.anchorDate);
+        if (anchor && !isNaN(anchor.getTime())) {
+          let baseCount = 0;
+          let extraMonths = 0;
+          let y = startY, m = startM, idx = 0;
+          while (idx < maxMonths) {
+            const due = new Date(y, m, emiDay);
+            if (due <= anchor) {
+              baseCount++;
+            } else if (due <= now) {
+              extraMonths++;
+            } else {
+              break;
+            }
+            idx++;
+            m++;
+            if (m > 11) { m = 0; y++; }
+          }
+          const manualBase = (l.manualInstallmentsPaid != null && l.manualInstallmentsPaid !== '' && !isNaN(Number(l.manualInstallmentsPaid)))
+            ? Number(l.manualInstallmentsPaid)
+            : baseCount;
+          const allowedExtra = Math.max(0, Math.min(extraMonths, maxMonths - manualBase));
+          let bal = Number(l.remainingAmount) || 0;
+          for (let i = 0; i < allowedExtra; i++) {
+            const interest = bal * r;
+            const principalPaid = emi - interest;
+            bal = Math.max(0, bal - principalPaid);
+          }
+          return {
+            installmentsPaid: Math.min(maxMonths, manualBase + allowedExtra),
+            maxMonths,
+            remaining: Math.round(bal),
+            extraMonths: allowedExtra,
+            isAnchored: true
+          };
+        }
+      }
+
+      // Default full-auto from startDate
       let count = 0;
       let y = startY, m = startM;
       while (count < maxMonths) {
@@ -9486,7 +9680,9 @@
       return {
         installmentsPaid: count,
         maxMonths,
-        remaining: Math.round(bal)
+        remaining: Math.round(bal),
+        extraMonths: 0,
+        isAnchored: false
       };
     }
 
@@ -9505,17 +9701,22 @@
       const total = Number(l.totalAmount) || 0;
       let rem = Number(l.remainingAmount) || 0;
       let instText = '';
+      const mode = l.calcMode || (l.autoReduce === false ? 'manual' : 'auto');
 
-      if (l.autoReduce !== false) {
+      if (mode === 'anchor_auto') {
+        const auto = computeAutomatedLoan(l);
+        rem = auto.remaining;
+        instText = ` (${auto.installmentsPaid}/${auto.maxMonths} हप्ते पूर्ण • अचूक बँक नोंद + दर ${Number(l.emiDay) || 2} तारखेला ऑटो-कपात)`;
+      } else if (mode === 'auto') {
         const auto = computeAutomatedLoan(l);
         rem = auto.remaining;
         instText = ` (${auto.installmentsPaid}/${auto.maxMonths} हप्ते पूर्ण — दर ${Number(l.emiDay) || 2} तारखेला ऑटो-कपात)`;
       } else {
         const maxM = Number(l.totalMonths) || 60;
         if (l.manualInstallmentsPaid != null && l.manualInstallmentsPaid !== '' && !isNaN(Number(l.manualInstallmentsPaid))) {
-          instText = ` (${Number(l.manualInstallmentsPaid)}/${maxM} हप्ते पूर्ण • अचूक बँक शिल्लक)`;
+          instText = ` (${Number(l.manualInstallmentsPaid)}/${maxM} हप्ते पूर्ण • स्थिर बँक शिल्लक)`;
         } else {
-          instText = ' (अचूक बँक पासबुक शिल्लक)';
+          instText = ' (स्थिर बँक पासबुक शिल्लक)';
         }
       }
 
@@ -10942,7 +11143,7 @@
       const start = depDate(d.startDate), mat = depDate(d.maturityDate);
       const total = mat - start, el = Math.min(Math.max(now - start, 0), total);
       const r = Number(d.rate) / 400, A = Number(d.amount);
-      const o = { start, mat, done: now >= mat, daysLeft: Math.max(0, Math.ceil((mat - now) / DAY_MS)), progress: total ? el / total : 0, isManual: false };
+      const o = { start, mat, done: now >= mat, daysLeft: Math.max(0, Math.ceil((mat - now) / DAY_MS)), progress: total ? el / total : 0, isManual: false, autoContinued: false };
       if (d.kind === 'RD') {
         const n = Number(d.months); let paid = 0, value = 0, next = null;
         const upto = now < mat ? now : mat;
@@ -10960,19 +11161,65 @@
       o.maturity = Number(d.maturityAmount) || o.calcMaturity;
       o.value = o.done ? o.maturity : o.value;
 
-      // Apply Admin manual bank-passbook overrides if set
-      if (d.kind === 'RD' && d.manualPaidCount != null && d.manualPaidCount !== '' && !isNaN(Number(d.manualPaidCount))) {
-        o.paidCount = Number(d.manualPaidCount);
-        o.deposited = o.paidCount * A;
+      // Apply Admin manual bank-passbook overrides (+ optional Auto-Continue from manualAsOfDate)
+      const hasMP = d.kind === 'RD' && d.manualPaidCount != null && d.manualPaidCount !== '' && !isNaN(Number(d.manualPaidCount));
+      const hasMD = d.manualDeposited != null && d.manualDeposited !== '' && !isNaN(Number(d.manualDeposited));
+      const hasMV = d.manualCurrentValue != null && d.manualCurrentValue !== '' && !isNaN(Number(d.manualCurrentValue));
+      if (hasMP || hasMD || hasMV) {
         o.isManual = true;
-      }
-      if (d.manualDeposited != null && d.manualDeposited !== '' && !isNaN(Number(d.manualDeposited))) {
-        o.deposited = Number(d.manualDeposited);
-        o.isManual = true;
-      }
-      if (d.manualCurrentValue != null && d.manualCurrentValue !== '' && !isNaN(Number(d.manualCurrentValue))) {
-        o.value = Number(d.manualCurrentValue);
-        o.isManual = true;
+        const autoCont = d.manualAutoContinue !== false && Boolean(d.manualAsOfDate);
+        const asOf = autoCont ? depDate(d.manualAsOfDate) : null;
+        const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const upto = todayMid < mat ? todayMid : mat;
+        if (autoCont && asOf && !isNaN(asOf.getTime()) && upto > asOf) {
+          o.autoContinued = true;
+          if (d.kind === 'RD') {
+            const n = Number(d.months);
+            let basePaid = 0, baseValAtAsOf = 0;
+            for (let k = 0; k < n; k++) {
+              const dt = depAddMonths(start, k);
+              if (dt <= asOf) { basePaid++; baseValAtAsOf += A * Math.pow(1 + r, depMonthsBetween(dt, asOf) / 3); }
+            }
+            let paid = hasMP ? Number(d.manualPaidCount) : basePaid;
+            let dep = hasMD ? Number(d.manualDeposited) : (paid * A);
+            let val = hasMV ? Number(d.manualCurrentValue) : baseValAtAsOf;
+            // Compound existing value forward from asOf to upto
+            val = val * Math.pow(1 + r, depMonthsBetween(asOf, upto) / 3);
+            // Add subsequent monthly installments strictly after asOf up to today
+            for (let k = 0; k < n; k++) {
+              const dt = depAddMonths(start, k);
+              if (dt > asOf && dt <= todayMid && paid < n) {
+                paid++;
+                dep += A;
+                val += A * Math.pow(1 + r, depMonthsBetween(dt, upto) / 3);
+              }
+            }
+            o.paidCount = paid;
+            o.deposited = dep;
+            o.value = o.done ? o.maturity : val;
+          } else {
+            const baseDep = hasMD ? Number(d.manualDeposited) : o.deposited;
+            const baseVal = hasMV ? Number(d.manualCurrentValue) : o.value;
+            let val = baseVal;
+            if (o.done) {
+              val = o.maturity;
+            } else if (mat > asOf && o.maturity > baseVal && baseVal > 0) {
+              val = baseVal * Math.pow(o.maturity / baseVal, (upto - asOf) / (mat - asOf));
+            } else {
+              val = baseVal * Math.pow(1 + r, depMonthsBetween(asOf, upto) / 3);
+            }
+            o.deposited = baseDep;
+            o.value = val;
+          }
+        } else {
+          if (hasMP) {
+            o.paidCount = Number(d.manualPaidCount);
+            o.deposited = o.paidCount * A;
+          }
+          if (hasMD) o.deposited = Number(d.manualDeposited);
+          if (hasMV) o.value = Number(d.manualCurrentValue);
+          if (autoCont) o.autoContinued = true;
+        }
       }
       o.interest = o.value - o.deposited;
       return o;
@@ -11000,12 +11247,17 @@
       document.getElementById('dep-alerts').innerHTML = alerts.join('');
       list.innerHTML = calc.length ? calc.map(([d, c], i) => {
         const row = (a, b) => `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100 text-xs"><span class="text-slate-500">${a}</span><span class="font-semibold text-slate-800 text-right">${b}</span></div>`;
+        const manualBadge = c.isManual
+          ? (c.autoContinued
+            ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ अचूक नोंद + ऑटो पुढे</span>'
+            : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900">✓ स्थिर बँक नोंद</span>')
+          : '';
         return `<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
           <div class="flex items-start justify-between gap-2 mb-2">
             <div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${d.kind === 'RD' ? 'bg-sky-100 text-sky-800' : 'bg-violet-100 text-violet-800'}">${d.kind}</span>
-                ${c.isManual ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ अचूक बँक नोंद</span>' : ''}
+                ${manualBadge}
               </div>
               <h4 class="font-bold text-slate-900 mt-1">${escapeHtml(d.title)}</h4>
             </div>
@@ -11054,6 +11306,8 @@
       document.getElementById('edp-manual-deposited').placeholder = `ऑटो: ${Math.round(c.deposited)}`;
       document.getElementById('edp-manual-value').value = (d.manualCurrentValue != null && d.manualCurrentValue !== '') ? d.manualCurrentValue : '';
       document.getElementById('edp-manual-value').placeholder = `ऑटो: ${Math.round(c.value)}`;
+      document.getElementById('edp-manual-date').value = d.manualAsOfDate || getLocalTodayISO();
+      document.getElementById('edp-manual-autocont').checked = d.manualAutoContinue !== false;
       document.getElementById('edp-note').value = d.note || '';
       const pcWrap = document.getElementById('edp-paidcount-wrap');
       if (pcWrap) pcWrap.classList.toggle('opacity-50', (d.kind || 'FD') !== 'RD');
@@ -11101,6 +11355,9 @@
           const mpVal = document.getElementById('edp-manual-paidcount').value.trim();
           const mdVal = document.getElementById('edp-manual-deposited').value.trim();
           const mvVal = document.getElementById('edp-manual-value').value.trim();
+          const hasAnyManual = mpVal !== '' || mdVal !== '' || mvVal !== '';
+          const mDate = document.getElementById('edp-manual-date').value || getLocalTodayISO();
+          const mAutoCont = document.getElementById('edp-manual-autocont').checked;
           welfare.deposits[idx] = {
             ...prev,
             kind: document.getElementById('edp-kind').value,
@@ -11117,12 +11374,14 @@
             manualPaidCount: mpVal !== '' ? Number(mpVal) : '',
             manualDeposited: mdVal !== '' ? Number(mdVal) : '',
             manualCurrentValue: mvVal !== '' ? Number(mvVal) : '',
+            manualAsOfDate: hasAnyManual ? mDate : '',
+            manualAutoContinue: mAutoCont,
             note: document.getElementById('edp-note').value.trim()
           };
           saveWelfare();
           closeModal('modal-edit-deposit');
           renderDeposits();
-          showToast('FD / RD ठेव तपशील अद्ययावत केला!');
+          showToast(hasAnyManual && mAutoCont ? 'अचूक रक्कम सेव्ह केली — या तारखेपासून पुढे दरमहा ऑटो मोजणी सुरू राहील!' : 'FD / RD ठेव तपशील अद्ययावत केला!');
         });
       }
       const l = document.getElementById('dep-list');
@@ -11132,6 +11391,526 @@
         const b = e.target.closest('[data-dep-del]'); if (!b || !isAdmin()) return;
         if (confirm('ही ठेव यादीतून काढायची?')) { welfare.deposits.splice(Number(b.dataset.depDel), 1); saveWelfare(); renderDeposits(); }
       });
+    })();
+
+    // =================== SOCIETY BLUEPRINTS (Full HD, Lazy-Loaded, Admin Approval Gate) ===================
+    function getBlueprintAccessMap() {
+      const map = getAccAccessMap();
+      const out = {};
+      Object.keys(map).forEach(k => {
+        if (k.startsWith('__bp_') && map[k] && map[k].type === 'blueprint_access') {
+          out[k.slice(5)] = map[k];
+        }
+      });
+      return out;
+    }
+
+    function hasBlueprintAccess() {
+      if (isAdmin()) return true;
+      if (!loggedInFlat) return false;
+      const entry = getBlueprintAccessMap()[String(loggedInFlat)];
+      if (!entry || entry.reqStatus !== 'approved') return false;
+      if (entry.permanent) return true;
+      return Number(entry.expiresAt || 0) > Date.now();
+    }
+
+    function extractGoogleDriveId(url) {
+      const s = String(url || '').trim();
+      let m = s.match(/\/file\/d\/([a-zA-Z0-9_-]{10,})/);
+      if (m) return m[1];
+      m = s.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
+      if (m) return m[1];
+      m = s.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
+      return m ? m[1] : '';
+    }
+
+    function resolveBlueprintMedia(bp) {
+      const srcType = bp.sourceType || 'gdrive';
+      const kind = bp.fileKind || 'image';
+      if (srcType === 'github') {
+        const cleanFile = String(bp.fileName || '').replace(/^\/+/, '').replace(/^\.\//, '').trim();
+        const url = './' + encodeURI(cleanFile);
+        const isPdf = kind === 'pdf' || /\.pdf$/i.test(cleanFile);
+        return { isPdf, imgUrl: isPdf ? '' : url, previewUrl: url, openUrl: url, canToggleDrivePreview: false };
+      }
+      const rawUrl = String(bp.url || '').trim();
+      const driveId = extractGoogleDriveId(rawUrl);
+      if (driveId) {
+        const isPdf = kind === 'pdf';
+        return {
+          isPdf,
+          imgUrl: isPdf ? '' : `https://lh3.googleusercontent.com/d/${driveId}=w4000`,
+          fallbackImgUrl: isPdf ? '' : `https://drive.google.com/uc?export=view&id=${driveId}`,
+          previewUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+          openUrl: `https://drive.google.com/file/d/${driveId}/view`,
+          canToggleDrivePreview: !isPdf
+        };
+      }
+      const safeUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : '';
+      const isPdf = kind === 'pdf' || /\.pdf(\?|$)/i.test(safeUrl);
+      return { isPdf, imgUrl: isPdf ? '' : safeUrl, previewUrl: safeUrl, openUrl: safeUrl || '#', canToggleDrivePreview: false };
+    }
+
+    function renderBlueprints() {
+      const bpMap = getBlueprintAccessMap();
+      const pendingList = Object.values(bpMap).filter(e => e.reqStatus === 'pending');
+      const approvedList = Object.values(bpMap).filter(e => e.reqStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > Date.now()));
+
+      // Nav badge & lock icon
+      const lockIcon = document.getElementById('bp-nav-lock-icon');
+      const navBadge = document.getElementById('bp-req-nav-badge');
+      if (lockIcon) {
+        if (isAdmin() || hasBlueprintAccess()) {
+          lockIcon.textContent = isAdmin() ? '🔓' : '✅';
+          lockIcon.title = isAdmin() ? 'ॲडमिन प्रवेश' : 'परवानगी सक्रिय';
+        } else {
+          lockIcon.textContent = '🔒';
+          lockIcon.title = 'ॲडमिन परवानगी आवश्यक';
+        }
+      }
+      if (navBadge) {
+        if (isAdmin() && pendingList.length > 0) {
+          navBadge.textContent = String(pendingList.length);
+          navBadge.classList.remove('hidden');
+        } else {
+          navBadge.classList.add('hidden');
+        }
+      }
+
+      // Admin access requests panel
+      const adminPanel = document.getElementById('bp-admin-access-panel');
+      if (adminPanel) {
+        if (isAdmin()) {
+          adminPanel.classList.remove('hidden');
+          const pendingHtml = pendingList.length
+            ? pendingList.map(r => `
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white border border-amber-300 rounded-xl px-3.5 py-2.5">
+                  <div class="text-xs">
+                    <span class="font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(r.flat)} — ${escapeHtml(r.name || 'सभासद')}</span>
+                    <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">⏳ परवानगी विनंती</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <select data-bp-dur="${escapeHtml(r.flat)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                      <option value="15">१५ मिनिटे</option>
+                      <option value="30" selected>३० मिनिटे</option>
+                      <option value="60">१ तास</option>
+                      <option value="1440">२४ तास</option>
+                      <option value="permanent">कायमस्वरूपी</option>
+                    </select>
+                    <button type="button" data-bp-approve="${escapeHtml(r.flat)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">✓ मंजूर</button>
+                    <button type="button" data-bp-reject="${escapeHtml(r.flat)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">✗ नाकारा</button>
+                  </div>
+                </div>`).join('')
+            : '<p class="text-xs text-slate-500">सध्या कोणतीही नवीन ब्ल्यूप्रिंट परवानगी विनंती प्रलंबित नाही.</p>';
+
+          const activeHtml = approvedList.length
+            ? `<div class="pt-2 border-t border-indigo-200/70 space-y-1.5">
+                <div class="text-[11px] font-bold text-indigo-900">सध्या परवानगी असलेले सभासद (${approvedList.length}):</div>
+                <div class="flex flex-wrap gap-2">${approvedList.map(a => {
+                  const remTxt = a.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(a.expiresAt) - Date.now());
+                  return `<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white border border-emerald-300 text-xs">
+                    <span class="font-bold text-slate-900">B/${escapeHtml(a.flat)}</span>
+                    <span class="text-emerald-700 font-semibold">(${escapeHtml(remTxt)})</span>
+                    <button type="button" data-bp-revoke="${escapeHtml(a.flat)}" class="text-rose-600 hover:underline font-bold">रद्द करा</button>
+                  </span>`;
+                }).join('')}</div>
+              </div>`
+            : '';
+
+          adminPanel.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-indigo-950">🔐 सभासद ब्ल्यूप्रिंट प्रवेश नियंत्रण (${pendingList.length} प्रलंबित • ${approvedList.length} सक्रिय)</div>
+              <span class="text-[11px] text-indigo-800 font-medium">ॲडमिन परवानगीशिवाय कोणत्याही सभासदाला ब्ल्यूप्रिंट दिसणार नाही</span>
+            </div>
+            <div class="space-y-2">${pendingHtml}</div>
+            ${activeHtml}`;
+        } else {
+          adminPanel.classList.add('hidden');
+          adminPanel.innerHTML = '';
+        }
+      }
+
+      const gateEl = document.getElementById('bp-member-gate');
+      const gateStatusEl = document.getElementById('bp-member-gate-status');
+      const approvedBar = document.getElementById('bp-member-approved-bar');
+      const galleryWrap = document.getElementById('bp-gallery-wrap');
+      const listEl = document.getElementById('bp-list');
+
+      const allowed = hasBlueprintAccess();
+      if (!allowed) {
+        if (galleryWrap) galleryWrap.classList.add('hidden');
+        if (listEl) listEl.innerHTML = ''; // Strict security: never render URLs/cards in DOM when locked!
+        if (approvedBar) approvedBar.classList.add('hidden');
+        if (gateEl) gateEl.classList.remove('hidden');
+        if (gateStatusEl && loggedInFlat) {
+          const myReq = bpMap[String(loggedInFlat)];
+          if (myReq && myReq.reqStatus === 'pending') {
+            gateStatusEl.innerHTML = `<div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">⏳ तुमची परवानगी विनंती ॲडमिनकडे पाठवली आहे — मंजुरी मिळाल्यावर ब्ल्यूप्रिंट येथे दिसेल.</div>`;
+          } else if (myReq && myReq.reqStatus === 'rejected') {
+            gateStatusEl.innerHTML = `<div class="space-y-2">
+              <div class="text-xs font-bold text-rose-700">❌ ॲडमिनने मागील विनंती नाकारली / रद्द केली आहे.</div>
+              <button type="button" id="btn-bp-request-access" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">🔐 पुन्हा परवानगी मागा</button>
+            </div>`;
+          } else {
+            gateStatusEl.innerHTML = `<button type="button" id="btn-bp-request-access" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">🔐 ॲडमिनकडे ब्ल्यूप्रिंट पाहण्याची परवानगी मागा</button>`;
+          }
+        }
+        return;
+      }
+
+      // Allowed (Admin OR Approved Member)
+      if (gateEl) gateEl.classList.add('hidden');
+      if (galleryWrap) galleryWrap.classList.remove('hidden');
+      if (approvedBar) {
+        if (!isAdmin() && loggedInFlat) {
+          const myReq = bpMap[String(loggedInFlat)];
+          const remTxt = myReq && myReq.permanent ? 'कायमस्वरूपी परवानगी' : `शिल्लक वेळ: ${formatAccRemaining(Number(myReq.expiresAt || 0) - Date.now())}`;
+          approvedBar.innerHTML = `<span>✅ <strong>ॲडमिनने ब्ल्यूप्रिंट पाहण्याची परवानगी दिली आहे</strong> — पूर्ण HD क्वालिटीमध्ये झूम करून पहा.</span><span class="font-bold text-emerald-800">${escapeHtml(remTxt)}</span>`;
+          approvedBar.classList.remove('hidden');
+        } else {
+          approvedBar.classList.add('hidden');
+        }
+      }
+
+      const bps = Array.isArray(state.blueprints) ? state.blueprints : [];
+      if (!listEl) return;
+      if (!bps.length) {
+        listEl.innerHTML = `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
+          <div class="text-3xl">📐</div>
+          <div class="text-sm font-bold text-slate-700">अद्याप कोणतीही ब्ल्यूप्रिंट जोडलेली नाही</div>
+          <p class="text-xs text-slate-500">${isAdmin() ? 'वरील "➕ नवीन ब्ल्यूप्रिंट जोडा" बटनावर क्लिक करून Google Drive लिंक किंवा GitHub वरील स्वतंत्र HD फाइल जोडा.' : 'ॲडमिनने ब्ल्यूप्रिंट जोडल्यावर ती येथे पूर्ण HD मध्ये दिसेल.'}</p>
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = bps.map(bp => {
+        const isGh = bp.sourceType === 'github';
+        const isPdf = bp.fileKind === 'pdf' || (isGh && /\.pdf$/i.test(bp.fileName || ''));
+        const srcBadge = isGh
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">📁 GitHub HD फाइल</span>'
+          : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">☁️ Google Drive HD</span>';
+        const kindBadge = isPdf
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">📄 PDF</span>'
+          : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🖼️ Full HD इमेज</span>';
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-3 hover:border-teal-300 transition">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">${srcBadge}${kindBadge}</div>
+                <span class="text-[11px] text-slate-400">${escapeHtml(bp.addedDate || '')}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(bp.title)}</h3>
+              ${bp.note ? `<p class="text-xs text-slate-600">${escapeHtml(bp.note)}</p>` : ''}
+              ${isGh ? `<p class="text-[11px] font-mono text-slate-500">फाइल: ${escapeHtml(bp.fileName || '')}</p>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
+              <button type="button" data-bp-view="${escapeHtml(bp.id)}" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition">
+                🔍 पूर्ण HD मध्ये पहा (Zoom)
+              </button>
+              ${isAdmin() ? `
+                <div class="flex items-center gap-2">
+                  <button type="button" data-bp-edit="${escapeHtml(bp.id)}" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">✏️ संपादित</button>
+                  <button type="button" data-bp-del="${escapeHtml(bp.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">काढा</button>
+                </div>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    (function initBlueprintsModule() {
+      let bpZoom = 1, bpRot = 0, bpPanX = 0, bpPanY = 0;
+      let activeBpMedia = null, activeBpPreviewMode = false;
+      let dragging = false, dragStartX = 0, dragStartY = 0, basePanX = 0, basePanY = 0;
+
+      function applyBpTransform() {
+        const img = document.getElementById('bpv-img');
+        const pct = document.getElementById('bpv-zoom-pct');
+        if (img) img.style.transform = `translate(${bpPanX}px, ${bpPanY}px) scale(${bpZoom}) rotate(${bpRot}deg)`;
+        if (pct) pct.textContent = `${Math.round(bpZoom * 100)}%`;
+      }
+
+      function resetBpTransform() {
+        bpZoom = 1; bpRot = 0; bpPanX = 0; bpPanY = 0;
+        applyBpTransform();
+      }
+
+      function showBpViewerMode(useIframe) {
+        const img = document.getElementById('bpv-img');
+        const ifr = document.getElementById('bpv-iframe');
+        const ctrl = document.getElementById('bpv-img-controls');
+        const loading = document.getElementById('bpv-loading');
+        const errBox = document.getElementById('bpv-error');
+        const toggleBtn = document.getElementById('bpv-toggle-preview');
+        activeBpPreviewMode = Boolean(useIframe);
+        if (errBox) errBox.classList.add('hidden');
+        if (!activeBpMedia) return;
+        if (useIframe) {
+          if (img) { img.classList.add('hidden'); img.removeAttribute('src'); }
+          if (ctrl) ctrl.classList.add('hidden');
+          if (loading) loading.classList.add('hidden');
+          if (ifr) { ifr.src = activeBpMedia.previewUrl; ifr.classList.remove('hidden'); }
+          if (toggleBtn && activeBpMedia.canToggleDrivePreview) toggleBtn.textContent = '🖼️ Direct HD झूम मोड';
+        } else {
+          if (ifr) { ifr.classList.add('hidden'); ifr.removeAttribute('src'); }
+          if (ctrl) ctrl.classList.remove('hidden');
+          if (toggleBtn && activeBpMedia.canToggleDrivePreview) toggleBtn.textContent = '📄 Drive Preview मोड';
+          if (loading) loading.classList.remove('hidden');
+          resetBpTransform();
+          if (img) {
+            img.classList.add('hidden');
+            img.dataset.triedFallback = '';
+            img.src = activeBpMedia.imgUrl;
+          }
+        }
+      }
+
+      function openBlueprintViewer(bpId) {
+        if (!hasBlueprintAccess()) { showToast('ब्ल्यूप्रिंट पाहण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
+        const bp = (state.blueprints || []).find(x => String(x.id) === String(bpId));
+        if (!bp) return;
+        activeBpMedia = resolveBlueprintMedia(bp);
+        document.getElementById('bpv-title').textContent = bp.title || 'ब्ल्यूप्रिंट (Full HD)';
+        document.getElementById('bpv-sub').textContent = bp.note || (bp.sourceType === 'github' ? `GitHub HD फाइल: ${bp.fileName}` : 'Google Drive Full HD');
+        const openOrig = document.getElementById('bpv-open-orig');
+        if (openOrig) openOrig.href = activeBpMedia.openUrl || '#';
+        const toggleBtn = document.getElementById('bpv-toggle-preview');
+        if (toggleBtn) toggleBtn.classList.toggle('hidden', !activeBpMedia.canToggleDrivePreview);
+        const modal = document.getElementById('modal-blueprint-viewer');
+        if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+        showBpViewerMode(activeBpMedia.isPdf);
+      }
+
+      const bpvImg = document.getElementById('bpv-img');
+      if (bpvImg) {
+        bpvImg.addEventListener('load', () => {
+          const loading = document.getElementById('bpv-loading');
+          if (loading) loading.classList.add('hidden');
+          bpvImg.classList.remove('hidden');
+          // Fit image cleanly inside viewport initially
+          const stage = document.getElementById('bpv-stage');
+          if (stage && bpvImg.naturalWidth > 0 && bpvImg.naturalHeight > 0) {
+            const fitScale = Math.min(1, (stage.clientWidth - 24) / bpvImg.naturalWidth, (stage.clientHeight - 24) / bpvImg.naturalHeight);
+            bpZoom = Math.max(0.2, Math.round(fitScale * 100) / 100);
+            bpPanX = 0; bpPanY = 0; bpRot = 0;
+            applyBpTransform();
+          }
+        });
+        bpvImg.addEventListener('error', () => {
+          if (activeBpMedia && activeBpMedia.fallbackImgUrl && !bpvImg.dataset.triedFallback) {
+            bpvImg.dataset.triedFallback = '1';
+            bpvImg.src = activeBpMedia.fallbackImgUrl;
+            return;
+          }
+          if (activeBpMedia && activeBpMedia.canToggleDrivePreview && !activeBpPreviewMode) {
+            showBpViewerMode(true);
+            return;
+          }
+          const loading = document.getElementById('bpv-loading');
+          const errBox = document.getElementById('bpv-error');
+          const errMsg = document.getElementById('bpv-error-msg');
+          if (loading) loading.classList.add('hidden');
+          bpvImg.classList.add('hidden');
+          if (errMsg) errMsg.textContent = 'ब्ल्यूप्रिंट इमेज लोड झाली नाही — कृपया फाइलचे नाव किंवा Google Drive Share Setting (Anyone with the link) तपासा.';
+          if (errBox) errBox.classList.remove('hidden');
+        });
+      }
+
+      const stage = document.getElementById('bpv-stage');
+      if (stage) {
+        stage.addEventListener('pointerdown', (e) => {
+          if (activeBpPreviewMode || e.target !== bpvImg) return;
+          dragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
+          basePanX = bpPanX; basePanY = bpPanY;
+          stage.setPointerCapture(e.pointerId);
+        });
+        stage.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          bpPanX = basePanX + (e.clientX - dragStartX);
+          bpPanY = basePanY + (e.clientY - dragStartY);
+          applyBpTransform();
+        });
+        const stopDrag = () => { dragging = false; };
+        stage.addEventListener('pointerup', stopDrag);
+        stage.addEventListener('pointercancel', stopDrag);
+        stage.addEventListener('wheel', (e) => {
+          if (activeBpPreviewMode) return;
+          e.preventDefault();
+          const delta = e.deltaY < 0 ? 0.2 : -0.2;
+          bpZoom = Math.min(5, Math.max(0.2, Math.round((bpZoom + delta) * 100) / 100));
+          applyBpTransform();
+        }, { passive: false });
+      }
+
+      const zIn = document.getElementById('bpv-zoom-in');
+      const zOut = document.getElementById('bpv-zoom-out');
+      const zRot = document.getElementById('bpv-rotate');
+      const zRes = document.getElementById('bpv-reset');
+      const zTog = document.getElementById('bpv-toggle-preview');
+      if (zIn) zIn.addEventListener('click', () => { bpZoom = Math.min(5, Math.round((bpZoom + 0.3) * 100) / 100); applyBpTransform(); });
+      if (zOut) zOut.addEventListener('click', () => { bpZoom = Math.max(0.2, Math.round((bpZoom - 0.3) * 100) / 100); applyBpTransform(); });
+      if (zRot) zRot.addEventListener('click', () => { bpRot = (bpRot + 90) % 360; applyBpTransform(); });
+      if (zRes) zRes.addEventListener('click', () => {
+        if (stage && bpvImg && bpvImg.naturalWidth > 0) {
+          const fitScale = Math.min(1, (stage.clientWidth - 24) / bpvImg.naturalWidth, (stage.clientHeight - 24) / bpvImg.naturalHeight);
+          bpZoom = Math.max(0.2, Math.round(fitScale * 100) / 100);
+          bpRot = 0; bpPanX = 0; bpPanY = 0;
+          applyBpTransform();
+        } else resetBpTransform();
+      });
+      if (zTog) zTog.addEventListener('click', () => showBpViewerMode(!activeBpPreviewMode));
+
+      function syncBpSourceUI() {
+        const src = document.getElementById('bp-source-type').value;
+        document.getElementById('bp-gdrive-fields').classList.toggle('hidden', src !== 'gdrive');
+        document.getElementById('bp-github-fields').classList.toggle('hidden', src !== 'github');
+      }
+
+      function openAddOrEditBlueprintModal(bp) {
+        if (!isAdmin()) return;
+        document.getElementById('bp-edit-id').value = bp ? String(bp.id) : '';
+        document.getElementById('bp-modal-heading').textContent = bp ? '📐 ब्ल्यूप्रिंट संपादित करा' : '📐 नवीन ब्ल्यूप्रिंट जोडा';
+        document.getElementById('bp-title').value = bp ? (bp.title || '') : '';
+        document.getElementById('bp-source-type').value = bp ? (bp.sourceType || 'gdrive') : 'gdrive';
+        document.getElementById('bp-file-kind').value = bp ? (bp.fileKind || 'image') : 'image';
+        document.getElementById('bp-gdrive-url').value = bp ? (bp.url || '') : '';
+        document.getElementById('bp-github-filename').value = bp ? (bp.fileName || '') : '';
+        document.getElementById('bp-note').value = bp ? (bp.note || '') : '';
+        syncBpSourceUI();
+        openModal('modal-add-blueprint');
+      }
+
+      const srcSel = document.getElementById('bp-source-type');
+      if (srcSel) srcSel.addEventListener('change', syncBpSourceUI);
+      const btnAdd = document.getElementById('btn-open-add-blueprint');
+      if (btnAdd) btnAdd.addEventListener('click', () => openAddOrEditBlueprintModal(null));
+
+      const bpForm = document.getElementById('form-blueprint');
+      if (bpForm) {
+        bpForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) return;
+          const editId = document.getElementById('bp-edit-id').value.trim();
+          const title = document.getElementById('bp-title').value.trim();
+          const sourceType = document.getElementById('bp-source-type').value;
+          const fileKind = document.getElementById('bp-file-kind').value;
+          const url = document.getElementById('bp-gdrive-url').value.trim();
+          const fileName = document.getElementById('bp-github-filename').value.trim();
+          const note = document.getElementById('bp-note').value.trim();
+          if (sourceType === 'gdrive' && !url) { showToast('कृपया Google Drive लिंक टाका.'); return; }
+          if (sourceType === 'github' && !fileName) { showToast('कृपया GitHub वरील फाइलचे अचूक नाव टाका (उदा. blueprint.jpg).'); return; }
+          if (!Array.isArray(state.blueprints)) state.blueprints = [];
+          const rec = {
+            id: editId || ('bp_' + Date.now()),
+            title,
+            sourceType,
+            fileKind,
+            url: sourceType === 'gdrive' ? url : '',
+            fileName: sourceType === 'github' ? fileName : '',
+            note,
+            addedDate: getLocalTodayISO()
+          };
+          const existingIdx = state.blueprints.findIndex(x => String(x.id) === String(rec.id));
+          if (existingIdx !== -1) state.blueprints[existingIdx] = rec;
+          else state.blueprints.unshift(rec);
+          recordAuditEvent('ब्ल्यूप्रिंट अद्ययावत', `${title} (${sourceType === 'github' ? fileName : 'Google Drive'})`);
+          saveState();
+          closeModal('modal-add-blueprint');
+          renderBlueprints();
+          showToast('ब्ल्यूप्रिंट यशस्वीरित्या जतन केली!');
+        });
+      }
+
+      // Delegated clicks inside #tab-blueprints
+      const bpTab = document.getElementById('tab-blueprints');
+      if (bpTab) {
+        bpTab.addEventListener('click', (e) => {
+          const reqBtn = e.target.closest('#btn-bp-request-access');
+          if (reqBtn && !isAdmin() && loggedInFlat) {
+            const mem = (state.members || []).find(m => String(m.flat) === String(loggedInFlat));
+            const map = getAccAccessMap();
+            map['__bp_' + loggedInFlat] = {
+              type: 'blueprint_access',
+              flat: String(loggedInFlat),
+              name: (mem && mem.name) || 'सभासद',
+              reqStatus: 'pending',
+              requestedAt: Date.now()
+            };
+            state.accountingAccess = map;
+            saveState();
+            renderBlueprints();
+            showToast('ब्ल्यूप्रिंट पाहण्यासाठी ॲडमिनकडे परवानगी विनंती पाठवली आहे!');
+            return;
+          }
+          const appBtn = e.target.closest('[data-bp-approve]');
+          if (appBtn && isAdmin()) {
+            const flat = appBtn.dataset.bpApprove;
+            const durSel = bpTab.querySelector(`[data-bp-dur="${CSS.escape(flat)}"]`);
+            const durVal = durSel ? durSel.value : '30';
+            const map = getAccAccessMap();
+            const prev = map['__bp_' + flat] || { type: 'blueprint_access', flat };
+            const isPerm = durVal === 'permanent';
+            map['__bp_' + flat] = {
+              ...prev,
+              type: 'blueprint_access',
+              reqStatus: 'approved',
+              permanent: isPerm,
+              expiresAt: isPerm ? 0 : (Date.now() + Number(durVal) * 60 * 1000),
+              approvedAt: Date.now()
+            };
+            state.accountingAccess = map;
+            recordAuditEvent('ब्ल्यूप्रिंट परवानगी मंजूर', `फ्लॅट B/${flat} (${isPerm ? 'कायमस्वरूपी' : durVal + ' मिनिटे'})`);
+            saveState();
+            renderBlueprints();
+            showToast(`फ्लॅट B/${flat} ला ब्ल्यूप्रिंट पाहण्याची परवानगी दिली!`);
+            return;
+          }
+          const rejBtn = e.target.closest('[data-bp-reject]');
+          if (rejBtn && isAdmin()) {
+            const flat = rejBtn.dataset.bpReject;
+            const map = getAccAccessMap();
+            if (map['__bp_' + flat]) {
+              map['__bp_' + flat] = { ...map['__bp_' + flat], reqStatus: 'rejected', permanent: false, expiresAt: 0 };
+              state.accountingAccess = map;
+              saveState();
+              renderBlueprints();
+              showToast(`फ्लॅट B/${flat} ची विनंती नाकारली.`);
+            }
+            return;
+          }
+          const revBtn = e.target.closest('[data-bp-revoke]');
+          if (revBtn && isAdmin()) {
+            const flat = revBtn.dataset.bpRevoke;
+            const map = getAccAccessMap();
+            if (map['__bp_' + flat]) {
+              map['__bp_' + flat] = { ...map['__bp_' + flat], reqStatus: 'rejected', permanent: false, expiresAt: 0 };
+              state.accountingAccess = map;
+              recordAuditEvent('ब्ल्यूप्रिंट परवानगी रद्द', `फ्लॅट B/${flat}`);
+              saveState();
+              renderBlueprints();
+              showToast(`फ्लॅट B/${flat} ची ब्ल्यूप्रिंट परवानगी रद्द केली.`);
+            }
+            return;
+          }
+          const viewBtn = e.target.closest('[data-bp-view]');
+          if (viewBtn) { openBlueprintViewer(viewBtn.dataset.bpView); return; }
+          const editBtn = e.target.closest('[data-bp-edit]');
+          if (editBtn && isAdmin()) {
+            const bp = (state.blueprints || []).find(x => String(x.id) === String(editBtn.dataset.bpEdit));
+            if (bp) openAddOrEditBlueprintModal(bp);
+            return;
+          }
+          const delBtn = e.target.closest('[data-bp-del]');
+          if (delBtn && isAdmin()) {
+            const id = delBtn.dataset.bpDel;
+            if (confirm('ही ब्ल्यूप्रिंट यादीतून काढायची का?')) {
+              state.blueprints = (state.blueprints || []).filter(x => String(x.id) !== String(id));
+              saveState();
+              renderBlueprints();
+              showToast('ब्ल्यूप्रिंट काढली.');
+            }
+          }
+        });
+      }
     })();
 
     function renderWelfare() {
@@ -13488,6 +14267,7 @@
       renderNotices();
       renderAccounting();
       renderCommunity();
+      renderBlueprints();
       renderWelfare();
       renderDeposits();
       if (activeTab === 'nomination') renderNomination(false);
@@ -16218,12 +16998,14 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
       document.getElementById('btn-edit-loan').addEventListener('click', () => {
         if (!isAdmin()) return;
         const l = state.loan || {};
+        const mode = l.calcMode || (l.autoReduce === false ? 'manual' : 'auto');
         const auto = computeAutomatedLoan(l);
         loanModalAutoRemSnapshot = auto.remaining;
-        const currentDisplayedRem = l.autoReduce === false ? Number(l.remainingAmount || 0) : auto.remaining;
+        const currentDisplayedRem = mode === 'manual' ? Number(l.remainingAmount || 0) : auto.remaining;
         document.getElementById('edit-loan-bank').value = l.bankName || '';
         document.getElementById('edit-loan-acc').value = l.loanAccountNo || '000301600000064';
-        document.getElementById('edit-loan-mode').value = l.autoReduce === false ? 'manual' : 'auto';
+        document.getElementById('edit-loan-mode').value = mode;
+        document.getElementById('edit-loan-anchor-date').value = l.anchorDate || getLocalTodayISO();
         document.getElementById('edit-loan-total').value = l.totalAmount || 0;
         document.getElementById('edit-loan-remaining').value = currentDisplayedRem;
         document.getElementById('edit-loan-emi').value = l.emi || 0;
@@ -16241,8 +17023,10 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
       if (editLoanRemInput) {
         editLoanRemInput.addEventListener('input', () => {
           const modeSel = document.getElementById('edit-loan-mode');
-          if (modeSel && Number(editLoanRemInput.value) !== loanModalAutoRemSnapshot) {
-            modeSel.value = 'manual';
+          const ancInp = document.getElementById('edit-loan-anchor-date');
+          if (modeSel && modeSel.value === 'auto' && Number(editLoanRemInput.value) !== loanModalAutoRemSnapshot) {
+            modeSel.value = 'anchor_auto';
+            if (ancInp) ancInp.value = getLocalTodayISO();
           }
         });
       }
@@ -16252,6 +17036,7 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         if (!isAdmin()) return;
         const modeVal = document.getElementById('edit-loan-mode').value;
         const paidInstStr = document.getElementById('edit-loan-paid-inst').value.trim();
+        const anchorDateVal = document.getElementById('edit-loan-anchor-date').value || getLocalTodayISO();
         state.loan.bankName = document.getElementById('edit-loan-bank').value.trim();
         state.loan.loanAccountNo = document.getElementById('edit-loan-acc').value.trim() || state.loan.loanAccountNo || '000301600000064';
         state.loan.totalAmount = Number(document.getElementById('edit-loan-total').value);
@@ -16265,12 +17050,16 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         if (mVal > 0) state.loan.totalMonths = mVal;
         const dVal = Number(document.getElementById('edit-loan-emiday').value);
         if (dVal >= 1 && dVal <= 31) state.loan.emiDay = dVal;
-        state.loan.autoReduce = modeVal === 'auto';
+        state.loan.calcMode = modeVal;
+        state.loan.autoReduce = modeVal !== 'manual';
+        state.loan.anchorDate = modeVal === 'anchor_auto' ? anchorDateVal : '';
         state.loan.manualInstallmentsPaid = paidInstStr !== '' ? Number(paidInstStr) : '';
         saveState();
         closeModal('modal-loan');
         renderAll();
-        showToast(modeVal === 'manual' ? 'अचूक बँक शिल्लकसह कर्ज तपशील अद्ययावत केला!' : 'ऑटो-कपातसह कर्ज तपशील अद्ययावत केला!');
+        showToast(modeVal === 'anchor_auto'
+          ? 'अचूक बँक शिल्लक जतन केली — पुढील प्रत्येक महिन्याला EMI आपोआप कमी होईल!'
+          : (modeVal === 'manual' ? 'स्थिर मॅन्युअल कर्ज शिल्लक अद्ययावत केली!' : 'सुरुवातीपासून ऑटो-कपात सुरू केली!'));
       });
 
       // Bill Modal (Admin only)
