@@ -1541,31 +1541,48 @@
   </div>
 
   <!-- MODAL: Edit Society Loan Details -->
-  <div id="modal-loan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-slate-900">सोसायटी कर्ज तपशील संपादित करा</h3>
+  <div id="modal-loan" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">सोसायटी कर्ज तपशील संपादित करा</h3>
+          <p class="text-[11px] text-slate-500">बँक पासबुकप्रमाणे अचूक शिल्लक रक्कम किंवा ऑटो EMI तपशील येथे बदला</p>
+        </div>
         <button data-close="modal-loan" class="close-modal-btn text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
       </div>
-      <form id="form-loan" class="space-y-3.5">
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">बँक / वित्तीय संस्थेचे नाव *</label>
-          <input id="edit-loan-bank" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+      <form id="form-loan" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">बँक / वित्तीय संस्थेचे नाव *</label>
+            <input id="edit-loan-bank" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">कर्ज खाते क्रमांक</label>
+            <input id="edit-loan-acc" type="text" placeholder="उदा. 000301600000064" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50/90 border border-amber-200 space-y-2">
+          <label class="block text-xs font-bold text-amber-950">शिल्लक कर्ज मोजणी पद्धत (Calculation Mode)</label>
+          <select id="edit-loan-mode" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
+            <option value="manual">✓ अचूक मॅन्युअल शिल्लक (बँक पासबुकप्रमाणे — खालील रक्कमच दिसेल)</option>
+            <option value="auto">🔄 ऑटो-कपात (दरमहा EMI तारखेला आपोआप कमी होणारी)</option>
+          </select>
+          <p class="text-[11px] text-amber-900">टीप: बँक स्टेटमेंटनुसार अचूक शिल्लक दाखवण्यासाठी <strong>अचूक मॅन्युअल शिल्लक</strong> निवडा आणि खाली अचूक शिल्लक कर्ज टाका.</p>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">एकूण कर्ज रक्कम (₹) *</label>
-            <input id="edit-loan-total" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">एकूण मंजूर कर्ज (₹) *</label>
+            <input id="edit-loan-total" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">शिल्लक कर्ज (₹) *</label>
-            <input id="edit-loan-remaining" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <input id="edit-loan-remaining" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-teal-400 bg-teal-50/30 text-sm font-bold focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">मासिक EMI (₹) *</label>
-            <input id="edit-loan-emi" type="number" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <input id="edit-loan-emi" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">व्याजदर (%) *</label>
@@ -1573,12 +1590,130 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">अंतिम मुदत *</label>
-            <input id="edit-loan-end" type="text" required placeholder="उदा. मार्च २०२९" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <input id="edit-loan-end" type="text" required placeholder="उदा. मार्च २०२८" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
           </div>
         </div>
-        <div class="flex justify-end gap-2 pt-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">सुरू तारीख</label>
+            <input id="edit-loan-start" type="date" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">एकूण महिने</label>
+            <input id="edit-loan-months" type="number" min="1" placeholder="60" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">EMI तारीख (१-३१)</label>
+            <input id="edit-loan-emiday" type="number" min="1" max="31" placeholder="2" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">भरलेले हप्ते (ऐच्छिक)</label>
+            <input id="edit-loan-paid-inst" type="number" min="0" placeholder="उदा. 44" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
           <button type="button" data-close="modal-loan" class="close-modal-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करा</button>
           <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">जतन करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit FD / RD Deposit (Admin only) -->
+  <div id="modal-edit-deposit" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">FD / RD ठेव तपशील संपादित करा</h3>
+          <p class="text-[11px] text-slate-500">मुद्दल, मासिक हप्ता, मुदतपूर्ती रक्कम किंवा बँक पासबुकप्रमाणे आजची अचूक किंमत बदला</p>
+        </div>
+        <button data-close="modal-edit-deposit" class="close-modal-btn text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <form id="form-edit-deposit" class="space-y-3">
+        <input id="edp-idx" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">प्रकार *</label>
+            <select id="edp-kind" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+              <option value="FD">FD (एकरकमी / ठेव वृद्धी)</option>
+              <option value="RD">RD (मासिक हप्ता)</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-700 mb-1">ठेवीचे नाव *</label>
+            <input id="edp-title" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">खाते क्रमांक</label>
+            <input id="edp-acc" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">खाते प्रकार</label>
+            <input id="edp-acctype" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">बँक / शाखा</label>
+            <input id="edp-bank" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">सुरू तारीख *</label>
+            <input id="edp-start" type="date" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">मुदतपूर्ती तारीख *</label>
+            <input id="edp-matdate" type="date" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">कालावधी (महिने) *</label>
+            <input id="edp-months" type="number" min="1" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">व्याज दर % *</label>
+            <input id="edp-rate" type="number" step="0.01" min="0" required class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">FD मुद्दल / RD मासिक हप्ता (₹) *</label>
+            <input id="edp-amount" type="number" step="0.01" min="0" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">मुदतपूर्तीला रक्कम (₹)</label>
+            <input id="edp-mat" type="number" step="0.01" min="0" placeholder="रिकामे सोडल्यास ऑटो" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-teal-500 outline-none" />
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-teal-950">✓ अचूक बँक पासबुक सुधारणा (ऐच्छिक)</span>
+            <button id="btn-edp-clear-manual" type="button" class="text-[11px] font-bold text-teal-700 hover:underline">ऑटो मोजणीवर परत आणा</button>
+          </div>
+          <p class="text-[11px] text-teal-900">जर ऑटो रक्कम थोडी चुकत असेल, तर खाली बँक पासबुकप्रमाणे अचूक रक्कम टाका (रिकामे ठेवल्यास ऑटो मोजणी वापरली जाईल):</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div id="edp-paidcount-wrap">
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">भरलेले RD हप्ते</label>
+              <input id="edp-manual-paidcount" type="number" min="0" placeholder="ऑटो" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">आतापर्यंत अचूक जमा (₹)</label>
+              <input id="edp-manual-deposited" type="number" step="0.01" min="0" placeholder="ऑटो" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-700 mb-1">आजची अचूक किंमत (₹)</label>
+              <input id="edp-manual-value" type="number" step="0.01" min="0" placeholder="ऑटो" class="w-full px-2.5 py-1.5 rounded-xl border border-teal-300 bg-white text-sm font-bold focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">टीप</label>
+          <input id="edp-note" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" data-close="modal-edit-deposit" class="close-modal-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">रद्द करा</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">बदल जतन करा</button>
         </div>
       </form>
     </div>
@@ -9374,7 +9509,14 @@
       if (l.autoReduce !== false) {
         const auto = computeAutomatedLoan(l);
         rem = auto.remaining;
-        instText = ` (${auto.installmentsPaid}/${auto.maxMonths} हप्ते पूर्ण — दर २ तारखेला ऑटो-कपात)`;
+        instText = ` (${auto.installmentsPaid}/${auto.maxMonths} हप्ते पूर्ण — दर ${Number(l.emiDay) || 2} तारखेला ऑटो-कपात)`;
+      } else {
+        const maxM = Number(l.totalMonths) || 60;
+        if (l.manualInstallmentsPaid != null && l.manualInstallmentsPaid !== '' && !isNaN(Number(l.manualInstallmentsPaid))) {
+          instText = ` (${Number(l.manualInstallmentsPaid)}/${maxM} हप्ते पूर्ण • अचूक बँक शिल्लक)`;
+        } else {
+          instText = ' (अचूक बँक पासबुक शिल्लक)';
+        }
       }
 
       const paid = Math.max(0, total - rem);
@@ -10800,7 +10942,7 @@
       const start = depDate(d.startDate), mat = depDate(d.maturityDate);
       const total = mat - start, el = Math.min(Math.max(now - start, 0), total);
       const r = Number(d.rate) / 400, A = Number(d.amount);
-      const o = { start, mat, done: now >= mat, daysLeft: Math.max(0, Math.ceil((mat - now) / DAY_MS)), progress: total ? el / total : 0 };
+      const o = { start, mat, done: now >= mat, daysLeft: Math.max(0, Math.ceil((mat - now) / DAY_MS)), progress: total ? el / total : 0, isManual: false };
       if (d.kind === 'RD') {
         const n = Number(d.months); let paid = 0, value = 0, next = null;
         const upto = now < mat ? now : mat;
@@ -10817,6 +10959,21 @@
       }
       o.maturity = Number(d.maturityAmount) || o.calcMaturity;
       o.value = o.done ? o.maturity : o.value;
+
+      // Apply Admin manual bank-passbook overrides if set
+      if (d.kind === 'RD' && d.manualPaidCount != null && d.manualPaidCount !== '' && !isNaN(Number(d.manualPaidCount))) {
+        o.paidCount = Number(d.manualPaidCount);
+        o.deposited = o.paidCount * A;
+        o.isManual = true;
+      }
+      if (d.manualDeposited != null && d.manualDeposited !== '' && !isNaN(Number(d.manualDeposited))) {
+        o.deposited = Number(d.manualDeposited);
+        o.isManual = true;
+      }
+      if (d.manualCurrentValue != null && d.manualCurrentValue !== '' && !isNaN(Number(d.manualCurrentValue))) {
+        o.value = Number(d.manualCurrentValue);
+        o.isManual = true;
+      }
       o.interest = o.value - o.deposited;
       return o;
     }
@@ -10831,8 +10988,8 @@
       const card = (t, v, c) => `<div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm"><p class="text-[11px] text-slate-500">${t}</p><p class="text-lg font-extrabold ${c}">${v}</p></div>`;
       document.getElementById('dep-summary').innerHTML =
         card('आतापर्यंत जमा (मुद्दल)', depMoney(tot.dep), 'text-slate-900') +
-        card('आजची अंदाजे किंमत', depMoney(tot.val), 'text-teal-700') +
-        card('मिळालेले अंदाजे व्याज', depMoney(tot.val - tot.dep), 'text-emerald-700') +
+        card('आजची किंमत', depMoney(tot.val), 'text-teal-700') +
+        card('मिळालेले व्याज', depMoney(tot.val - tot.dep), 'text-emerald-700') +
         card('मुदतपूर्तीला एकूण रक्कम', depMoney(tot.mat), 'text-indigo-700');
       const alerts = [];
       calc.forEach(([d, c]) => {
@@ -10844,9 +11001,19 @@
       list.innerHTML = calc.length ? calc.map(([d, c], i) => {
         const row = (a, b) => `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100 text-xs"><span class="text-slate-500">${a}</span><span class="font-semibold text-slate-800 text-right">${b}</span></div>`;
         return `<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80">
-          <div class="flex items-start justify-between gap-2 mb-2"><div><span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${d.kind === 'RD' ? 'bg-sky-100 text-sky-800' : 'bg-violet-100 text-violet-800'}">${d.kind}</span>
-            <h4 class="font-bold text-slate-900 mt-1">${escapeHtml(d.title)}</h4></div>
-            <button data-dep-del="${i}" class="text-xs text-rose-600 hover:underline">काढा</button></div>
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${d.kind === 'RD' ? 'bg-sky-100 text-sky-800' : 'bg-violet-100 text-violet-800'}">${d.kind}</span>
+                ${c.isManual ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ अचूक बँक नोंद</span>' : ''}
+              </div>
+              <h4 class="font-bold text-slate-900 mt-1">${escapeHtml(d.title)}</h4>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-dep-edit="${i}" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">✏️ संपादित करा</button>
+              <button type="button" data-dep-del="${i}" class="text-xs font-semibold text-rose-600 hover:underline">काढा</button>
+            </div>
+          </div>
           <div class="h-2 bg-slate-100 rounded-full overflow-hidden mb-1"><div class="h-2 bg-teal-600" style="width:${Math.round(c.progress * 100)}%"></div></div>
           <p class="text-[11px] text-slate-500 mb-2">${Math.round(c.progress * 100)}% पूर्ण • ${c.done ? 'मुदतपूर्त' : c.daysLeft + ' दिवस बाकी'}</p>
           ${row('खाते क्रमांक', escapeHtml(d.accountNo || '—'))}
@@ -10855,12 +11022,42 @@
           ${row('व्याज दर / कालावधी', d.rate + '% / ' + d.months + ' महिने')}
           ${d.kind === 'RD' ? row('मासिक हप्ता', depMoney(d.amount)) + row('भरलेले हप्ते', c.paidCount + ' / ' + d.months) + (c.next ? row('पुढचा हप्ता', depFmt(c.next)) : '') : row('मुद्दल', depMoney(d.amount))}
           ${row('आतापर्यंत जमा', depMoney(c.deposited))}
-          ${row('आजची अंदाजे किंमत', '<span class="text-teal-700">' + depMoney(c.value) + '</span>')}
-          ${row('अंदाजे व्याज', '<span class="text-emerald-700">' + depMoney(c.interest) + '</span>')}
+          ${row(c.isManual ? 'आजची अचूक किंमत' : 'आजची अंदाजे किंमत', '<span class="text-teal-700">' + depMoney(c.value) + '</span>')}
+          ${row(c.isManual ? 'मिळालेले व्याज' : 'अंदाजे व्याज', '<span class="text-emerald-700">' + depMoney(c.interest) + '</span>')}
           ${row('मुदतपूर्तीला रक्कम', '<span class="text-indigo-700">' + depMoney(c.maturity) + '</span>')}
           ${d.note ? row('टीप', escapeHtml(d.note)) : ''}
         </div>`;
       }).join('') : '<p class="text-sm text-slate-500">कोणतीही ठेव नाही. खाली जोडा.</p>';
+    }
+
+    function openEditDepositModal(idx) {
+      if (!isAdmin()) return;
+      const deps = Array.isArray(welfare.deposits) ? welfare.deposits : [];
+      const d = deps[idx];
+      if (!d) return;
+      const c = depCalc(d, new Date());
+      document.getElementById('edp-idx').value = String(idx);
+      document.getElementById('edp-kind').value = d.kind || 'FD';
+      document.getElementById('edp-title').value = d.title || '';
+      document.getElementById('edp-acc').value = d.accountNo || '';
+      document.getElementById('edp-acctype').value = d.accountType || '';
+      document.getElementById('edp-bank').value = d.bank || '';
+      document.getElementById('edp-start').value = d.startDate || '';
+      document.getElementById('edp-matdate').value = d.maturityDate || '';
+      document.getElementById('edp-months').value = d.months || 60;
+      document.getElementById('edp-rate').value = d.rate != null ? d.rate : '';
+      document.getElementById('edp-amount').value = d.amount != null ? d.amount : '';
+      document.getElementById('edp-mat').value = d.maturityAmount ? d.maturityAmount : '';
+      document.getElementById('edp-manual-paidcount').value = (d.manualPaidCount != null && d.manualPaidCount !== '') ? d.manualPaidCount : '';
+      document.getElementById('edp-manual-paidcount').placeholder = d.kind === 'RD' ? `ऑटो: ${c.paidCount}` : '—';
+      document.getElementById('edp-manual-deposited').value = (d.manualDeposited != null && d.manualDeposited !== '') ? d.manualDeposited : '';
+      document.getElementById('edp-manual-deposited').placeholder = `ऑटो: ${Math.round(c.deposited)}`;
+      document.getElementById('edp-manual-value').value = (d.manualCurrentValue != null && d.manualCurrentValue !== '') ? d.manualCurrentValue : '';
+      document.getElementById('edp-manual-value').placeholder = `ऑटो: ${Math.round(c.value)}`;
+      document.getElementById('edp-note').value = d.note || '';
+      const pcWrap = document.getElementById('edp-paidcount-wrap');
+      if (pcWrap) pcWrap.classList.toggle('opacity-50', (d.kind || 'FD') !== 'RD');
+      openModal('modal-edit-deposit');
     }
 
     (function initDeposits() {
@@ -10874,8 +11071,64 @@
         if (!Array.isArray(welfare.deposits)) welfare.deposits = [];
         welfare.deposits.push(d); saveWelfare(); f.reset(); renderDeposits(); showToast('ठेव जतन झाली.');
       });
+      const ef = document.getElementById('form-edit-deposit');
+      if (ef) {
+        const kindSel = document.getElementById('edp-kind');
+        if (kindSel) kindSel.addEventListener('change', () => {
+          const pcWrap = document.getElementById('edp-paidcount-wrap');
+          if (pcWrap) pcWrap.classList.toggle('opacity-50', kindSel.value !== 'RD');
+        });
+        const btnClr = document.getElementById('btn-edp-clear-manual');
+        if (btnClr) btnClr.addEventListener('click', () => {
+          document.getElementById('edp-manual-paidcount').value = '';
+          document.getElementById('edp-manual-deposited').value = '';
+          document.getElementById('edp-manual-value').value = '';
+          showToast('मॅन्युअल सुधारणा साफ केली — जतन केल्यावर ऑटो मोजणी लागू होईल.');
+        });
+        ef.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) return;
+          const idx = Number(document.getElementById('edp-idx').value);
+          if (!Array.isArray(welfare.deposits) || !welfare.deposits[idx]) return;
+          const prev = welfare.deposits[idx];
+          const start = document.getElementById('edp-start').value;
+          const months = Number(document.getElementById('edp-months').value) || prev.months || 60;
+          let matDate = document.getElementById('edp-matdate').value;
+          if (!matDate && start) {
+            const md = depAddMonths(depDate(start), months);
+            matDate = `${md.getFullYear()}-${String(md.getMonth() + 1).padStart(2, '0')}-${String(md.getDate()).padStart(2, '0')}`;
+          }
+          const mpVal = document.getElementById('edp-manual-paidcount').value.trim();
+          const mdVal = document.getElementById('edp-manual-deposited').value.trim();
+          const mvVal = document.getElementById('edp-manual-value').value.trim();
+          welfare.deposits[idx] = {
+            ...prev,
+            kind: document.getElementById('edp-kind').value,
+            title: document.getElementById('edp-title').value.trim(),
+            accountNo: document.getElementById('edp-acc').value.trim(),
+            accountType: document.getElementById('edp-acctype').value.trim(),
+            bank: document.getElementById('edp-bank').value.trim(),
+            startDate: start,
+            maturityDate: matDate,
+            months,
+            rate: Number(document.getElementById('edp-rate').value) || 0,
+            amount: Number(document.getElementById('edp-amount').value) || 0,
+            maturityAmount: Number(document.getElementById('edp-mat').value) || 0,
+            manualPaidCount: mpVal !== '' ? Number(mpVal) : '',
+            manualDeposited: mdVal !== '' ? Number(mdVal) : '',
+            manualCurrentValue: mvVal !== '' ? Number(mvVal) : '',
+            note: document.getElementById('edp-note').value.trim()
+          };
+          saveWelfare();
+          closeModal('modal-edit-deposit');
+          renderDeposits();
+          showToast('FD / RD ठेव तपशील अद्ययावत केला!');
+        });
+      }
       const l = document.getElementById('dep-list');
       if (l) l.addEventListener('click', (e) => {
+        const eb = e.target.closest('[data-dep-edit]');
+        if (eb && isAdmin()) { openEditDepositModal(Number(eb.dataset.depEdit)); return; }
         const b = e.target.closest('[data-dep-del]'); if (!b || !isAdmin()) return;
         if (confirm('ही ठेव यादीतून काढायची?')) { welfare.deposits.splice(Number(b.dataset.depDel), 1); saveWelfare(); renderDeposits(); }
       });
@@ -15961,30 +16214,63 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
       });
 
       // Loan Modal (Admin only)
+      let loanModalAutoRemSnapshot = 0;
       document.getElementById('btn-edit-loan').addEventListener('click', () => {
         if (!isAdmin()) return;
-        document.getElementById('edit-loan-bank').value = state.loan.bankName;
-        document.getElementById('edit-loan-total').value = state.loan.totalAmount;
-        document.getElementById('edit-loan-remaining').value = state.loan.remainingAmount;
-        document.getElementById('edit-loan-emi').value = state.loan.emi;
-        document.getElementById('edit-loan-rate').value = state.loan.interestRate;
-        document.getElementById('edit-loan-end').value = state.loan.endDate;
+        const l = state.loan || {};
+        const auto = computeAutomatedLoan(l);
+        loanModalAutoRemSnapshot = auto.remaining;
+        const currentDisplayedRem = l.autoReduce === false ? Number(l.remainingAmount || 0) : auto.remaining;
+        document.getElementById('edit-loan-bank').value = l.bankName || '';
+        document.getElementById('edit-loan-acc').value = l.loanAccountNo || '000301600000064';
+        document.getElementById('edit-loan-mode').value = l.autoReduce === false ? 'manual' : 'auto';
+        document.getElementById('edit-loan-total').value = l.totalAmount || 0;
+        document.getElementById('edit-loan-remaining').value = currentDisplayedRem;
+        document.getElementById('edit-loan-emi').value = l.emi || 0;
+        document.getElementById('edit-loan-rate').value = l.interestRate || '';
+        document.getElementById('edit-loan-end').value = l.endDate || '';
+        document.getElementById('edit-loan-start').value = l.startDate || '2023-03-02';
+        document.getElementById('edit-loan-months').value = l.totalMonths || 60;
+        document.getElementById('edit-loan-emiday').value = l.emiDay || 2;
+        document.getElementById('edit-loan-paid-inst').value = (l.manualInstallmentsPaid != null && l.manualInstallmentsPaid !== '') ? l.manualInstallmentsPaid : '';
+        document.getElementById('edit-loan-paid-inst').placeholder = `ऑटो: ${auto.installmentsPaid}`;
         openModal('modal-loan');
       });
+
+      const editLoanRemInput = document.getElementById('edit-loan-remaining');
+      if (editLoanRemInput) {
+        editLoanRemInput.addEventListener('input', () => {
+          const modeSel = document.getElementById('edit-loan-mode');
+          if (modeSel && Number(editLoanRemInput.value) !== loanModalAutoRemSnapshot) {
+            modeSel.value = 'manual';
+          }
+        });
+      }
 
       document.getElementById('form-loan').addEventListener('submit', (e) => {
         e.preventDefault();
         if (!isAdmin()) return;
+        const modeVal = document.getElementById('edit-loan-mode').value;
+        const paidInstStr = document.getElementById('edit-loan-paid-inst').value.trim();
         state.loan.bankName = document.getElementById('edit-loan-bank').value.trim();
+        state.loan.loanAccountNo = document.getElementById('edit-loan-acc').value.trim() || state.loan.loanAccountNo || '000301600000064';
         state.loan.totalAmount = Number(document.getElementById('edit-loan-total').value);
         state.loan.remainingAmount = Number(document.getElementById('edit-loan-remaining').value);
         state.loan.emi = Number(document.getElementById('edit-loan-emi').value);
         state.loan.interestRate = document.getElementById('edit-loan-rate').value.trim();
         state.loan.endDate = document.getElementById('edit-loan-end').value.trim();
+        const stVal = document.getElementById('edit-loan-start').value;
+        if (stVal) state.loan.startDate = stVal;
+        const mVal = Number(document.getElementById('edit-loan-months').value);
+        if (mVal > 0) state.loan.totalMonths = mVal;
+        const dVal = Number(document.getElementById('edit-loan-emiday').value);
+        if (dVal >= 1 && dVal <= 31) state.loan.emiDay = dVal;
+        state.loan.autoReduce = modeVal === 'auto';
+        state.loan.manualInstallmentsPaid = paidInstStr !== '' ? Number(paidInstStr) : '';
         saveState();
         closeModal('modal-loan');
         renderAll();
-        showToast('कर्ज तपशील अद्ययावत केला!');
+        showToast(modeVal === 'manual' ? 'अचूक बँक शिल्लकसह कर्ज तपशील अद्ययावत केला!' : 'ऑटो-कपातसह कर्ज तपशील अद्ययावत केला!');
       });
 
       // Bill Modal (Admin only)
