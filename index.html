@@ -200,6 +200,12 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           नॉमिनेशन फॉर्म
         </button>
+        <button data-tab="noc" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>NOC प्रमाणपत्र</span>
+          <span id="noc-nav-lock-icon" class="text-[11px] opacity-85" title="ॲडमिन परवानगी आवश्यक">🔒</span>
+          <span id="noc-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
+        </button>
         <button data-tab="tenants" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           <span>भाडेकरू व करार</span>
@@ -1412,6 +1418,164 @@
         </div>
         <div id="nom-preview-box" class="w-full overflow-hidden">
           <div id="nom-preview-stage" class="mx-auto"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: SOCIETY NOC CERTIFICATE (ADMIN PERMISSION REQUIRED — LIKE NOMINATION FORM) -->
+    <section id="tab-noc" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">📄 ना हरकत प्रमाणपत्र (Society NOC Format)</h2>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">🔒 ॲडमिन परवानगी आवश्यक</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">कर्ज, वीज बिल, घरपट्टी, फ्लॅट खरेदी-विक्री किंवा इतर कामासाठी सोसायटीचे अधिकृत ना हरकत प्रमाणपत्र (A4 प्रिंट व PDF — मराठी / English).</p>
+          </div>
+          <div id="noc-action-btns" class="hidden flex-wrap items-center gap-2">
+            <button id="btn-toggle-noc-editor" type="button" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-semibold transition">
+              ✏️ माहिती भरा / संपादित करा
+            </button>
+            <button id="btn-print-noc" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition">
+              🖨️ प्रिंट करा
+            </button>
+            <button id="btn-dl-noc-pdf" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              ⬇️ PDF डाउनलोड करा
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin-Only Member NOC Permission Control Panel -->
+        <div id="noc-admin-access-panel" class="admin-only hidden rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 space-y-3"></div>
+
+        <!-- Member Lock Gate (Shown when non-admin does NOT have approved NOC access) -->
+        <div id="noc-member-gate" class="hidden rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-50 via-white to-slate-50 p-6 text-center space-y-3">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl shadow-xs">🔒</div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">ना हरकत प्रमाणपत्र (NOC) साठी ॲडमिनची परवानगी आवश्यक आहे</h3>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto">
+            सोसायटीचे ना हरकत प्रमाणपत्र (NOC) थकबाकी तपासणीनंतर व ॲडमिनच्या परवानगीनंतरच उपलब्ध होते. खाली कारण निवडून परवानगी विनंती पाठवा.
+          </p>
+          <div id="noc-member-dues-note" class="max-w-md mx-auto"></div>
+          <div id="noc-member-gate-status" class="pt-1"></div>
+        </div>
+
+        <!-- Member Approved Status Bar -->
+        <div id="noc-member-approved-bar" class="hidden rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900"></div>
+
+        <!-- NOC Controls & Editor (ONLY visible to Admin OR Approved Member!) -->
+        <div id="noc-workspace-controls" class="hidden space-y-4">
+          <!-- Language Selector Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="noc-lang-mr" type="button" class="noc-lang-btn text-left p-3.5 rounded-xl border-2 border-teal-600 bg-teal-50/70 transition flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-teal-900">📝 मराठी ना हरकत प्रमाणपत्र (NOC — Marathi)</div>
+                <div class="text-xs text-teal-700 mt-0.5">अधिकृत मराठी फॉरमॅट — ५ पर्याय, अध्यक्ष व सचिव स्वाक्षरीसह (१ पान A4)</div>
+              </div>
+              <span class="noc-lang-badge text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-700 text-white shrink-0">निवडलेले</span>
+            </button>
+            <button id="noc-lang-en" type="button" class="noc-lang-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-indigo-400 transition flex items-center justify-between gap-3">
+              <div>
+                <div class="text-sm font-bold text-slate-900">📝 English No Objection Certificate (NOC — English)</div>
+                <div class="text-xs text-slate-600 mt-0.5">Official English Format — Pre-filled / Blank A4 Certificate (1 Page)</div>
+              </div>
+              <span class="noc-lang-badge text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0">पहा</span>
+            </button>
+          </div>
+
+          <!-- Mode, Letterhead & Flat Controls Bar -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-500">फॉर्म प्रकार:</span>
+              <button type="button" data-noc-mode="member" class="noc-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition">सभासद माहितीसह (Pre-filled)</button>
+              <button type="button" data-noc-mode="blank" class="noc-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">कोरा फॉरमॅट (Blank)</button>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+                <input id="noc-f-letterhead" type="checkbox" checked class="rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                <span>सोसायटी लेटरहेड दाखवा</span>
+              </label>
+            </div>
+            <div id="noc-flat-wrap" class="flex flex-wrap items-center gap-2">
+              <label for="noc-flat-select" class="text-xs font-semibold text-slate-600 whitespace-nowrap">फ्लॅट निवडा:</label>
+              <select id="noc-flat-select" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 min-w-[200px]"></select>
+              <span id="noc-selected-dues-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+            </div>
+          </div>
+
+          <!-- Collapsible Interactive NOC Editor -->
+          <div id="noc-editor-panel" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">ना हरकत प्रमाणपत्र (NOC) माहिती संपादित करा (<span id="noc-editor-lang-label">मराठी</span>)</h3>
+                <p class="text-[11px] text-slate-500">येथे केलेले बदल खालील A4 प्रमाणपत्रात लगेच दिसतील. प्रिंट किंवा PDF डाउनलोड करण्यापूर्वी सर्व तपशील तपासा.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-noc-reset-default" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold">↺ मूळ माहिती भरा</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">जावक क्र. (Outward No.)</label>
+                <input id="noc-f-outwardNo" type="text" placeholder="उदा. SSB/NOC/2026/01" class="noc-inp w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">दिनांक (Issue Date)</label>
+                <input id="noc-f-date" type="text" placeholder="DD / MM / YYYY" class="noc-inp w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">अर्जाचा दिनांक (Application Date)</label>
+                <input id="noc-f-appDate" type="text" placeholder="DD / MM / YYYY" class="noc-inp w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">फ्लॅट / रूम क्रमांक (Flat No.)</label>
+                <input id="noc-f-flatNo" type="text" class="noc-inp w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              </div>
+              <div class="sm:col-span-2 lg:col-span-4">
+                <label class="block text-[11px] font-semibold text-slate-700 mb-1">सभासदाचे पूर्ण नाव (श्री./सौ. नंतरचे नाव)</label>
+                <input id="noc-f-memberName" type="text" class="noc-inp w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm bg-white" />
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-1">
+              <div class="text-xs font-bold text-slate-800">लागू असलेले पर्याय निवडा (प्रमाणपत्रावर [✓] खूण दिसेल):</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white p-3 rounded-xl border border-slate-200 text-xs">
+                <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                  <input id="noc-chk-loan" type="checkbox" class="noc-chk mt-0.5 rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                  <span class="font-medium text-slate-800">बँक / वित्तीय संस्थेकडून कर्ज घेण्यासाठी</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                  <input id="noc-chk-electricity" type="checkbox" class="noc-chk mt-0.5 rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                  <span class="font-medium text-slate-800">वीज बिलावर नाव नोंदविण्यासाठी किंवा बदलण्यासाठी</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                  <input id="noc-chk-tax" type="checkbox" class="noc-chk mt-0.5 rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                  <span class="font-medium text-slate-800">घरपट्टी / मालमत्ता कराच्या नोंदीत नाव बदलण्यासाठी</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer p-1.5 rounded-lg hover:bg-slate-50">
+                  <input id="noc-chk-sale" type="checkbox" class="noc-chk mt-0.5 rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                  <span class="font-medium text-slate-800">फ्लॅट खरेदी-विक्री / नाव हस्तांतरण / रजिस्ट्रेशनसाठी</span>
+                </label>
+                <div class="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50">
+                  <label class="flex items-center gap-2 cursor-pointer shrink-0">
+                    <input id="noc-chk-other" type="checkbox" class="noc-chk rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+                    <span class="font-medium text-slate-800">इतर कारणांसाठी :</span>
+                  </label>
+                  <input id="noc-f-otherReason" type="text" placeholder="इतर कारण येथे लिहा (उदा. पासपोर्ट / गॅस कनेक्शन / भाडेकरू नोंद)" class="noc-inp flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live 1-Page A4 NOC Preview (ONLY populated when isAdmin() or approved member!) -->
+      <div id="noc-preview-card" class="hidden bg-slate-200/80 rounded-2xl p-3 sm:p-6 border border-slate-300/80 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-slate-700">
+          <span id="noc-preview-caption" class="font-bold">अधिकृत NOC प्रिव्ह्यू (१ पान A4)</span>
+          <span class="text-slate-500">टीप: प्रिंट केलेल्या सोसायटी लेटरहेडवर काढण्यासाठी वरील "सोसायटी लेटरहेड दाखवा" बंद करा.</span>
+        </div>
+        <div id="noc-preview-box" class="w-full overflow-hidden">
+          <div id="noc-preview-stage" class="mx-auto"></div>
         </div>
       </div>
     </section>
@@ -9568,6 +9732,7 @@
 
       renderAll();
       if (tabName === 'nomination') renderNomination(true);
+      if (tabName === 'noc') renderNoc(true);
     }
 
     function parseAgreementDateLocal(dateStr) {
@@ -12709,6 +12874,797 @@
         .catch(() => { host.remove(); showToast('PDF तयार करता आला नाही — "प्रिंट करा" वापरा.'); });
     }
 
+    // ================= SOCIETY NOC FORMAT (ADMIN PERMISSION GATED — LIKE NOMINATION FORM) =================
+    let nocLang = 'mr';
+    let nocMode = 'member'; // 'member' | 'blank'
+    let nocSelectedFlat = '101';
+    let nocCurrentData = null;
+    let nocLastFlatKey = '';
+
+    function getNocAccessMap() {
+      const map = getAccAccessMap();
+      const out = {};
+      Object.keys(map).forEach(k => {
+        if (k.startsWith('__noc_') && map[k] && map[k].type === 'noc_access') {
+          out[k.slice(6)] = map[k];
+        }
+      });
+      return out;
+    }
+
+    function hasNocAccess() {
+      if (isAdmin()) return true;
+      if (!loggedInFlat) return false;
+      const entry = getNocAccessMap()[String(loggedInFlat)];
+      if (!entry || entry.reqStatus !== 'approved') return false;
+      if (entry.permanent) return true;
+      return Number(entry.expiresAt || 0) > Date.now();
+    }
+
+    function getFlatPendingDuesAmount(flatNo) {
+      if (!flatNo) return 0;
+      const hit = getLatestPendingBillsByFlat().find(x => String(x.flat) === String(flatNo));
+      return hit ? Number(hit.currentBalance || 0) : 0;
+    }
+
+    function getActiveNocMember() {
+      const targetFlat = (!isAdmin() && loggedInFlat) ? String(loggedInFlat) : String(nocSelectedFlat || '101');
+      return (state.members || []).find(m => String(m.flat) === targetFlat) || (state.members || [])[0] || null;
+    }
+
+    function formatTodayDDMMYYYYSlash() {
+      const d = new Date();
+      return `${String(d.getDate()).padStart(2, '0')} / ${String(d.getMonth() + 1).padStart(2, '0')} / ${d.getFullYear()}`;
+    }
+
+    function resolveNocData() {
+      const todayStr = formatTodayDDMMYYYYSlash();
+      const showLhEl = document.getElementById('noc-f-letterhead');
+      const showLetterhead = showLhEl ? showLhEl.checked : true;
+      if (nocMode === 'blank') {
+        return {
+          outwardNo: '',
+          date: '',
+          appDate: '',
+          memberName: '',
+          flatNo: '',
+          reasons: { loan: false, electricity: false, tax: false, sale: false, other: false },
+          otherReason: '',
+          showLetterhead
+        };
+      }
+      const m = getActiveNocMember();
+      const flatVal = m ? String(m.flat || '') : '';
+      const cleanName = m ? String(m.name || '').replace(/^\s*(श्री\.?|सौ\.?|श्रीम\.?|Shri\.?|Smt\.?|Mr\.?|Mrs\.?)\s*/i, '').trim() : '';
+      const yr = new Date().getFullYear();
+      const req = flatVal ? getNocAccessMap()[flatVal] : null;
+      const reqPurpose = req && req.purpose ? String(req.purpose) : '';
+      return {
+        outwardNo: flatVal ? `SSB/NOC/${yr}/${flatVal}` : '',
+        date: todayStr,
+        appDate: todayStr,
+        memberName: cleanName,
+        flatNo: flatVal,
+        reasons: {
+          loan: reqPurpose === 'loan',
+          electricity: reqPurpose === 'electricity',
+          tax: reqPurpose === 'tax',
+          sale: reqPurpose === 'sale',
+          other: reqPurpose === 'other'
+        },
+        otherReason: (req && req.otherText) ? String(req.otherText) : '',
+        showLetterhead
+      };
+    }
+
+    function buildNocFormHTML(data, lang, isBlank) {
+      const H = escapeHtml;
+      const d = data || {};
+      const r = d.reasons || {};
+      const showLh = d.showLetterhead !== false;
+      const fillLine = (val, minW, fallbackBlank) => {
+        const clean = isBlank ? '' : String(val || '').trim();
+        if (clean) {
+          return `<span style="display:inline-block;min-width:${minW}px;border-bottom:1.2px solid #0f172a;padding:0 8px 1px;font-weight:700;text-align:center;line-height:1.35;">${H(clean)}</span>`;
+        }
+        return `<span style="display:inline-block;min-width:${minW}px;border-bottom:1.2px solid #0f172a;padding:0 4px 1px;text-align:center;color:#334155;">${fallbackBlank || '&nbsp;'}</span>`;
+      };
+      const chkBox = (checked) => `<span style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border:1.6px solid #0f172a;border-radius:1.5px;margin-right:10px;font-size:13px;font-weight:900;line-height:1;flex-shrink:0;background:#fff;color:#0f172a;">${(!isBlank && checked) ? '✓' : ''}</span>`;
+
+      if (lang === 'en') {
+        const headerHtml = showLh
+          ? `<div style="text-align:center;border-bottom:2.2px solid #0f172a;padding-bottom:12px;margin-bottom:28px;">
+              <div style="font-size:18px;font-weight:800;letter-spacing:0.4px;color:#0f172a;">SHIVSAI SANKUL 'B' WING CO-OP. HOUSING SOCIETY LTD.</div>
+              <div style="font-size:12px;font-weight:600;color:#334155;margin-top:3px;">Regd. No.: TNA/VSI/HSG/(TC)/26019/2014</div>
+              <div style="font-size:11.5px;color:#475569;margin-top:2px;">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</div>
+            </div>`
+          : `<div style="height:118px;"></div>`;
+
+        return `<div class="noc-doc" style="width:794px;font-family:'Noto Sans Devanagari',Arial,sans-serif;color:#0f172a;background:#fff;">
+          <div class="noc-page" style="width:794px;min-height:1110px;box-sizing:border-box;background:#fff;border:1px solid #cbd5e1;box-shadow:0 8px 28px rgba(15,23,42,0.12);padding:46px 64px 44px;display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              ${headerHtml}
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14px;margin-bottom:22px;">
+                <div><strong>Outward No. :</strong> ${fillLine(d.outwardNo, 185, '&nbsp;')}</div>
+                <div><strong>Date :</strong> ${fillLine(d.date, 130, '____ / ____ / 202__')}</div>
+              </div>
+
+              <div style="font-size:15px;font-weight:800;text-decoration:underline;text-underline-offset:4px;margin-bottom:14px;">
+                Subject : Issue of No Objection Certificate (NOC).
+              </div>
+
+              <div style="font-size:14px;margin-bottom:18px;">
+                <strong>Reference :</strong> As per your application dated ${fillLine(d.appDate, 125, '____ / ____ / 202__')}.
+              </div>
+
+              <div style="font-size:14.5px;margin-bottom:14px;">Sir / Madam,</div>
+
+              <p style="font-size:14px;line-height:1.95;text-align:justify;text-indent:38px;margin:0 0 16px;">
+                With reference to the above subject, this is to certify that <strong>Shri / Smt.</strong> ${fillLine(d.memberName, 265, '&nbsp;')} is a bonafide member of our <strong>Shivsai Sankul 'B' Wing Co-op. Housing Society Ltd.</strong> under the registered Bye-laws and holds the Society Shares. Their Flat / Room No. is ${fillLine(d.flatNo, 95, '&nbsp;')}, B Wing.
+              </p>
+
+              <p style="font-size:14px;line-height:1.95;text-align:justify;text-indent:38px;margin:0 0 18px;">
+                As per available records of the Society, the said member has <strong>no pending Maintenance Charges or any other society dues outstanding</strong>. Furthermore, after verifying the Society records and relevant documents, the Society has <strong>No Objection</strong> for the below-mentioned transaction / purpose pertaining to the said Flat / Room (tick [✓] applicable option):
+              </p>
+
+              <div style="margin:0 0 22px 24px;font-size:14px;font-weight:700;line-height:2.1;">
+                <div style="display:flex;align-items:center;">${chkBox(r.loan)}<span>For availing Loan from Bank / Financial Institution</span></div>
+                <div style="display:flex;align-items:center;">${chkBox(r.electricity)}<span>For Electricity Meter Name Registration / Transfer</span></div>
+                <div style="display:flex;align-items:center;">${chkBox(r.tax)}<span>For Property Tax / House Tax Name Transfer</span></div>
+                <div style="display:flex;align-items:center;">${chkBox(r.sale)}<span>For Sale / Purchase / Name Transfer / Registration of Flat</span></div>
+                <div style="display:flex;align-items:center;flex-wrap:wrap;">${chkBox(r.other)}<span>For Other Purpose :&nbsp;</span>${fillLine(d.otherReason, 320, '&nbsp;')}</div>
+              </div>
+
+              <p style="font-size:14px;line-height:1.9;text-indent:38px;margin:0 0 12px;">
+                Accordingly, this No Objection Certificate (NOC) is issued to you for the said purpose.
+              </p>
+
+              <p style="font-size:14px;line-height:1.9;text-align:justify;text-indent:38px;margin:0 0 28px;">
+                This certificate is issued strictly based on available Society records and documents submitted, without prejudice to the legal rights, rules, and bye-laws of the Society.
+              </p>
+
+              <div style="font-size:14px;line-height:1.7;">
+                <div>Yours faithfully,</div>
+                <div style="font-weight:800;">For Shivsai Sankul 'B' Wing Co-op. Housing Society Ltd.,</div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:68px;padding:0 24px 8px;">
+              <div style="text-align:center;width:225px;">
+                <div style="border-top:1.3px solid #0f172a;padding-top:8px;font-size:14.5px;font-weight:800;">Chairman</div>
+                <div style="font-size:12.5px;color:#334155;margin-top:2px;">(Signature &amp; Society Stamp)</div>
+              </div>
+              <div style="text-align:center;width:225px;">
+                <div style="border-top:1.3px solid #0f172a;padding-top:8px;font-size:14.5px;font-weight:800;">Secretary</div>
+                <div style="font-size:12.5px;color:#334155;margin-top:2px;">(Signature &amp; Society Stamp)</div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // MARATHI OFFICIAL FORMAT — 100% Verbatim match to Shivsai_Sankul_B_Wing_NOC PDF
+      const headerHtmlMr = showLh
+        ? `<div style="text-align:center;border-bottom:2.2px solid #0f172a;padding-bottom:12px;margin-bottom:28px;">
+            <div style="font-size:19px;font-weight:800;color:#0f172a;">शिवसाई संकुल बी विंग सहकारी गृहनिर्माण संस्था मर्या.</div>
+            <div style="font-size:12.5px;font-weight:600;color:#334155;margin-top:3px;">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</div>
+            <div style="font-size:12px;color:#475569;margin-top:2px;">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</div>
+          </div>`
+        : `<div style="height:125px;"></div>`;
+
+      return `<div class="noc-doc" style="width:794px;font-family:'Noto Sans Devanagari',Arial,sans-serif;color:#0f172a;background:#fff;">
+        <div class="noc-page" style="width:794px;min-height:1110px;box-sizing:border-box;background:#fff;border:1px solid #cbd5e1;box-shadow:0 8px 28px rgba(15,23,42,0.12);padding:46px 64px 44px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            ${headerHtmlMr}
+            <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;margin-bottom:24px;">
+              <div><strong>जावक क्र. :</strong> ${fillLine(d.outwardNo, 195, '&nbsp;')}</div>
+              <div><strong>दिनांक :</strong> ${fillLine(d.date, 130, '____ / ____ / 202__')}</div>
+            </div>
+
+            <div style="font-size:15.5px;font-weight:800;text-decoration:underline;text-underline-offset:4px;margin-bottom:14px;">
+              विषय : ना हरकत प्रमाणपत्र (NOC) देण्याबाबत.
+            </div>
+
+            <div style="font-size:14.5px;margin-bottom:18px;">
+              <strong>संदर्भ :</strong> आपल्या दिनांक ${fillLine(d.appDate, 125, '____ / ____ / 202__')} रोजीच्या अर्जानुसार.
+            </div>
+
+            <div style="font-size:14.5px;margin-bottom:14px;">महोदय / महोदया,</div>
+
+            <p style="font-size:14.5px;line-height:2;text-align:justify;text-indent:40px;margin:0 0 16px;">
+              उपरोक्त विषयास अनुसरून आपणास कळविण्यात येते की, <strong>श्री./सौ.</strong> ${fillLine(d.memberName, 290, '&nbsp;')} हे आमच्या <strong>शिवसाई संकुल बी विंग सहकारी गृहनिर्माण संस्था मर्या.</strong> या संस्थेचे उपविधीनुसार (Bye-laws) पात्र सभासद असून त्यांनी संस्थेचे समभाग (Shares) धारण केलेले आहेत. त्यांचे फ्लॅट / रूम क्रमांक ${fillLine(d.flatNo, 95, '&nbsp;')}, बी विंग येथे आहे.
+            </p>
+
+            <p style="font-size:14.5px;line-height:2;text-align:justify;text-indent:40px;margin:0 0 18px;">
+              संस्थेच्या उपलब्ध अभिलेखानुसार, संबंधित सभासदाची <strong>कोणत्याही प्रकारची देखभाल शुल्क (Maintenance) अथवा इतर थकबाकी सोसायटीकडे शिल्लक नाही.</strong> तसेच, संस्थेच्या नोंदी व संबंधित बाबींची तपासणी केल्यानंतर, सदर फ्लॅट / रूमच्या खालील नमूद केलेल्या व्यवहारास / कामास संस्थेची कोणतीही हरकत नाही (लागू असलेल्या पर्यायासमोर [✓] अशी खूण करावी):
+            </p>
+
+            <div style="margin:0 0 22px 24px;font-size:14.5px;font-weight:700;line-height:2.15;">
+              <div style="display:flex;align-items:center;">${chkBox(r.loan)}<span>बँक / वित्तीय संस्थेकडून कर्ज घेण्यासाठी</span></div>
+              <div style="display:flex;align-items:center;">${chkBox(r.electricity)}<span>वीज बिलावर नाव नोंदविण्यासाठी किंवा बदलण्यासाठी</span></div>
+              <div style="display:flex;align-items:center;">${chkBox(r.tax)}<span>घरपट्टी / मालमत्ता कराच्या नोंदीत नाव बदलण्यासाठी</span></div>
+              <div style="display:flex;align-items:center;">${chkBox(r.sale)}<span>फ्लॅट खरेदी-विक्री / नाव हस्तांतरण / रजिस्ट्रेशनसाठी</span></div>
+              <div style="display:flex;align-items:center;flex-wrap:wrap;">${chkBox(r.other)}<span>इतर कारणांसाठी :&nbsp;</span>${fillLine(d.otherReason, 355, '&nbsp;')}</div>
+            </div>
+
+            <p style="font-size:14.5px;line-height:1.95;text-indent:40px;margin:0 0 12px;">
+              तरी आपणास सदर कामासाठी हे ना हरकत प्रमाणपत्र देण्यात येत आहे.
+            </p>
+
+            <p style="font-size:14.5px;line-height:1.95;text-align:justify;text-indent:40px;margin:0 0 28px;">
+              हे प्रमाणपत्र संस्थेच्या उपलब्ध नोंदी व सादर केलेल्या कागदपत्रांच्या आधारे देण्यात येत असून, यामुळे संस्थेचे कायदेशीर हक्क व नियम अबाधित राहतील.
+            </p>
+
+            <div style="font-size:14.5px;line-height:1.75;">
+              <div>आपला विश्वासू,</div>
+              <div style="font-weight:800;">शिवसाई संकुल बी विंग सहकारी गृहनिर्माण संस्था मर्या. करिता,</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:68px;padding:0 24px 8px;">
+            <div style="text-align:center;width:225px;">
+              <div style="border-top:1.3px solid #0f172a;padding-top:8px;font-size:15px;font-weight:800;">अध्यक्ष (Chairman)</div>
+              <div style="font-size:12.5px;color:#334155;margin-top:2px;">(सही व संस्थेचा शिक्का)</div>
+            </div>
+            <div style="text-align:center;width:225px;">
+              <div style="border-top:1.3px solid #0f172a;padding-top:8px;font-size:15px;font-weight:800;">सचिव (Secretary)</div>
+              <div style="font-size:12.5px;color:#334155;margin-top:2px;">(सही व संस्थेचा शिक्का)</div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function fitNocPreview() {
+      const box = document.getElementById('noc-preview-box');
+      const stage = document.getElementById('noc-preview-stage');
+      if (!box || !stage || !stage.firstElementChild) return;
+      const inner = stage.firstElementChild;
+      inner.style.transform = '';
+      stage.style.height = '';
+      stage.style.width = '';
+      const avail = Math.max(280, box.clientWidth - 4);
+      const scale = Math.min(1, avail / 794);
+      inner.style.transformOrigin = 'top left';
+      inner.style.transform = `scale(${scale})`;
+      stage.style.width = Math.ceil(794 * scale) + 'px';
+      stage.style.height = Math.ceil(inner.offsetHeight * scale + 8) + 'px';
+    }
+
+    function populateNocEditor(data) {
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      const d = data || {};
+      const r = d.reasons || {};
+      setV('noc-f-outwardNo', d.outwardNo);
+      setV('noc-f-date', d.date);
+      setV('noc-f-appDate', d.appDate);
+      setV('noc-f-flatNo', d.flatNo);
+      setV('noc-f-memberName', d.memberName);
+      setV('noc-f-otherReason', d.otherReason);
+      setC('noc-chk-loan', r.loan);
+      setC('noc-chk-electricity', r.electricity);
+      setC('noc-chk-tax', r.tax);
+      setC('noc-chk-sale', r.sale);
+      setC('noc-chk-other', r.other);
+      setC('noc-f-letterhead', d.showLetterhead !== false);
+      const lbl = document.getElementById('noc-editor-lang-label');
+      if (lbl) lbl.textContent = nocLang === 'mr' ? 'मराठी (Marathi)' : 'English';
+    }
+
+    function readNocEditorData() {
+      const getV = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+      const getC = (id) => { const el = document.getElementById(id); return el ? el.checked : false; };
+      return {
+        outwardNo: getV('noc-f-outwardNo'),
+        date: getV('noc-f-date'),
+        appDate: getV('noc-f-appDate'),
+        flatNo: getV('noc-f-flatNo'),
+        memberName: getV('noc-f-memberName'),
+        otherReason: getV('noc-f-otherReason'),
+        reasons: {
+          loan: getC('noc-chk-loan'),
+          electricity: getC('noc-chk-electricity'),
+          tax: getC('noc-chk-tax'),
+          sale: getC('noc-chk-sale'),
+          other: getC('noc-chk-other')
+        },
+        showLetterhead: getC('noc-f-letterhead')
+      };
+    }
+
+    function updateNocPreviewOnly() {
+      const stage = document.getElementById('noc-preview-stage');
+      if (!stage || !hasNocAccess() || !nocCurrentData) return;
+      stage.innerHTML = buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank');
+      const cap = document.getElementById('noc-preview-caption');
+      if (cap) {
+        const langLbl = nocLang === 'mr' ? 'मराठी (Marathi)' : 'English';
+        const modeLbl = nocMode === 'blank' ? 'कोरा फॉरमॅट (Blank)' : `फ्लॅट B/${nocCurrentData.flatNo || nocSelectedFlat}`;
+        cap.textContent = `अधिकृत NOC प्रिव्ह्यू — ${langLbl} | ${modeLbl} (१ पान A4)`;
+      }
+      requestAnimationFrame(fitNocPreview);
+    }
+
+    function renderNoc(forceReloadData) {
+      const nocMap = getNocAccessMap();
+      const pendingList = Object.values(nocMap).filter(e => e.reqStatus === 'pending');
+      const approvedList = Object.values(nocMap).filter(e => e.reqStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > Date.now()));
+      const purposeLabels = {
+        loan: 'बँक / वित्तीय कर्ज',
+        electricity: 'वीज बिल नाव बदल',
+        tax: 'घरपट्टी / मालमत्ता कर',
+        sale: 'फ्लॅट खरेदी-विक्री / हस्तांतरण',
+        other: 'इतर कारण'
+      };
+
+      // Nav badge & lock icon (always updated across tabs)
+      const lockIcon = document.getElementById('noc-nav-lock-icon');
+      const navBadge = document.getElementById('noc-req-nav-badge');
+      if (lockIcon) {
+        if (isAdmin() || hasNocAccess()) {
+          lockIcon.textContent = isAdmin() ? '🔓' : '✅';
+          lockIcon.title = isAdmin() ? 'ॲडमिन प्रवेश' : 'NOC परवानगी सक्रिय';
+        } else {
+          lockIcon.textContent = '🔒';
+          lockIcon.title = 'ॲडमिन परवानगी आवश्यक';
+        }
+      }
+      if (navBadge) {
+        if (isAdmin() && pendingList.length > 0) {
+          navBadge.textContent = String(pendingList.length);
+          navBadge.classList.remove('hidden');
+        } else {
+          navBadge.classList.add('hidden');
+        }
+      }
+
+      // Admin NOC permission control panel
+      const adminPanel = document.getElementById('noc-admin-access-panel');
+      if (adminPanel) {
+        if (isAdmin()) {
+          adminPanel.classList.remove('hidden');
+          const pendingHtml = pendingList.length
+            ? pendingList.map(r => {
+                const dues = getFlatPendingDuesAmount(r.flat);
+                const duesBadge = dues > 0
+                  ? `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">⚠️ थकबाकी: ${escapeHtml(formatINR(dues))}</span>`
+                  : `<span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">✅ थकबाकी नाही (₹०)</span>`;
+                const pTxt = r.purpose ? (purposeLabels[r.purpose] || r.purpose) + (r.otherText ? `: ${r.otherText}` : '') : '';
+                return `<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-white border border-amber-300 rounded-xl px-3.5 py-2.5">
+                  <div class="text-xs space-y-0.5">
+                    <div>
+                      <span class="font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(r.flat)} — ${escapeHtml(r.name || 'सभासद')}</span>
+                      <span class="ml-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">⏳ NOC विनंती</span>
+                      ${duesBadge}
+                    </div>
+                    ${pTxt ? `<div class="text-[11px] text-slate-600">कारण: <strong>${escapeHtml(pTxt)}</strong></div>` : ''}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <select data-noc-dur="${escapeHtml(r.flat)}" class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-semibold">
+                      <option value="15">१५ मिनिटे</option>
+                      <option value="30" selected>३० मिनिटे</option>
+                      <option value="60">१ तास</option>
+                      <option value="1440">२४ तास</option>
+                      <option value="permanent">कायमस्वरूपी</option>
+                    </select>
+                    <button type="button" data-noc-approve="${escapeHtml(r.flat)}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">✓ मंजूर</button>
+                    <button type="button" data-noc-reject="${escapeHtml(r.flat)}" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold">✗ नाकारा</button>
+                  </div>
+                </div>`;
+              }).join('')
+            : '<p class="text-xs text-slate-500">सध्या कोणतीही नवीन सभासद NOC परवानगी विनंती प्रलंबित नाही.</p>';
+
+          const sortedMembers = [...(state.members || [])].sort((a, b) => String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true }));
+          const directGrantHtml = `
+            <div class="pt-2.5 border-t border-indigo-200/70 flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-indigo-950">थेट NOC परवानगी द्या:</span>
+              <select id="noc-direct-flat" class="px-2.5 py-1 rounded-lg border border-indigo-300 bg-white text-xs font-semibold">
+                ${sortedMembers.map(m => `<option value="${escapeHtml(m.flat)}">B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('')}
+              </select>
+              <select id="noc-direct-dur" class="px-2 py-1 rounded-lg border border-indigo-300 bg-white text-xs font-semibold">
+                <option value="30" selected>३० मिनिटे</option>
+                <option value="60">१ तास</option>
+                <option value="1440">२४ तास</option>
+                <option value="permanent">कायमस्वरूपी</option>
+              </select>
+              <button type="button" id="btn-noc-direct-grant" class="px-3 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">✓ परवानगी द्या</button>
+            </div>`;
+
+          const activeHtml = approvedList.length
+            ? `<div class="pt-2 border-t border-indigo-200/70 space-y-1.5">
+                <div class="text-[11px] font-bold text-indigo-900">सध्या NOC परवानगी असलेले सभासद (${approvedList.length}):</div>
+                <div class="flex flex-wrap gap-2">${approvedList.map(a => {
+                  const remTxt = a.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(a.expiresAt) - Date.now());
+                  return `<span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-white border border-emerald-300 text-xs">
+                    <span class="font-bold text-slate-900">B/${escapeHtml(a.flat)}</span>
+                    <span class="text-emerald-700 font-semibold">(${escapeHtml(remTxt)})</span>
+                    <button type="button" data-noc-revoke="${escapeHtml(a.flat)}" class="text-rose-600 hover:underline font-bold">रद्द करा</button>
+                  </span>`;
+                }).join('')}</div>
+              </div>`
+            : '';
+
+          adminPanel.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm font-extrabold text-indigo-950">🔐 सभासद NOC परवानगी नियंत्रण (${pendingList.length} प्रलंबित • ${approvedList.length} सक्रिय)</div>
+              <span class="text-[11px] text-indigo-800 font-medium">ॲडमिन परवानगीशिवाय कोणत्याही सभासदाला NOC फॉरमॅट वापरता येणार नाही</span>
+            </div>
+            <div class="space-y-2">${pendingHtml}</div>
+            ${directGrantHtml}
+            ${activeHtml}`;
+        } else {
+          adminPanel.classList.add('hidden');
+          adminPanel.innerHTML = '';
+        }
+      }
+
+      const actionBtns = document.getElementById('noc-action-btns');
+      const gateEl = document.getElementById('noc-member-gate');
+      const gateStatusEl = document.getElementById('noc-member-gate-status');
+      const gateDuesEl = document.getElementById('noc-member-dues-note');
+      const approvedBar = document.getElementById('noc-member-approved-bar');
+      const wsControls = document.getElementById('noc-workspace-controls');
+      const previewCard = document.getElementById('noc-preview-card');
+      const stageEl = document.getElementById('noc-preview-stage');
+
+      const allowed = hasNocAccess();
+      if (!allowed) {
+        if (actionBtns) { actionBtns.classList.add('hidden'); actionBtns.classList.remove('flex'); }
+        if (wsControls) wsControls.classList.add('hidden');
+        if (previewCard) previewCard.classList.add('hidden');
+        if (stageEl) stageEl.innerHTML = ''; // Strict security: never render NOC document when locked
+        if (approvedBar) approvedBar.classList.add('hidden');
+        if (gateEl) gateEl.classList.remove('hidden');
+
+        if (gateDuesEl && loggedInFlat) {
+          const myDues = getFlatPendingDuesAmount(loggedInFlat);
+          gateDuesEl.innerHTML = myDues > 0
+            ? `<div class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs text-rose-800 font-semibold">⚠️ फ्लॅट B/${escapeHtml(loggedInFlat)} कडे सध्या <strong>${escapeHtml(formatINR(myDues))}</strong> देखभाल शुल्क थकीत आहे. (NOC मंजुरीपूर्वी थकबाकी भरणे आवश्यक राहील.)</div>`
+            : `<div class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs text-emerald-800 font-semibold">✅ फ्लॅट B/${escapeHtml(loggedInFlat)} कडे कोणतीही देखभाल शुल्क थकबाकी शिल्लक नाही.</div>`;
+        }
+
+        if (gateStatusEl && loggedInFlat) {
+          const myReq = nocMap[String(loggedInFlat)];
+          if (myReq && myReq.reqStatus === 'pending') {
+            gateStatusEl.innerHTML = `<div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-bold">⏳ तुमची NOC परवानगी विनंती ॲडमिनकडे पाठवली आहे — मंजुरी मिळाल्यावर NOC फॉरमॅट येथे सुरू होईल.</div>`;
+          } else {
+            const rejNote = (myReq && myReq.reqStatus === 'rejected')
+              ? `<div class="text-xs font-bold text-rose-700 mb-2">❌ ॲडमिनने मागील विनंती नाकारली / रद्द केली आहे.</div>`
+              : '';
+            gateStatusEl.innerHTML = `${rejNote}
+              <div class="max-w-md mx-auto space-y-2.5 text-left">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">NOC कशासाठी हवे आहे? (कारण निवडा)</label>
+                  <select id="noc-req-purpose" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold">
+                    <option value="loan">बँक / वित्तीय संस्थेकडून कर्ज घेण्यासाठी</option>
+                    <option value="electricity">वीज बिलावर नाव नोंदविण्यासाठी किंवा बदलण्यासाठी</option>
+                    <option value="tax">घरपट्टी / मालमत्ता कराच्या नोंदीत नाव बदलण्यासाठी</option>
+                    <option value="sale">फ्लॅट खरेदी-विक्री / नाव हस्तांतरण / रजिस्ट्रेशनसाठी</option>
+                    <option value="other">इतर कारणांसाठी</option>
+                  </select>
+                </div>
+                <input id="noc-req-other-text" type="text" placeholder="इतर कारण असल्यास येथे लिहा (ऐच्छिक)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm" />
+                <div class="text-center pt-1">
+                  <button type="button" id="btn-noc-request-access" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">🔐 ॲडमिनकडे NOC परवानगी मागा</button>
+                </div>
+              </div>`;
+          }
+        }
+        return;
+      }
+
+      // Allowed (Admin OR Approved Member)
+      if (gateEl) gateEl.classList.add('hidden');
+      if (actionBtns) { actionBtns.classList.remove('hidden'); actionBtns.classList.add('flex'); }
+      if (wsControls) wsControls.classList.remove('hidden');
+      if (previewCard) previewCard.classList.remove('hidden');
+
+      if (approvedBar) {
+        if (!isAdmin() && loggedInFlat) {
+          const myReq = nocMap[String(loggedInFlat)];
+          const remTxt = myReq && myReq.permanent ? 'कायमस्वरूपी परवानगी' : `शिल्लक वेळ: ${formatAccRemaining(Number(myReq.expiresAt || 0) - Date.now())}`;
+          approvedBar.innerHTML = `<span>✅ <strong>ॲडमिनने तुम्हाला NOC फॉरमॅट वापरण्याची परवानगी दिली आहे</strong> — माहिती तपासून A4 प्रिंट किंवा PDF डाउनलोड करा.</span><span class="font-bold text-emerald-800">${escapeHtml(remTxt)}</span>`;
+          approvedBar.classList.remove('hidden');
+        } else {
+          approvedBar.classList.add('hidden');
+        }
+      }
+
+      // Flat dropdown
+      const sel = document.getElementById('noc-flat-select');
+      const flatWrap = document.getElementById('noc-flat-wrap');
+      if (sel) {
+        const list = (!isAdmin() && loggedInFlat)
+          ? (state.members || []).filter(x => String(x.flat) === String(loggedInFlat))
+          : [...(state.members || [])].sort((a, b) => String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true }));
+        const activeMem = getActiveNocMember();
+        sel.innerHTML = list.map(x => `<option value="${escapeHtml(x.flat)}">फ्लॅट ${escapeHtml(x.flat)} — ${escapeHtml(x.name)}</option>`).join('');
+        if (activeMem) sel.value = String(activeMem.flat);
+        sel.disabled = (!isAdmin() && Boolean(loggedInFlat));
+      }
+      if (flatWrap) {
+        flatWrap.style.display = nocMode === 'member' ? 'flex' : 'none';
+      }
+
+      // Live Dues Status Badge for currently selected flat
+      const duesBadgeEl = document.getElementById('noc-selected-dues-badge');
+      if (duesBadgeEl) {
+        const activeMem = getActiveNocMember();
+        const flatForDues = activeMem ? activeMem.flat : '';
+        const duesAmt = getFlatPendingDuesAmount(flatForDues);
+        if (duesAmt > 0) {
+          duesBadgeEl.textContent = `⚠️ थकबाकी: ${formatINR(duesAmt)}`;
+          duesBadgeEl.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200';
+        } else {
+          duesBadgeEl.textContent = '✅ थकबाकी नाही (₹०)';
+          duesBadgeEl.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200';
+        }
+      }
+
+      // Highlight language cards
+      const btnMr = document.getElementById('noc-lang-mr');
+      const btnEn = document.getElementById('noc-lang-en');
+      if (btnMr && btnEn) {
+        const setCard = (btn, active, colorCls) => {
+          btn.className = active
+            ? `noc-lang-btn text-left p-3.5 rounded-xl border-2 ${colorCls} transition flex items-center justify-between gap-3`
+            : 'noc-lang-btn text-left p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-400 transition flex items-center justify-between gap-3';
+          const badge = btn.querySelector('.noc-lang-badge');
+          if (badge) {
+            badge.textContent = active ? 'निवडलेले' : 'पहा';
+            badge.className = active
+              ? 'noc-lang-badge text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-700 text-white shrink-0'
+              : 'noc-lang-badge text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 shrink-0';
+          }
+        };
+        setCard(btnMr, nocLang === 'mr', 'border-teal-600 bg-teal-50/70');
+        setCard(btnEn, nocLang === 'en', 'border-indigo-600 bg-indigo-50/70');
+      }
+
+      // Highlight mode buttons
+      document.querySelectorAll('.noc-mode-btn').forEach(b => {
+        const active = b.dataset.nocMode === nocMode;
+        b.className = active
+          ? 'noc-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-teal-700 text-white transition'
+          : 'noc-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+      });
+
+      if (activeTab !== 'noc' && !forceReloadData) return;
+
+      const curFlatKey = nocMode + '__' + nocLang + '__' + ((!isAdmin() && loggedInFlat) ? loggedInFlat : nocSelectedFlat);
+      if (forceReloadData || !nocCurrentData || nocLastFlatKey !== curFlatKey) {
+        nocLastFlatKey = curFlatKey;
+        nocCurrentData = resolveNocData();
+        populateNocEditor(nocCurrentData);
+      }
+      updateNocPreviewOnly();
+    }
+
+    function printNocForm() {
+      if (!hasNocAccess()) { showToast('NOC प्रिंट करण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
+      if (!nocCurrentData) nocCurrentData = resolveNocData();
+      const htmlContent = buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank');
+      const oldIfr = document.getElementById('noc-hidden-print-frame');
+      if (oldIfr) oldIfr.remove();
+      const ifr = document.createElement('iframe');
+      ifr.id = 'noc-hidden-print-frame';
+      ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      document.body.appendChild(ifr);
+      const doc = ifr.contentDocument || ifr.contentWindow.document;
+      doc.open();
+      doc.write(`<!DOCTYPE html>${'<ht' + 'ml'} lang="${nocLang === 'mr' ? 'mr' : 'en'}">${'<he' + 'ad>'}<meta charset="utf-8"><title>Shivsai Sankul B Wing - NOC</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:0}body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.noc-doc{width:100%!important;margin:0 auto}.noc-page{width:100%!important;min-height:296mm!important;border:none!important;box-shadow:none!important;margin:0!important}</style>${'</he' + 'ad>'}${'<bo' + 'dy>'}${htmlContent}${'</bo' + 'dy>'}${'</ht' + 'ml>'}`);
+      doc.close();
+      setTimeout(() => {
+        try {
+          ifr.contentWindow.focus();
+          ifr.contentWindow.print();
+        } catch (err) {
+          showToast('प्रिंट सुरू करता आले नाही — कृपया "PDF डाउनलोड करा" वापरा.');
+        }
+      }, 500);
+    }
+
+    function downloadNocPDF() {
+      if (!hasNocAccess()) { showToast('NOC PDF डाउनलोड करण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
+      if (!nocCurrentData) nocCurrentData = resolveNocData();
+      if (typeof html2pdf === 'undefined') { printNocForm(); return; }
+      const langTag = nocLang === 'mr' ? 'Marathi' : 'English';
+      const flatTag = nocMode === 'blank' ? 'Blank' : ('Flat_' + String(nocCurrentData.flatNo || nocSelectedFlat || 'Member').replace(/[^a-zA-Z0-9]/g, ''));
+      const filename = `Shivsai_Sankul_B_Wing_NOC_${flatTag}_${langTag}.pdf`;
+
+      const host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;';
+      host.innerHTML = buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank');
+      const pg = host.querySelector('.noc-page');
+      if (pg) {
+        pg.style.border = 'none';
+        pg.style.boxShadow = 'none';
+        pg.style.minHeight = '1105px';
+      }
+      document.body.appendChild(host);
+      showToast(`${filename} तयार होत आहे...`);
+      html2pdf().set({
+        margin: 0,
+        filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(host.firstElementChild).save()
+        .then(() => {
+          host.remove();
+          if (isAdmin()) recordAuditEvent('NOC प्रमाणपत्र PDF', `${flatTag} (${langTag})`);
+        })
+        .catch(() => { host.remove(); showToast('PDF तयार करता आला नाही — "प्रिंट करा" वापरा.'); });
+    }
+
+    (function initNocModule() {
+      const btnMr = document.getElementById('noc-lang-mr');
+      const btnEn = document.getElementById('noc-lang-en');
+      if (btnMr) btnMr.addEventListener('click', () => { nocLang = 'mr'; renderNoc(false); updateNocPreviewOnly(); });
+      if (btnEn) btnEn.addEventListener('click', () => { nocLang = 'en'; renderNoc(false); updateNocPreviewOnly(); });
+
+      document.querySelectorAll('.noc-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          nocMode = btn.dataset.nocMode || 'member';
+          nocLastFlatKey = '';
+          renderNoc(true);
+        });
+      });
+
+      const flatSel = document.getElementById('noc-flat-select');
+      if (flatSel) {
+        flatSel.addEventListener('change', () => {
+          nocSelectedFlat = flatSel.value;
+          nocLastFlatKey = '';
+          renderNoc(true);
+        });
+      }
+
+      const btnToggleEd = document.getElementById('btn-toggle-noc-editor');
+      if (btnToggleEd) {
+        btnToggleEd.addEventListener('click', () => {
+          const panel = document.getElementById('noc-editor-panel');
+          if (panel) panel.classList.toggle('hidden');
+        });
+      }
+
+      const btnReset = document.getElementById('btn-noc-reset-default');
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          nocCurrentData = resolveNocData();
+          populateNocEditor(nocCurrentData);
+          updateNocPreviewOnly();
+          showToast('मूळ माहिती पुन्हा भरली!');
+        });
+      }
+
+      const syncFromEditor = () => {
+        if (!hasNocAccess()) return;
+        nocCurrentData = readNocEditorData();
+        updateNocPreviewOnly();
+      };
+      document.querySelectorAll('.noc-inp').forEach(inp => inp.addEventListener('input', syncFromEditor));
+      document.querySelectorAll('.noc-chk').forEach(chk => chk.addEventListener('change', syncFromEditor));
+      const lhChk = document.getElementById('noc-f-letterhead');
+      if (lhChk) lhChk.addEventListener('change', syncFromEditor);
+
+      const btnPrint = document.getElementById('btn-print-noc');
+      const btnDl = document.getElementById('btn-dl-noc-pdf');
+      if (btnPrint) btnPrint.addEventListener('click', printNocForm);
+      if (btnDl) btnDl.addEventListener('click', downloadNocPDF);
+
+      window.addEventListener('resize', fitNocPreview);
+
+      // Delegated clicks inside #tab-noc for Member Request & Admin Approve / Reject / Revoke / Direct Grant
+      const nocTab = document.getElementById('tab-noc');
+      if (nocTab) {
+        nocTab.addEventListener('click', (e) => {
+          const reqBtn = e.target.closest('#btn-noc-request-access');
+          if (reqBtn && !isAdmin() && loggedInFlat) {
+            const mem = (state.members || []).find(m => String(m.flat) === String(loggedInFlat));
+            const purposeEl = document.getElementById('noc-req-purpose');
+            const otherEl = document.getElementById('noc-req-other-text');
+            const map = getAccAccessMap();
+            map['__noc_' + loggedInFlat] = {
+              type: 'noc_access',
+              flat: String(loggedInFlat),
+              name: (mem && mem.name) || 'सभासद',
+              purpose: purposeEl ? purposeEl.value : 'loan',
+              otherText: otherEl ? otherEl.value.trim() : '',
+              reqStatus: 'pending',
+              requestedAt: Date.now()
+            };
+            state.accountingAccess = map;
+            saveState();
+            renderNoc(true);
+            showToast('NOC प्रमाणपत्रासाठी ॲडमिनकडे परवानगी विनंती पाठवली आहे!');
+            return;
+          }
+
+          const directBtn = e.target.closest('#btn-noc-direct-grant');
+          if (directBtn && isAdmin()) {
+            const fSel = document.getElementById('noc-direct-flat');
+            const dSel = document.getElementById('noc-direct-dur');
+            const flat = fSel ? fSel.value : '';
+            const durVal = dSel ? dSel.value : '30';
+            if (!flat) return;
+            const mem = (state.members || []).find(m => String(m.flat) === String(flat));
+            const map = getAccAccessMap();
+            const isPerm = durVal === 'permanent';
+            map['__noc_' + flat] = {
+              ...(map['__noc_' + flat] || {}),
+              type: 'noc_access',
+              flat: String(flat),
+              name: (mem && mem.name) || 'सभासद',
+              reqStatus: 'approved',
+              permanent: isPerm,
+              expiresAt: isPerm ? 0 : (Date.now() + Number(durVal) * 60 * 1000),
+              approvedAt: Date.now()
+            };
+            state.accountingAccess = map;
+            recordAuditEvent('NOC परवानगी मंजूर', `फ्लॅट B/${flat} (${isPerm ? 'कायमस्वरूपी' : durVal + ' मिनिटे'})`);
+            saveState();
+            renderNoc(false);
+            showToast(`फ्लॅट B/${flat} ला NOC परवानगी दिली!`);
+            return;
+          }
+
+          const appBtn = e.target.closest('[data-noc-approve]');
+          if (appBtn && isAdmin()) {
+            const flat = appBtn.dataset.nocApprove;
+            const durSel = nocTab.querySelector(`[data-noc-dur="${CSS.escape(flat)}"]`);
+            const durVal = durSel ? durSel.value : '30';
+            const map = getAccAccessMap();
+            const prev = map['__noc_' + flat] || { type: 'noc_access', flat };
+            const isPerm = durVal === 'permanent';
+            map['__noc_' + flat] = {
+              ...prev,
+              type: 'noc_access',
+              reqStatus: 'approved',
+              permanent: isPerm,
+              expiresAt: isPerm ? 0 : (Date.now() + Number(durVal) * 60 * 1000),
+              approvedAt: Date.now()
+            };
+            state.accountingAccess = map;
+            recordAuditEvent('NOC परवानगी मंजूर', `फ्लॅट B/${flat} (${isPerm ? 'कायमस्वरूपी' : durVal + ' मिनिटे'})`);
+            saveState();
+            renderNoc(false);
+            showToast(`फ्लॅट B/${flat} ला NOC प्रमाणपत्राची परवानगी दिली!`);
+            return;
+          }
+
+          const rejBtn = e.target.closest('[data-noc-reject]');
+          if (rejBtn && isAdmin()) {
+            const flat = rejBtn.dataset.nocReject;
+            const map = getAccAccessMap();
+            if (map['__noc_' + flat]) {
+              map['__noc_' + flat] = { ...map['__noc_' + flat], reqStatus: 'rejected', permanent: false, expiresAt: 0 };
+              state.accountingAccess = map;
+              saveState();
+              renderNoc(false);
+              showToast(`फ्लॅट B/${flat} ची NOC विनंती नाकारली.`);
+            }
+            return;
+          }
+
+          const revBtn = e.target.closest('[data-noc-revoke]');
+          if (revBtn && isAdmin()) {
+            const flat = revBtn.dataset.nocRevoke;
+            const map = getAccAccessMap();
+            if (map['__noc_' + flat]) {
+              map['__noc_' + flat] = { ...map['__noc_' + flat], reqStatus: 'rejected', permanent: false, expiresAt: 0 };
+              state.accountingAccess = map;
+              recordAuditEvent('NOC परवानगी रद्द', `फ्लॅट B/${flat}`);
+              saveState();
+              renderNoc(false);
+              showToast(`फ्लॅट B/${flat} ची NOC परवानगी रद्द केली.`);
+            }
+          }
+        });
+      }
+    })();
+
     // ================= AUTO REMINDERS (DUES, EXPIRING TENANTS, PENDING NOMINEES) =================
     let activeRemTab = 'dues';
 
@@ -14270,6 +15226,7 @@
       renderBlueprints();
       renderWelfare();
       renderDeposits();
+      renderNoc(false);
       if (activeTab === 'nomination') renderNomination(false);
     }
 
