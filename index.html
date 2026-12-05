@@ -1845,7 +1845,8 @@
               <div class="flex justify-between"><span>Old Int. Amt:</span><span id="rec-old-int" class="font-medium tabular-nums">0.00</span></div>
               <div class="flex justify-between"><span>Interest on Late Payment:</span><span id="rec-late-int" class="font-medium tabular-nums">0.00</span></div>
               <div class="flex justify-between"><span>Advance:</span><span id="rec-advance" class="font-medium tabular-nums"></span></div>
-              <div id="rec-paid-row" class="flex justify-between hidden"><span>Amount Received:</span><span id="rec-paid" class="font-medium tabular-nums"></span></div>
+              <div id="rec-gross-row" class="flex justify-between border-t border-slate-200 pt-1 hidden"><span>Total Bill Amount:</span><span id="rec-gross" class="font-semibold tabular-nums"></span></div>
+              <div id="rec-paid-row" class="flex justify-between text-emerald-700 hidden"><span>Less: Amount Received:</span><span id="rec-paid" class="font-semibold tabular-nums"></span></div>
               <div class="flex justify-between border-t border-slate-300 pt-1 font-bold text-slate-900"><span id="rec-total-label">Total Payable:</span><span id="rec-amount" class="tabular-nums"></span></div>
             </div>
           </div>
@@ -13389,26 +13390,21 @@
       const oldOut = Number(item.prevBalance || 0);
       const oldInt = Number(item.oldInterest || 0);
       const lateInt = Number(item.lateInterest || 0);
-      const paidAmt = Number(item.paidAmount || 0);
       const totalPay = item.totalPayable != null ? Number(item.totalPayable) : (currAmt + oldOut + oldInt + lateInt);
+      const paidAmt = item.paidAmount != null
+        ? Number(item.paidAmount)
+        : (item.status === 'भरलेले' ? Math.max(0, totalPay) : 0);
       const oldIntEl = document.getElementById('rec-old-int');
       const lateIntEl = document.getElementById('rec-late-int');
       if (oldIntEl) oldIntEl.textContent = oldInt.toFixed(2);
       if (lateIntEl) lateIntEl.textContent = lateInt.toFixed(2);
-      const netBalance = item.balance != null ? Number(item.balance) : (totalPay - paidAmt);
-      const advanceCr = paidAmt > totalPay ? (paidAmt - totalPay) : 0;
+      const rawBalance = item.balance != null ? Number(item.balance) : Math.round((totalPay - paidAmt) * 100) / 100;
+      const netBalance = Math.abs(rawBalance) < 0.005 ? 0 : rawBalance;
+      const advanceCr = netBalance < 0 ? Math.abs(netBalance) : 0;
 
       document.getElementById('rec-curr-charges').textContent = currAmt.toFixed(2);
-      document.getElementById('rec-old-out').textContent = oldOut.toFixed(2);
+      document.getElementById('rec-old-out').textContent = oldOut < 0 ? `${Math.abs(oldOut).toFixed(2)} CR` : oldOut.toFixed(2);
       document.getElementById('rec-advance').textContent = advanceCr > 0 ? `${advanceCr.toFixed(2)} CR` : '0.00';
-
-      const finalVal = item.status === 'भरलेले' ? (advanceCr > 0 ? advanceCr : paidAmt) : netBalance;
-      document.getElementById('rec-amount').textContent = advanceCr > 0
-        ? `${advanceCr.toFixed(2)} CR`
-        : `${Math.max(0, finalVal).toFixed(2)}`;
-
-      document.getElementById('rec-amount-words').textContent =
-        `Rupees ${numberToEnglishWords(finalVal)} Only`;
 
       // Every payment (full OR part / instalment) is listed as its own receipt row
       const parts = (Array.isArray(item.payments) && item.payments.length)
@@ -13428,12 +13424,46 @@
       } else {
         payRowEl.innerHTML = `<span class="text-slate-400 italic">Unpaid / Pending</span>`;
       }
-      const partial = paidAmt > 0 && netBalance > 0;
-      document.getElementById('rec-paid-row').classList.toggle('hidden', !(paidAmt > 0));
-      document.getElementById('rec-paid').textContent = paidAmt.toFixed(2);
-      document.getElementById('rec-total-label').textContent = partial ? 'Balance Payable:' : 'Total Payable:';
-      if (partial) {
-        document.getElementById('rec-amount-words').textContent = `Part payment received. Balance: Rupees ${numberToEnglishWords(netBalance)} Only`;
+
+      const hasPayment = paidAmt > 0;
+      const isSettled = netBalance <= 0;
+      const grossRow = document.getElementById('rec-gross-row');
+      const grossEl = document.getElementById('rec-gross');
+      if (grossRow && grossEl) {
+        grossRow.classList.toggle('hidden', !hasPayment);
+        grossEl.textContent = `${Math.max(0, totalPay).toFixed(2)}`;
+      }
+      document.getElementById('rec-paid-row').classList.toggle('hidden', !hasPayment);
+      document.getElementById('rec-paid').textContent = `- ${paidAmt.toFixed(2)}`;
+
+      const totalLabelEl = document.getElementById('rec-total-label');
+      const recAmountEl = document.getElementById('rec-amount');
+      const wordsEl = document.getElementById('rec-amount-words');
+
+      if (hasPayment || isSettled) {
+        totalLabelEl.textContent = 'Balance Payable:';
+        if (advanceCr > 0) {
+          recAmountEl.textContent = `0.00 (${advanceCr.toFixed(2)} CR)`;
+          recAmountEl.className = 'tabular-nums text-emerald-700';
+          wordsEl.textContent = hasPayment
+            ? `Received with thanks: Rupees ${numberToEnglishWords(paidAmt)} Only (Balance Nil, Advance Credit: Rs. ${advanceCr.toFixed(2)})`
+            : `Adjusted against Advance Credit (Balance Nil, Credit: Rs. ${advanceCr.toFixed(2)})`;
+        } else if (isSettled) {
+          recAmountEl.textContent = '0.00 (PAID)';
+          recAmountEl.className = 'tabular-nums text-emerald-700';
+          wordsEl.textContent = hasPayment
+            ? `Received with thanks: Rupees ${numberToEnglishWords(paidAmt)} Only (Paid in Full — Balance Nil)`
+            : 'Balance Nil (Paid / Adjusted)';
+        } else {
+          recAmountEl.textContent = `${netBalance.toFixed(2)}`;
+          recAmountEl.className = 'tabular-nums text-rose-700';
+          wordsEl.textContent = `Received: Rupees ${numberToEnglishWords(paidAmt)} Only | Balance Payable: Rupees ${numberToEnglishWords(netBalance)} Only`;
+        }
+      } else {
+        totalLabelEl.textContent = 'Total Payable:';
+        recAmountEl.textContent = `${Math.max(0, netBalance).toFixed(2)}`;
+        recAmountEl.className = 'tabular-nums text-slate-900';
+        wordsEl.textContent = `Rupees ${numberToEnglishWords(Math.max(0, netBalance))} Only`;
       }
 
       openModal('modal-receipt');
