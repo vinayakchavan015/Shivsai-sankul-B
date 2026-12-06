@@ -206,6 +206,12 @@
           <span id="noc-nav-lock-icon" class="text-[11px] opacity-85" title="ॲडमिन परवानगी आवश्यक">🔒</span>
           <span id="noc-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
         </button>
+        <button data-tab="blueprints" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span>ब्ल्यूप्रिंट</span>
+          <span id="bp-nav-lock-icon" class="text-[11px] opacity-85" title="ॲडमिन परवानगी आवश्यक">🔒</span>
+          <span id="bp-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
+        </button>
         <button data-tab="tenants" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           <span>भाडेकरू व करार</span>
@@ -237,12 +243,6 @@
         <button data-tab="community" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
           तक्रार व मतदान
-        </button>
-        <button data-tab="blueprints" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-          <span>ब्ल्यूप्रिंट</span>
-          <span id="bp-nav-lock-icon" class="text-[11px] opacity-85" title="ॲडमिन परवानगी आवश्यक">🔒</span>
-          <span id="bp-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
         </button>
       </nav>
     </div>
@@ -301,6 +301,9 @@
           <select id="dash-filter-month" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold bg-white text-teal-800 focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
           <button id="btn-dash-monthly-report" type="button" class="admin-only hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
             📊 मासिक अहवाल
+          </button>
+          <button type="button" data-goto="blueprints" class="goto-tab-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            📐 ब्ल्यूप्रिंट (HD)
           </button>
         </div>
       </div>
@@ -2021,7 +2024,7 @@
     </div>
     <div id="bpv-stage" class="flex-1 relative overflow-hidden flex items-center justify-center select-none touch-none bg-slate-950">
       <div id="bpv-loading" class="hidden text-center text-slate-300 text-sm font-semibold">⏳ पूर्ण HD ब्ल्यूप्रिंट लोड होत आहे...</div>
-      <img id="bpv-img" alt="Society Blueprint Full HD" class="hidden max-w-none transition-transform duration-100 ease-out cursor-grab active:cursor-grabbing shadow-2xl" draggable="false" />
+      <img id="bpv-img" alt="Society Blueprint Full HD" referrerpolicy="no-referrer" class="hidden max-w-[96vw] max-h-[80vh] w-auto h-auto object-contain bg-white rounded-lg transition-transform duration-100 ease-out cursor-grab active:cursor-grabbing shadow-2xl" draggable="false" />
       <iframe id="bpv-iframe" title="Blueprint Full HD Preview" class="hidden w-full h-full border-0 bg-white" allowfullscreen></iframe>
       <div id="bpv-error" class="hidden max-w-md mx-auto p-5 rounded-2xl bg-slate-900 border border-rose-500/40 text-center space-y-2.5 text-slate-200">
         <div class="text-2xl">⚠️</div>
@@ -11814,21 +11817,36 @@
       const bps = getEffectiveBlueprints();
       if (!listEl) return;
       if (!bps.length) {
-        listEl.innerHTML = `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
+        listEl.dataset.bpSig = 'empty-' + (isAdmin() ? '1' : '0');
+        listEl.innerHTML = `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-300 space-y-3">
           <div class="text-3xl">📐</div>
           <div class="text-sm font-bold text-slate-700">अद्याप कोणतीही ब्ल्यूप्रिंट जोडलेली नाही</div>
           <p class="text-xs text-slate-500">${isAdmin() ? 'वरील "➕ नवीन ब्ल्यूप्रिंट जोडा" बटनावर क्लिक करून Google Drive लिंक किंवा GitHub वरील स्वतंत्र HD फाइल जोडा.' : 'ॲडमिनने ब्ल्यूप्रिंट जोडल्यावर ती येथे पूर्ण HD मध्ये दिसेल.'}</p>
+          ${isAdmin() ? `<button type="button" id="btn-bp-restore-defaults" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold shadow-xs transition">🔄 CIDCO मंजूर 6 HD ब्ल्यूप्रिंट्स पुन्हा आणा</button>` : ''}
         </div>`;
         return;
       }
 
+      // Lazy tab rendering: keep 0 KB network impact until user opens Blueprints tab!
+      if (activeTab !== 'blueprints') {
+        listEl.dataset.bpSig = 'deferred';
+        return;
+      }
+
+      const existingIdsSet = new Set(bps.map(b => String(b.id)));
+      const missingDefaultCount = DEFAULT_SOCIETY_BLUEPRINTS.filter(d => !existingIdsSet.has(String(d.id))).length;
+      const renderSig = [isAdmin() ? 'A' : 'M', missingDefaultCount, ...bps.map(b => `${b.id}|${b.title}|${b.fileName}|${b.url}|${b.addedDate}`)].join('~');
+      if (listEl.dataset.bpSig === renderSig) return;
+      listEl.dataset.bpSig = renderSig;
+
       const ghFiles = bps.filter(b => b.sourceType === 'github' && b.fileName).map(b => b.fileName);
-      const adminGhTipHtml = (isAdmin() && ghFiles.length)
+      const adminGhTipHtml = (isAdmin() && (ghFiles.length || missingDefaultCount > 0))
         ? `<div class="md:col-span-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-teal-950">
             <div>
               <span class="font-extrabold">📁 GitHub Pages वर HD ब्ल्यूप्रिंट दिसण्यासाठी सूचना:</span>
               <span class="text-teal-800">प्रत्येक कार्डवरील <strong>⬇️ HD फाइल</strong> बटनाने फाइल डाउनलोड करून <code>index.html</code> सोबत त्याच GitHub फोल्डरमध्ये अपलोड करा (ॲप व Firestore वर ० KB भार).</span>
             </div>
+            ${missingDefaultCount > 0 ? `<button type="button" id="btn-bp-restore-defaults" class="shrink-0 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">🔄 डीफॉल्ट HD नकाशे जोडा</button>` : ''}
           </div>`
         : '';
 
@@ -11843,8 +11861,12 @@
           ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">📄 PDF</span>'
           : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🖼️ Full HD इमेज</span>';
         const thumbHtml = (!isPdf && media.imgUrl)
-          ? `<div data-bp-view="${escapeHtml(bp.id)}" class="cursor-zoom-in rounded-xl border border-slate-200 bg-white p-1.5 overflow-hidden group relative">
-              <img src="${escapeHtml(media.imgUrl)}" alt="${escapeHtml(bp.title)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-44 object-contain transition duration-200 group-hover:scale-[1.02]" />
+          ? `<div data-bp-view="${escapeHtml(bp.id)}" class="cursor-zoom-in rounded-xl border border-slate-200 bg-white p-1.5 overflow-hidden group relative min-h-[176px] flex items-center justify-center">
+              <img src="${escapeHtml(media.imgUrl)}" alt="${escapeHtml(bp.title)}" referrerpolicy="no-referrer" class="bp-card-thumb w-full h-44 object-contain transition duration-200 group-hover:scale-[1.02]" />
+              <div class="bp-thumb-err hidden p-3 text-center text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg">
+                <div class="font-bold">⚠️ ही HD फाइल (${escapeHtml(bp.fileName || 'इमेज')}) या फोल्डरमध्ये सापडली नाही</div>
+                <div class="mt-0.5 text-amber-800">GitHub Pages वर ही फाइल <code>index.html</code> सोबत अपलोड करा किंवा खालील "पूर्ण HD मध्ये पहा" क्लिक करा.</div>
+              </div>
               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold">🔍 HD झूम करा</span>
             </div>`
           : '';
@@ -11876,12 +11898,21 @@
             </div>
           </div>`;
       }).join('');
+
+      listEl.querySelectorAll('img.bp-card-thumb').forEach(im => {
+        im.addEventListener('error', () => {
+          im.classList.add('hidden');
+          const errDiv = im.parentElement && im.parentElement.querySelector('.bp-thumb-err');
+          if (errDiv) errDiv.classList.remove('hidden');
+        });
+      });
     }
 
     (function initBlueprintsModule() {
       let bpZoom = 1, bpRot = 0, bpPanX = 0, bpPanY = 0;
       let activeBpMedia = null, activeBpPreviewMode = false;
       let dragging = false, dragStartX = 0, dragStartY = 0, basePanX = 0, basePanY = 0;
+      let pinchStartDist = 0, pinchStartZoom = 1, lastTapTime = 0;
 
       function applyBpTransform() {
         const img = document.getElementById('bpv-img');
@@ -11893,6 +11924,16 @@
       function resetBpTransform() {
         bpZoom = 1; bpRot = 0; bpPanX = 0; bpPanY = 0;
         applyBpTransform();
+      }
+
+      function markBpImgLoaded() {
+        const img = document.getElementById('bpv-img');
+        const loading = document.getElementById('bpv-loading');
+        const errBox = document.getElementById('bpv-error');
+        if (loading) loading.classList.add('hidden');
+        if (errBox) errBox.classList.add('hidden');
+        if (img) img.classList.remove('hidden');
+        resetBpTransform();
       }
 
       function showBpViewerMode(useIframe) {
@@ -11921,6 +11962,9 @@
             img.classList.add('hidden');
             img.dataset.triedFallback = '';
             img.src = activeBpMedia.imgUrl;
+            if (img.complete && img.naturalWidth > 0) {
+              markBpImgLoaded();
+            }
           }
         }
       }
@@ -11944,17 +11988,7 @@
       const bpvImg = document.getElementById('bpv-img');
       if (bpvImg) {
         bpvImg.addEventListener('load', () => {
-          const loading = document.getElementById('bpv-loading');
-          if (loading) loading.classList.add('hidden');
-          bpvImg.classList.remove('hidden');
-          // Fit image cleanly inside viewport initially
-          const stage = document.getElementById('bpv-stage');
-          if (stage && bpvImg.naturalWidth > 0 && bpvImg.naturalHeight > 0) {
-            const fitScale = Math.min(1, (stage.clientWidth - 24) / bpvImg.naturalWidth, (stage.clientHeight - 24) / bpvImg.naturalHeight);
-            bpZoom = Math.max(0.2, Math.round(fitScale * 100) / 100);
-            bpPanX = 0; bpPanY = 0; bpRot = 0;
-            applyBpTransform();
-          }
+          markBpImgLoaded();
         });
         bpvImg.addEventListener('error', () => {
           if (activeBpMedia && activeBpMedia.fallbackImgUrl && !bpvImg.dataset.triedFallback) {
@@ -11971,7 +12005,7 @@
           const errMsg = document.getElementById('bpv-error-msg');
           if (loading) loading.classList.add('hidden');
           bpvImg.classList.add('hidden');
-          if (errMsg) errMsg.textContent = 'ब्ल्यूप्रिंट इमेज लोड झाली नाही — कृपया फाइलचे नाव किंवा Google Drive Share Setting (Anyone with the link) तपासा.';
+          if (errMsg) errMsg.textContent = 'ब्ल्यूप्रिंट इमेज लोड झाली नाही — कृपया ही HD फाइल GitHub फोल्डरमध्ये index.html सोबत अपलोड केली आहे का किंवा Google Drive लिंक तपासा.';
           if (errBox) errBox.classList.remove('hidden');
         });
       }
@@ -11980,9 +12014,18 @@
       if (stage) {
         stage.addEventListener('pointerdown', (e) => {
           if (activeBpPreviewMode || e.target !== bpvImg) return;
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            bpZoom = bpZoom > 1.5 ? 1 : 2.8;
+            if (bpZoom === 1) { bpPanX = 0; bpPanY = 0; }
+            applyBpTransform();
+            lastTapTime = 0;
+            return;
+          }
+          lastTapTime = now;
           dragging = true; dragStartX = e.clientX; dragStartY = e.clientY;
           basePanX = bpPanX; basePanY = bpPanY;
-          stage.setPointerCapture(e.pointerId);
+          try { stage.setPointerCapture(e.pointerId); } catch (err) {}
         });
         stage.addEventListener('pointermove', (e) => {
           if (!dragging) return;
@@ -11993,11 +12036,28 @@
         const stopDrag = () => { dragging = false; };
         stage.addEventListener('pointerup', stopDrag);
         stage.addEventListener('pointercancel', stopDrag);
+        stage.addEventListener('touchstart', (e) => {
+          if (activeBpPreviewMode || e.touches.length !== 2) return;
+          dragging = false;
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchStartDist = Math.hypot(dx, dy) || 1;
+          pinchStartZoom = bpZoom;
+        }, { passive: true });
+        stage.addEventListener('touchmove', (e) => {
+          if (activeBpPreviewMode || e.touches.length !== 2) return;
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy) || 1;
+          bpZoom = Math.min(6, Math.max(0.5, Math.round(pinchStartZoom * (dist / pinchStartDist) * 100) / 100));
+          applyBpTransform();
+        }, { passive: false });
         stage.addEventListener('wheel', (e) => {
           if (activeBpPreviewMode) return;
           e.preventDefault();
-          const delta = e.deltaY < 0 ? 0.2 : -0.2;
-          bpZoom = Math.min(5, Math.max(0.2, Math.round((bpZoom + delta) * 100) / 100));
+          const delta = e.deltaY < 0 ? 0.25 : -0.25;
+          bpZoom = Math.min(6, Math.max(0.5, Math.round((bpZoom + delta) * 100) / 100));
           applyBpTransform();
         }, { passive: false });
       }
@@ -12007,17 +12067,10 @@
       const zRot = document.getElementById('bpv-rotate');
       const zRes = document.getElementById('bpv-reset');
       const zTog = document.getElementById('bpv-toggle-preview');
-      if (zIn) zIn.addEventListener('click', () => { bpZoom = Math.min(5, Math.round((bpZoom + 0.3) * 100) / 100); applyBpTransform(); });
-      if (zOut) zOut.addEventListener('click', () => { bpZoom = Math.max(0.2, Math.round((bpZoom - 0.3) * 100) / 100); applyBpTransform(); });
+      if (zIn) zIn.addEventListener('click', () => { bpZoom = Math.min(6, Math.round((bpZoom + 0.4) * 100) / 100); applyBpTransform(); });
+      if (zOut) zOut.addEventListener('click', () => { bpZoom = Math.max(0.5, Math.round((bpZoom - 0.4) * 100) / 100); applyBpTransform(); });
       if (zRot) zRot.addEventListener('click', () => { bpRot = (bpRot + 90) % 360; applyBpTransform(); });
-      if (zRes) zRes.addEventListener('click', () => {
-        if (stage && bpvImg && bpvImg.naturalWidth > 0) {
-          const fitScale = Math.min(1, (stage.clientWidth - 24) / bpvImg.naturalWidth, (stage.clientHeight - 24) / bpvImg.naturalHeight);
-          bpZoom = Math.max(0.2, Math.round(fitScale * 100) / 100);
-          bpRot = 0; bpPanX = 0; bpPanY = 0;
-          applyBpTransform();
-        } else resetBpTransform();
-      });
+      if (zRes) zRes.addEventListener('click', () => resetBpTransform());
       if (zTog) zTog.addEventListener('click', () => showBpViewerMode(!activeBpPreviewMode));
 
       function syncBpSourceUI() {
@@ -12151,6 +12204,19 @@
               renderBlueprints();
               showToast(`फ्लॅट B/${flat} ची ब्ल्यूप्रिंट परवानगी रद्द केली.`);
             }
+            return;
+          }
+          const restoreBtn = e.target.closest('#btn-bp-restore-defaults');
+          if (restoreBtn && isAdmin()) {
+            const cur = getEffectiveBlueprints();
+            const curIds = new Set(cur.map(x => String(x.id)));
+            const merged = [...cur];
+            DEFAULT_SOCIETY_BLUEPRINTS.forEach(d => { if (!curIds.has(String(d.id))) merged.push(d); });
+            state.blueprints = merged;
+            state.blueprintsInitialized = true;
+            saveState();
+            renderBlueprints();
+            showToast('CIDCO मंजूर सर्व 6 HD ब्ल्यूप्रिंट्स पुन्हा जोडले आहेत!');
             return;
           }
           const viewBtn = e.target.closest('[data-bp-view]');
