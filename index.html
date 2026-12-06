@@ -11589,6 +11589,80 @@
       return m ? m[1] : '';
     }
 
+    const DEFAULT_SOCIETY_BLUEPRINTS = [
+      {
+        id: 'bp_cidco_master_4k',
+        title: 'संपूर्ण सोसायटी मास्टर ब्ल्यूप्रिंट (4K Ultra-HD — सर्व नकाशे एकत्र)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-full-sheet-hd.jpg',
+        note: 'CIDCO मंजूर पूर्ण नकाशा (BP-7423 | S.No. 226 H.No. 4 Pt., Virar) — Typical Floor, Ground Floor, Terrace, Sections व CIDCO Approval एकत्रित (घड्या व सावल्या काढून 4K HD केलेले).',
+        addedDate: '2026-12-06'
+      },
+      {
+        id: 'bp_cidco_ground_hd',
+        title: 'तळमजला नकाशा व प्लॉट सीमा (Ground Floor Plan — Bldg A, B & C)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-ground-floor-hd.jpg',
+        note: 'Scale 1:100 • 6.10m रस्ता, दुकाने (1 ते 8), U.G. Water Tank, Bldg A, B & C व संपूर्ण प्लॉट मोजमापे.',
+        addedDate: '2026-12-06'
+      },
+      {
+        id: 'bp_cidco_typical_hd',
+        title: '१ ते ४ मजले नकाशा (Typical Floor Plan 1st to 4th — Bldg A, B & C)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-typical-floor-hd.jpg',
+        note: 'Scale 1:100 • फ्लॅटनिहाय Living, Kitchen, Bed, Bath, W.C. व 1.20m पॅसेजची अचूक मोजमापे.',
+        addedDate: '2026-12-06'
+      },
+      {
+        id: 'bp_cidco_terrace_hd',
+        title: 'टेरेस नकाशा व पाण्याच्या टाक्या (Terrace Plan & O.H. Water Tanks)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-terrace-plan-hd.jpg',
+        note: 'Scale 1:100 • Bldg A, B व C टेरेस रचना, जिने व Overhead Water Tank स्थान.',
+        addedDate: '2026-12-06'
+      },
+      {
+        id: 'bp_cidco_sections_hd',
+        title: 'इमारत सेक्शन नकाशा (Sections A-A & B-B — एकूण उंची 15.10m)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-sections-hd.jpg',
+        note: 'Scale 1:100 • प्रत्येक मजल्याची उंची 2.90m, पॅरापेट 1.05m, एकूण उंची 15.10m व जिना रचना.',
+        addedDate: '2026-12-06'
+      },
+      {
+        id: 'bp_cidco_approval_hd',
+        title: 'CIDCO मंजुरी शिक्का व प्रोफॉर्मा II (Proforma II & Architect Block)',
+        sourceType: 'github',
+        fileKind: 'image',
+        url: '',
+        fileName: 'blueprint-cidco-approval-hd.jpg',
+        note: 'CIDCO/VVSR/BP-7423/1/6/3628 (दि. 12-11-2007) • DRG. NO.: MUN./F.S.I.-2/C/FINAL • Architect: Concept India, Virar (W).',
+        addedDate: '2026-12-06'
+      }
+    ];
+
+    function getEffectiveBlueprints() {
+      const saved = Array.isArray(state.blueprints) ? state.blueprints : [];
+      if (state.blueprintsInitialized) return saved;
+      const existingIds = new Set(saved.map(x => String(x.id)));
+      const merged = [...saved];
+      DEFAULT_SOCIETY_BLUEPRINTS.forEach(def => {
+        if (!existingIds.has(String(def.id))) merged.push(def);
+      });
+      return merged;
+    }
+
     function resolveBlueprintMedia(bp) {
       const srcType = bp.sourceType || 'gdrive';
       const kind = bp.fileKind || 'image';
@@ -11737,7 +11811,7 @@
         }
       }
 
-      const bps = Array.isArray(state.blueprints) ? state.blueprints : [];
+      const bps = getEffectiveBlueprints();
       if (!listEl) return;
       if (!bps.length) {
         listEl.innerHTML = `<div class="md:col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-dashed border-slate-300 space-y-2">
@@ -11748,24 +11822,45 @@
         return;
       }
 
-      listEl.innerHTML = bps.map(bp => {
+      const ghFiles = bps.filter(b => b.sourceType === 'github' && b.fileName).map(b => b.fileName);
+      const adminGhTipHtml = (isAdmin() && ghFiles.length)
+        ? `<div class="md:col-span-2 rounded-2xl border border-teal-200 bg-teal-50/70 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-teal-950">
+            <div>
+              <span class="font-extrabold">📁 GitHub Pages वर HD ब्ल्यूप्रिंट दिसण्यासाठी सूचना:</span>
+              <span class="text-teal-800">प्रत्येक कार्डवरील <strong>⬇️ HD फाइल</strong> बटनाने फाइल डाउनलोड करून <code>index.html</code> सोबत त्याच GitHub फोल्डरमध्ये अपलोड करा (ॲप व Firestore वर ० KB भार).</span>
+            </div>
+          </div>`
+        : '';
+
+      listEl.innerHTML = adminGhTipHtml + bps.map(bp => {
         const isGh = bp.sourceType === 'github';
-        const isPdf = bp.fileKind === 'pdf' || (isGh && /\.pdf$/i.test(bp.fileName || ''));
+        const media = resolveBlueprintMedia(bp);
+        const isPdf = media.isPdf;
         const srcBadge = isGh
-          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">📁 GitHub HD फाइल</span>'
+          ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">📁 स्वतंत्र HD फाइल (0 KB भार)</span>'
           : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">☁️ Google Drive HD</span>';
         const kindBadge = isPdf
           ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">📄 PDF</span>'
           : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">🖼️ Full HD इमेज</span>';
+        const thumbHtml = (!isPdf && media.imgUrl)
+          ? `<div data-bp-view="${escapeHtml(bp.id)}" class="cursor-zoom-in rounded-xl border border-slate-200 bg-white p-1.5 overflow-hidden group relative">
+              <img src="${escapeHtml(media.imgUrl)}" alt="${escapeHtml(bp.title)}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-44 object-contain transition duration-200 group-hover:scale-[1.02]" />
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/75 text-white text-[10px] font-bold">🔍 HD झूम करा</span>
+            </div>`
+          : '';
+        const dlBtnHtml = (isAdmin() && isGh && media.openUrl)
+          ? `<a href="${escapeHtml(media.openUrl)}" download="${escapeHtml(bp.fileName || 'blueprint.jpg')}" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold transition">⬇️ HD फाइल</a>`
+          : '';
         return `
           <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-4 flex flex-col justify-between gap-3 hover:border-teal-300 transition">
-            <div class="space-y-1.5">
+            <div class="space-y-2">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">${srcBadge}${kindBadge}</div>
                 <span class="text-[11px] text-slate-400">${escapeHtml(bp.addedDate || '')}</span>
               </div>
               <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(bp.title)}</h3>
-              ${bp.note ? `<p class="text-xs text-slate-600">${escapeHtml(bp.note)}</p>` : ''}
+              ${thumbHtml}
+              ${bp.note ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(bp.note)}</p>` : ''}
               ${isGh ? `<p class="text-[11px] font-mono text-slate-500">फाइल: ${escapeHtml(bp.fileName || '')}</p>` : ''}
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/80">
@@ -11773,7 +11868,8 @@
                 🔍 पूर्ण HD मध्ये पहा (Zoom)
               </button>
               ${isAdmin() ? `
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${dlBtnHtml}
                   <button type="button" data-bp-edit="${escapeHtml(bp.id)}" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">✏️ संपादित</button>
                   <button type="button" data-bp-del="${escapeHtml(bp.id)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">काढा</button>
                 </div>` : ''}
@@ -11831,7 +11927,7 @@
 
       function openBlueprintViewer(bpId) {
         if (!hasBlueprintAccess()) { showToast('ब्ल्यूप्रिंट पाहण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
-        const bp = (state.blueprints || []).find(x => String(x.id) === String(bpId));
+        const bp = getEffectiveBlueprints().find(x => String(x.id) === String(bpId));
         if (!bp) return;
         activeBpMedia = resolveBlueprintMedia(bp);
         document.getElementById('bpv-title').textContent = bp.title || 'ब्ल्यूप्रिंट (Full HD)';
@@ -11963,7 +12059,8 @@
           const note = document.getElementById('bp-note').value.trim();
           if (sourceType === 'gdrive' && !url) { showToast('कृपया Google Drive लिंक टाका.'); return; }
           if (sourceType === 'github' && !fileName) { showToast('कृपया GitHub वरील फाइलचे अचूक नाव टाका (उदा. blueprint.jpg).'); return; }
-          if (!Array.isArray(state.blueprints)) state.blueprints = [];
+          state.blueprints = [...getEffectiveBlueprints()];
+          state.blueprintsInitialized = true;
           const rec = {
             id: editId || ('bp_' + Date.now()),
             title,
@@ -12060,7 +12157,7 @@
           if (viewBtn) { openBlueprintViewer(viewBtn.dataset.bpView); return; }
           const editBtn = e.target.closest('[data-bp-edit]');
           if (editBtn && isAdmin()) {
-            const bp = (state.blueprints || []).find(x => String(x.id) === String(editBtn.dataset.bpEdit));
+            const bp = getEffectiveBlueprints().find(x => String(x.id) === String(editBtn.dataset.bpEdit));
             if (bp) openAddOrEditBlueprintModal(bp);
             return;
           }
@@ -12068,7 +12165,8 @@
           if (delBtn && isAdmin()) {
             const id = delBtn.dataset.bpDel;
             if (confirm('ही ब्ल्यूप्रिंट यादीतून काढायची का?')) {
-              state.blueprints = (state.blueprints || []).filter(x => String(x.id) !== String(id));
+              state.blueprints = getEffectiveBlueprints().filter(x => String(x.id) !== String(id));
+              state.blueprintsInitialized = true;
               saveState();
               renderBlueprints();
               showToast('ब्ल्यूप्रिंट काढली.');
