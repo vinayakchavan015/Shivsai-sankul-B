@@ -53,6 +53,8 @@
       }
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
 <body class="min-h-screen flex flex-col">
@@ -2400,9 +2402,10 @@
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 mt-4 no-print">
+      <div class="flex flex-wrap justify-end gap-2 mt-4 no-print">
         <button type="button" data-close="modal-receipt" class="close-modal-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">बंद करा</button>
-        <button id="btn-print-receipt" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">प्रिंट / PDF सेव्ह करा</button>
+        <button id="btn-print-receipt" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 hover:bg-slate-900 text-white">🖨️ प्रिंट</button>
+        <button id="btn-download-receipt-pdf" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-teal-700 hover:bg-teal-800 text-white">⬇️ PDF डाउनलोड करा</button>
       </div>
     </div>
   </div>
@@ -2843,6 +2846,7 @@
         </div>
         <div class="flex items-center gap-2 self-end sm:self-auto">
           <button id="btn-mcr-export-csv" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">📥 Excel / CSV</button>
+          <button id="btn-mcr-pdf" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">⬇️ PDF डाउनलोड</button>
           <button id="btn-mcr-print" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">🖨️ प्रिंट</button>
           <button data-close="modal-member-charges-register" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none px-1.5">&times;</button>
         </div>
@@ -3284,6 +3288,9 @@
           </button>
           <button id="btn-copy-monthly-report-wa" type="button" class="px-3 py-1.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold transition">
             📋 सारांश कॉपी
+          </button>
+          <button id="btn-print-monthly-report" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+            🖨️ प्रिंट
           </button>
           <button id="btn-download-monthly-report-pdf" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">
             ⬇️ PDF डाउनलोड
@@ -14020,50 +14027,429 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    // ================= UNIVERSAL BULLETPROOF PDF & PRINT ENGINE (ZERO-BLANK ACROSS ALL DEVICES) =================
+    function printHtmlInHiddenIframe(title, bodyHtml, extraCss, orientation) {
+      const iframe = document.createElement('iframe');
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      document.body.appendChild(iframe);
+      const doc = iframe.contentWindow.document;
+      const pageOri = orientation === 'landscape' ? 'A4 landscape' : 'A4 portrait';
+      const htmlDoc = '<!DOCTYPE html><' + 'html lang="mr"><' + 'head><meta charset="UTF-8" /><title>' + escapeHtml(title || 'Print') + '</title>' +
+        '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />' +
+        '<style>@page{size:' + pageOri + ';margin:8mm;}body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+        (extraCss || '') + '</style><' + '/head><' + 'body>' + bodyHtml + '<' + '/body><' + '/html>';
+      doc.open();
+      doc.write(htmlDoc);
+      doc.close();
+      setTimeout(() => {
+        try {
+          iframe.contentWindow.focus();
+          iframe.contentWindow.print();
+        } catch (err) {
+          showToast('प्रिंट सुरू करता आले नाही — कृपया "PDF डाउनलोड" बटनाचा वापर करा.');
+        }
+        setTimeout(() => { try { iframe.remove(); } catch {} }, 4000);
+      }, 450);
+    }
+
+    function sanitizeColorsForPdfStage(rootEl) {
+      try {
+        const cvs = document.createElement('canvas');
+        cvs.width = 1; cvs.height = 1;
+        const ctx = cvs.getContext('2d', { willReadFrequently: true });
+        const hasModernColor = (val) => !!val && /oklch|oklab|color-mix|\blab\(|\blch\(|\bcolor\(/i.test(val);
+        const toSafeRgba = (cssColor, fallback) => {
+          if (!cssColor || cssColor === 'transparent' || cssColor === 'rgba(0, 0, 0, 0)') return cssColor;
+          if (!hasModernColor(cssColor)) return cssColor;
+          try {
+            ctx.clearRect(0, 0, 1, 1);
+            ctx.fillStyle = fallback || '#0f172a';
+            ctx.fillStyle = cssColor;
+            ctx.fillRect(0, 0, 1, 1);
+            const px = ctx.getImageData(0, 0, 1, 1).data;
+            return `rgba(${px[0]}, ${px[1]}, ${px[2]}, ${(px[3] / 255).toFixed(3)})`;
+          } catch {
+            return fallback || '#0f172a';
+          }
+        };
+        const colorProps = ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'outlineColor', 'textDecorationColor', 'fill', 'stroke'];
+        const nodes = [rootEl, ...rootEl.querySelectorAll('*')];
+        nodes.forEach(el => {
+          if (!el || !el.style) return;
+          const cs = window.getComputedStyle(el);
+          colorProps.forEach(prop => {
+            const val = cs[prop];
+            if (!val) return;
+            if (hasModernColor(val)) {
+              el.style[prop] = toSafeRgba(val, prop === 'backgroundColor' ? '#ffffff' : '#0f172a');
+            } else if (prop === 'color' || prop === 'backgroundColor' || prop.startsWith('border')) {
+              el.style[prop] = val;
+            }
+          });
+          if (hasModernColor(cs.boxShadow)) el.style.boxShadow = 'none';
+          if (hasModernColor(cs.backgroundImage)) el.style.backgroundImage = 'none';
+        });
+      } catch {}
+    }
+
+    function isPdfCanvasBlank(canvas) {
+      try {
+        if (!canvas || canvas.width < 4 || canvas.height < 4) return true;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) return false;
+        const stepX = Math.max(1, Math.floor(canvas.width / 24));
+        const stepY = Math.max(1, Math.floor(canvas.height / 28));
+        for (let y = 0; y < canvas.height; y += stepY) {
+          for (let x = 0; x < canvas.width; x += stepX) {
+            const d = ctx.getImageData(x, y, 1, 1).data;
+            if (d[3] > 20 && (d[0] < 246 || d[1] < 246 || d[2] < 246)) return false;
+          }
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async function createBlankJsPdfDoc(orientation) {
+      const ori = orientation === 'landscape' ? 'landscape' : 'portrait';
+      const Ctor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+      if (typeof Ctor === 'function') {
+        return new Ctor({ unit: 'mm', format: 'a4', orientation: ori, compress: true });
+      }
+      const stub = document.createElement('div');
+      stub.style.cssText = 'position:absolute;left:0;top:0;width:8px;height:8px;background:#fff;';
+      document.body.appendChild(stub);
+      try {
+        const pdf = await html2pdf().set({
+          margin: 0,
+          html2canvas: { scale: 1, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: ori }
+        }).from(stub).toPdf().get('pdf');
+        while (pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages());
+        const pw = ori === 'landscape' ? 297 : 210;
+        const ph = ori === 'landscape' ? 210 : 297;
+        pdf.setPage(1);
+        pdf.setFillColor(255, 255, 255);
+        pdf.rect(0, 0, pw, ph, 'F');
+        return pdf;
+      } finally {
+        stub.remove();
+      }
+    }
+
+    async function captureNodeToCanvasSafe(targetEl, widthPx) {
+      const rect = targetEl.getBoundingClientRect();
+      const w = Math.max(200, Math.ceil(widthPx || targetEl.scrollWidth || rect.width || 794));
+      const h = Math.max(100, Math.ceil(Math.max(targetEl.scrollHeight, targetEl.offsetHeight, rect.height) + 8));
+      const safeScale = Math.max(1.1, Math.min(2, 6800 / h, 3600 / w));
+      targetEl.setAttribute('data-pdf-capture-target', '1');
+      const h2cOpts = {
+        scale: safeScale,
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: '#ffffff',
+        logging: false,
+        scrollX: 0,
+        scrollY: 0,
+        x: 0,
+        y: 0,
+        width: w,
+        height: h,
+        windowWidth: w + 40,
+        windowHeight: h + 40,
+        onclone: (clonedDoc) => {
+          try {
+            clonedDoc.documentElement.style.cssText = 'margin:0!important;padding:0!important;background:#ffffff!important;color:#0f172a!important;overflow:visible!important;';
+            clonedDoc.body.style.cssText = `margin:0!important;padding:0!important;background:#ffffff!important;color:#0f172a!important;overflow:visible!important;width:${w + 40}px!important;height:${h + 40}px!important;`;
+            const capTarget = clonedDoc.querySelector('[data-pdf-capture-target="1"]');
+            Array.from(clonedDoc.body.children).forEach(ch => {
+              const keep =
+                ch.id === 'pdf-reliable-stage' ||
+                (ch.classList && ch.classList.contains('html2pdf__overlay')) ||
+                (capTarget && (ch === capTarget || ch.contains(capTarget)));
+              if (!keep) ch.style.setProperty('display', 'none', 'important');
+            });
+            const st = clonedDoc.getElementById('pdf-reliable-stage');
+            if (st) {
+              st.style.setProperty('position', 'relative', 'important');
+              st.style.setProperty('left', '0px', 'important');
+              st.style.setProperty('top', '0px', 'important');
+              st.style.setProperty('transform', 'none', 'important');
+              st.style.setProperty('opacity', '1', 'important');
+              st.style.setProperty('visibility', 'visible', 'important');
+              st.style.setProperty('display', 'block', 'important');
+            }
+            clonedDoc.querySelectorAll('style').forEach(stEl => {
+              let txt = stEl.textContent || '';
+              if (/oklch|oklab|color-mix|\blab\(|\blch\(/i.test(txt)) {
+                for (let k = 0; k < 3; k++) {
+                  txt = txt.replace(/(?:oklch|oklab|color-mix|\blab|\blch)\([^()]*\)/gi, '#334155');
+                }
+                stEl.textContent = txt;
+              }
+            });
+          } catch {}
+        }
+      };
+
+      const runCapture = async (opts) => {
+        if (typeof window.html2canvas === 'function') {
+          return await window.html2canvas(targetEl, opts);
+        }
+        return await html2pdf().set({
+          margin: 0,
+          html2canvas: opts,
+          jsPDF: { unit: 'px', format: [w, h], orientation: w > h ? 'landscape' : 'portrait' }
+        }).from(targetEl).toCanvas().get('canvas');
+      };
+
+      try {
+        let canvas = await runCapture(h2cOpts);
+        if (isPdfCanvasBlank(canvas)) {
+          canvas = await runCapture({ ...h2cOpts, scale: Math.min(1.4, safeScale), foreignObjectRendering: false });
+        }
+        return canvas;
+      } finally {
+        targetEl.removeAttribute('data-pdf-capture-target');
+      }
+    }
+
+    async function exportReliablePdf(opts) {
+      if (typeof html2pdf === 'undefined' && typeof window.html2canvas === 'undefined') {
+        if (typeof opts.fallbackPrint === 'function') opts.fallbackPrint();
+        return false;
+      }
+      const widthPx = opts.widthPx || 794;
+      const orientation = opts.orientation === 'landscape' ? 'landscape' : 'portrait';
+      const marginMm = typeof opts.marginMm === 'number' ? opts.marginMm : 8;
+      const mode = opts.mode || 'multipage';
+      const filename = opts.filename || 'Shivsai_Document.pdf';
+      const prevX = window.scrollX || 0;
+      const prevY = window.scrollY || 0;
+
+      const curtain = document.createElement('div');
+      curtain.setAttribute('data-html2canvas-ignore', 'true');
+      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+      curtain.innerHTML = '<div style="background:#ffffff;color:#0f172a;padding:18px 26px;border-radius:16px;font-family:Noto Sans Devanagari,sans-serif;font-weight:700;font-size:14px;box-shadow:0 20px 45px rgba(0,0,0,0.35);text-align:center;">📄 पूर्ण PDF तयार होत आहे...<div style="font-size:11px;font-weight:500;color:#475569;margin-top:4px;">कृपया १–२ सेकंद थांबा</div></div>';
+
+      const stage = document.createElement('div');
+      stage.id = 'pdf-reliable-stage';
+      stage.style.cssText = `position:absolute;left:0;top:0;width:${widthPx}px;min-height:100px;background:#ffffff;color:#0f172a;z-index:99998;overflow:visible;margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;`;
+
+      if (opts.element) {
+        const clone = opts.element.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.style.width = widthPx + 'px';
+        clone.style.maxWidth = widthPx + 'px';
+        clone.style.margin = '0';
+        clone.style.boxSizing = 'border-box';
+        clone.style.background = '#ffffff';
+        clone.style.color = '#0f172a';
+        clone.style.boxShadow = 'none';
+        clone.style.overflow = 'visible';
+        clone.style.height = 'auto';
+        clone.style.maxHeight = 'none';
+        if (opts.clonePadding) clone.style.padding = opts.clonePadding;
+        stage.appendChild(clone);
+      } else if (opts.html) {
+        stage.innerHTML = opts.html;
+      }
+
+      if (opts.expandScrollable) {
+        stage.querySelectorAll('*').forEach(el => {
+          const cls = String(el.className || '');
+          if (/max-h-|overflow-y-auto|overflow-x-auto|overflow-auto|overflow-hidden/.test(cls)) {
+            el.style.maxHeight = 'none';
+            el.style.height = 'auto';
+            el.style.overflow = 'visible';
+          }
+        });
+      }
+      if (typeof opts.prepareStage === 'function') {
+        opts.prepareStage(stage);
+      }
+
+      document.body.appendChild(stage);
+      document.body.appendChild(curtain);
+      window.scrollTo(0, 0);
+
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        sanitizeColorsForPdfStage(stage);
+        await new Promise(r => requestAnimationFrame(r));
+
+        const pdf = await createBlankJsPdfDoc(orientation);
+        const pageW = orientation === 'landscape' ? 297 : 210;
+        const pageH = orientation === 'landscape' ? 210 : 297;
+
+        if (mode === 'per-element' && opts.pageSelector) {
+          const pages = Array.from(stage.querySelectorAll(opts.pageSelector));
+          const list = pages.length ? pages : [stage.firstElementChild || stage];
+          for (let i = 0; i < list.length; i++) {
+            if (pages.length > 1) {
+              pages.forEach((p, j) => { p.style.display = j === i ? 'block' : 'none'; });
+              await new Promise(r => requestAnimationFrame(r));
+            }
+            const pgEl = list[i];
+            const canvas = await captureNodeToCanvasSafe(pgEl, widthPx);
+            if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF page captured');
+            if (i > 0) pdf.addPage('a4', orientation);
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(0, 0, pageW, pageH, 'F');
+            const maxW = pageW - marginMm * 2;
+            const maxH = pageH - marginMm * 2;
+            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+            const dw = canvas.width * ratio;
+            const dh = canvas.height * ratio;
+            const dx = (pageW - dw) / 2;
+            const dy = marginMm;
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', dx, dy, dw, dh);
+          }
+        } else if (mode === 'fit-single') {
+          const target = stage.firstElementChild || stage;
+          const canvas = await captureNodeToCanvasSafe(target, widthPx);
+          if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF canvas captured');
+          pdf.setFillColor(255, 255, 255);
+          pdf.rect(0, 0, pageW, pageH, 'F');
+          const maxW = pageW - marginMm * 2;
+          const maxH = pageH - marginMm * 2;
+          const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
+          const dw = canvas.width * ratio;
+          const dh = canvas.height * ratio;
+          const dx = (pageW - dw) / 2;
+          const dy = marginMm;
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.97), 'JPEG', dx, dy, dw, dh);
+        } else {
+          const target = stage.firstElementChild || stage;
+          const fullCanvas = await captureNodeToCanvasSafe(target, widthPx);
+          if (isPdfCanvasBlank(fullCanvas)) throw new Error('Blank multi-page PDF canvas');
+          const usableW = pageW - marginMm * 2;
+          const usableH = pageH - marginMm * 2 - 5;
+          const pxPerMm = fullCanvas.width / usableW;
+          const sliceMaxPx = Math.floor(usableH * pxPerMm);
+          const totalSlices = [];
+          let sy = 0;
+          while (sy < fullCanvas.height) {
+            const sh = Math.min(sliceMaxPx, fullCanvas.height - sy);
+            if (sh < 14 && totalSlices.length > 0) break;
+            const sliceCvs = document.createElement('canvas');
+            sliceCvs.width = fullCanvas.width;
+            sliceCvs.height = sh;
+            const sctx = sliceCvs.getContext('2d');
+            sctx.fillStyle = '#ffffff';
+            sctx.fillRect(0, 0, sliceCvs.width, sliceCvs.height);
+            sctx.drawImage(fullCanvas, 0, sy, fullCanvas.width, sh, 0, 0, fullCanvas.width, sh);
+            if (!isPdfCanvasBlank(sliceCvs) || totalSlices.length === 0) {
+              totalSlices.push({ canvas: sliceCvs, hMm: sh / pxPerMm });
+            }
+            sy += sh;
+          }
+          totalSlices.forEach((sl, idx) => {
+            if (idx > 0) pdf.addPage('a4', orientation);
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(0, 0, pageW, pageH, 'F');
+            pdf.addImage(sl.canvas.toDataURL('image/jpeg', 0.96), 'JPEG', marginMm, marginMm, usableW, sl.hMm);
+            if (totalSlices.length > 1) {
+              pdf.setFontSize(8.5);
+              pdf.setTextColor(100, 116, 139);
+              pdf.text(`Page ${idx + 1} / ${totalSlices.length}`, pageW - marginMm, pageH - 4, { align: 'right' });
+            }
+          });
+        }
+
+        pdf.save(filename);
+        showToast(`✅ ${filename} पूर्णपणे डाउनलोड झाले!`);
+        if (typeof opts.onSuccess === 'function') opts.onSuccess();
+        return true;
+      } catch (err) {
+        showToast('PDF डाउनलोडमध्ये अडचण आली — कृपया "🖨️ प्रिंट" बटनाचा वापर करा.');
+        return false;
+      } finally {
+        stage.remove();
+        curtain.remove();
+        window.scrollTo(prevX, prevY);
+      }
+    }
+
+    async function captureReliablePng(opts) {
+      const widthPx = opts.widthPx || 1000;
+      const filename = opts.filename || 'Shivsai_Image.png';
+      const prevX = window.scrollX || 0;
+      const prevY = window.scrollY || 0;
+      const curtain = document.createElement('div');
+      curtain.setAttribute('data-html2canvas-ignore', 'true');
+      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;';
+      curtain.innerHTML = '<div style="background:#fff;color:#0f172a;padding:16px 24px;border-radius:14px;font-weight:700;font-size:14px;">🖼️ HD इमेज तयार होत आहे...</div>';
+      const stage = document.createElement('div');
+      stage.id = 'pdf-reliable-stage';
+      stage.style.cssText = `position:absolute;left:0;top:0;width:${widthPx}px;background:#ffffff;color:#0f172a;z-index:99998;overflow:visible;`;
+      stage.innerHTML = opts.html || '';
+      document.body.appendChild(stage);
+      document.body.appendChild(curtain);
+      window.scrollTo(0, 0);
+      try {
+        if (document.fonts && document.fonts.ready) await document.fonts.ready;
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        sanitizeColorsForPdfStage(stage);
+        const canvas = await captureNodeToCanvasSafe(stage.firstElementChild || stage, widthPx);
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast(`✅ ${filename} डाउनलोड झाले!`);
+      } catch {
+        showToast('इमेज तयार करता आली नाही.');
+      } finally {
+        stage.remove();
+        curtain.remove();
+        window.scrollTo(prevX, prevY);
+      }
+    }
+
     function printNominationForm() {
       if (!nomCurrentData) nomCurrentData = resolveNomData(false);
-      const w = window.open('', '_blank', 'width=920,height=980');
-      if (!w) { showToast('प्रिंट विंडो ब्लॉक झाली आहे — कृपया पॉप-अप परवानगी द्या.'); return; }
       const titleLang = nomLang === 'mr' ? 'Marathi' : 'English';
       const htmlContent = buildNominationFormHTML(nomCurrentData, nomLang, nomMode === 'blank');
-      w.document.write(`<!DOCTYPE html>${'<ht'+'ml'} lang="${nomLang === 'mr' ? 'mr' : 'en'}">${'<he'+'ad>'}<meta charset="utf-8"><title>Form No. 14 - Nomination Form (${titleLang})</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:6mm}body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.nf-doc{width:100%!important;margin:0 auto}.nf-page{width:100%!important;min-height:auto!important;border:none!important;box-shadow:none!important;margin:0!important;padding:18px 26px!important}.nf-page-break{page-break-after:always;break-after:page}</style>${'</he'+'ad>'}${'<bo'+'dy>'}${htmlContent}${'<scr'+'ipt>'}window.onload=function(){setTimeout(function(){window.print();},450);}${'</scr'+'ipt>'}${'</bo'+'dy>'}${'</ht'+'ml>'}`);
-      w.document.close();
+      printHtmlInHiddenIframe(
+        `Form No. 14 - Nomination Form (${titleLang})`,
+        htmlContent,
+        '.nf-doc{width:100%!important;margin:0 auto}.nf-page{width:100%!important;min-height:auto!important;border:none!important;box-shadow:none!important;margin:0!important;padding:18px 26px!important}.nf-page-break{page-break-after:always;break-after:page}',
+        'portrait'
+      );
     }
 
     function downloadNominationPDF() {
       if (!nomCurrentData) nomCurrentData = resolveNomData(false);
-      if (typeof html2pdf === 'undefined') { printNominationForm(); return; }
       const langTag = nomLang === 'mr' ? 'Marathi' : 'English';
       const flatTag = nomMode === 'blank' ? 'Blank' : (nomMode === 'sample' ? 'Sample_105' : ('Flat_' + String(nomSelectedFlat || 'Member').replace(/[^a-zA-Z0-9]/g, '')));
       const filename = `Nomination_Form_14_${flatTag}_${langTag}.pdf`;
-
-      const host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;';
-      host.innerHTML = buildNominationFormHTML(nomCurrentData, nomLang, nomMode === 'blank');
-      // Remove preview borders/shadows/margins for clean PDF pages
-      host.querySelectorAll('.nf-page').forEach((pg, idx) => {
-        pg.style.border = 'none';
-        pg.style.boxShadow = 'none';
-        pg.style.marginBottom = '0';
-        pg.style.minHeight = '1065px';
-        pg.style.padding = '30px 40px 26px';
-        if (idx === 0) {
-          pg.style.pageBreakAfter = 'always';
-          pg.style.breakAfter = 'page';
-        }
-      });
-      document.body.appendChild(host);
-      showToast(`${filename} तयार होत आहे...`);
-      html2pdf().set({
-        margin: 4,
+      exportReliablePdf({
+        mode: 'per-element',
+        pageSelector: '.nf-page',
+        orientation: 'portrait',
+        widthPx: 794,
+        marginMm: 5,
         filename,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-        pagebreak: { mode: ['css', 'legacy'] }
-      }).from(host.firstElementChild).save()
-        .then(() => host.remove())
-        .catch(() => { host.remove(); showToast('PDF तयार करता आला नाही — "प्रिंट करा" वापरा.'); });
+        html: buildNominationFormHTML(nomCurrentData, nomLang, nomMode === 'blank'),
+        prepareStage: (st) => {
+          st.querySelectorAll('.nf-page').forEach(pg => {
+            pg.style.border = 'none';
+            pg.style.boxShadow = 'none';
+            pg.style.margin = '0';
+            pg.style.width = '794px';
+            pg.style.minHeight = '1065px';
+            pg.style.padding = '28px 38px 24px';
+            pg.style.background = '#ffffff';
+          });
+        },
+        fallbackPrint: printNominationForm
+      });
     }
 
     // ================= SOCIETY NOC FORMAT (ADMIN PERMISSION GATED — LIKE NOMINATION FORM) =================
@@ -14660,34 +15046,32 @@
     function downloadNocPDF() {
       if (!hasNocAccess()) { showToast('NOC PDF डाउनलोड करण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
       if (!nocCurrentData) nocCurrentData = resolveNocData();
-      if (typeof html2pdf === 'undefined') { printNocForm(); return; }
       const langTag = nocLang === 'mr' ? 'Marathi' : 'English';
       const flatTag = nocMode === 'blank' ? 'Blank' : ('Flat_' + String(nocCurrentData.flatNo || nocSelectedFlat || 'Member').replace(/[^a-zA-Z0-9]/g, ''));
       const filename = `Shivsai_Sankul_B_Wing_NOC_${flatTag}_${langTag}.pdf`;
-
-      const host = document.createElement('div');
-      host.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#fff;';
-      host.innerHTML = buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank');
-      const pg = host.querySelector('.noc-page');
-      if (pg) {
-        pg.style.border = 'none';
-        pg.style.boxShadow = 'none';
-        pg.style.minHeight = '1105px';
-      }
-      document.body.appendChild(host);
-      showToast(`${filename} तयार होत आहे...`);
-      html2pdf().set({
-        margin: 0,
+      exportReliablePdf({
+        mode: 'fit-single',
+        orientation: 'portrait',
+        widthPx: 794,
+        marginMm: 4,
         filename,
-        image: { type: 'jpeg', quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-      }).from(host.firstElementChild).save()
-        .then(() => {
-          host.remove();
+        html: buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank'),
+        prepareStage: (st) => {
+          const pg = st.querySelector('.noc-page');
+          if (pg) {
+            pg.style.border = 'none';
+            pg.style.boxShadow = 'none';
+            pg.style.margin = '0';
+            pg.style.width = '794px';
+            pg.style.minHeight = '1090px';
+            pg.style.background = '#ffffff';
+          }
+        },
+        onSuccess: () => {
           if (isAdmin()) recordAuditEvent('NOC प्रमाणपत्र PDF', `${flatTag} (${langTag})`);
-        })
-        .catch(() => { host.remove(); showToast('PDF तयार करता आला नाही — "प्रिंट करा" वापरा.'); });
+        },
+        fallbackPrint: printNocForm
+      });
     }
 
     (function initNocModule() {
@@ -16969,39 +17353,41 @@
         const hist = Array.isArray(wt.history) ? wt.history : [];
         const rowsHtml = hist.length ? hist.map(h => `
           <tr>
-            <td>${escapeHtml(h.year || '—')}</td>
-            <td>${escapeHtml(h.paidDate || '—')}</td>
-            <td style="text-align:right">${h.amount ? formatINR(h.amount) : '—'}</td>
-            <td>${escapeHtml(h.note || '—')}</td>
-          </tr>`).join('') : '<tr><td colspan="4" style="text-align:center;color:#64748b;">अद्याप वार्षिक भरणा नोंद नाही.</td></tr>';
-        const w = window.open('', '_blank', 'width=850,height=650');
-        if (!w) { window.print(); return; }
-        w.document.write(`<!DOCTYPE html>${'<ht'+'ml'} lang="mr">${'<he'+'ad>'}<meta charset="UTF-8"><title>पाणीपट्टी डेटा रेकॉर्ड</title>
-          <style>
-            body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;font-size:13px;}
-            h1{text-align:center;margin:0;font-size:16px;text-transform:uppercase;}
-            p.sub{text-align:center;margin:4px 0 16px;font-size:12px;color:#334155;}
-            .box{border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-bottom:16px;background:#f8fafc;}
-            table{width:100%;border-collapse:collapse;}
-            th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;}
-            th{background:#f1f5f9;}
-            .sig{margin-top:40px;text-align:right;font-weight:bold;}
-          </style>${'</he'+'ad>'}${'<bo'+'dy>'}
-          <h1>SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
-          <p class="sub">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | VVCMC पाणीपट्टी बिल व भरणा नोंदवही</p>
-          <div class="box">
-            <div><strong>सोसायटीचे नाव (बिलावरील):</strong> ${escapeHtml(wt.societyName || 'शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.')}</div>
-            <div style="margin-top:4px;"><strong>मागणी क्रमांक / जोडणी क्र.:</strong> ${escapeHtml(wt.billNo || 'नोंद नाही')} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>झोन क्रमांक:</strong> ${escapeHtml(wt.zoneNo || 'नोंद नाही')}</div>
-          </div>
-          <table>
-            <thead><tr><th>आर्थिक वर्ष</th><th>भरल्याची दिनांक</th><th style="text-align:right">भरलेली रक्कम</th><th>पावती क्र. / शेरा</th></tr></thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
-          <div class="sig">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
-${'</bo'+'dy>'}${'</ht'+'ml>'}`);
-        w.document.close();
-        w.focus();
-        setTimeout(() => w.print(), 250);
+            <td style="border:1px solid #cbd5e1;padding:7px 10px;">${escapeHtml(h.year || '—')}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px 10px;">${escapeHtml(h.paidDate || '—')}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px 10px;text-align:right;font-weight:700;">${h.amount ? formatINR(h.amount) : '—'}</td>
+            <td style="border:1px solid #cbd5e1;padding:7px 10px;">${escapeHtml(h.note || '—')}</td>
+          </tr>`).join('') : '<tr><td colspan="4" style="border:1px solid #cbd5e1;padding:12px;text-align:center;color:#64748b;">अद्याप वार्षिक भरणा नोंद नाही.</td></tr>';
+        const bodyHtml = `
+          <div style="padding:22px 26px;background:#ffffff;color:#0f172a;font-size:13px;line-height:1.5;">
+            <h1 style="text-align:center;margin:0;font-size:17px;font-weight:800;text-transform:uppercase;color:#0f172a;">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
+            <p style="text-align:center;margin:4px 0 16px;font-size:12px;color:#334155;">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | VVCMC पाणीपट्टी बिल व भरणा नोंदवही</p>
+            <div style="border:1px solid #cbd5e1;padding:12px;border-radius:8px;margin-bottom:16px;background:#f8fafc;">
+              <div><strong>सोसायटीचे नाव (बिलावरील):</strong> ${escapeHtml(wt.societyName || 'शिवसाई संकुल बी विंग को-ऑप. हौ. सोसायटी लि.')}</div>
+              <div style="margin-top:4px;"><strong>मागणी क्रमांक / जोडणी क्र.:</strong> ${escapeHtml(wt.billNo || 'नोंद नाही')} &nbsp;&nbsp;|&nbsp;&nbsp; <strong>झोन क्रमांक:</strong> ${escapeHtml(wt.zoneNo || 'नोंद नाही')}</div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">आर्थिक वर्ष</th>
+                  <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">भरल्याची दिनांक</th>
+                  <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:right;">भरलेली रक्कम</th>
+                  <th style="border:1px solid #cbd5e1;padding:8px 10px;text-align:left;">पावती क्र. / शेरा</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div style="margin-top:44px;text-align:right;font-weight:700;">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
+          </div>`;
+        exportReliablePdf({
+          mode: 'multipage',
+          orientation: 'portrait',
+          widthPx: 800,
+          marginMm: 8,
+          filename: 'Shivsai_Water_Tax_Record.pdf',
+          html: bodyHtml,
+          fallbackPrint: () => printHtmlInHiddenIframe('पाणीपट्टी डेटा रेकॉर्ड', bodyHtml, '', 'portrait')
+        });
       });
 
       document.getElementById('disp-water-history').addEventListener('click', (e) => {
@@ -17083,60 +17469,66 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
           if (isCr) { totCr += amt; running += amt; if (isCash) crCash += amt; else crBank += amt; }
           else { totDr += amt; running -= amt; if (isCash) drCash += amt; else drBank += amt; }
           return `<tr>
-            <td>${escapeHtml(t.date || '—')}</td>
-            <td>${escapeHtml(t.desc || '')}</td>
-            <td>${escapeHtml(t.category || '')}</td>
-            <td>${escapeHtml(t.mode || 'ऑनलाइन')}</td>
-            <td style="text-align:right;color:#047857;">${isCr ? formatINR(amt) : '—'}</td>
-            <td style="text-align:right;color:#be123c;">${!isCr ? formatINR(amt) : '—'}</td>
-            <td style="text-align:right;font-weight:bold;">${formatINR(running)}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;white-space:nowrap;">${escapeHtml(t.date || '—')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;">${escapeHtml(t.desc || '')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;">${escapeHtml(t.category || '')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;">${escapeHtml(t.mode || 'ऑनलाइन')}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;color:#047857;font-weight:600;">${isCr ? formatINR(amt) : '—'}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;color:#be123c;font-weight:600;">${!isCr ? formatINR(amt) : '—'}</td>
+            <td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;font-weight:700;">${formatINR(running)}</td>
           </tr>`;
-        }).join('') || '<tr><td colspan="7" style="text-align:center;padding:16px;color:#64748b;">या महिन्यात व्यवहार नाहीत.</td></tr>';
+        }).join('') || '<tr><td colspan="7" style="border:1px solid #cbd5e1;text-align:center;padding:16px;color:#64748b;">या महिन्यात व्यवहार नाहीत.</td></tr>';
 
         let adjRowHtml = '';
         const adjCash = F.monthExpCash - drCash, adjBank = F.monthExpBank - drBank;
         if (F.overridden && (Math.abs(adjCash) > 0.004 || Math.abs(adjBank) > 0.004)) {
           const adj = adjCash + adjBank;
           drCash += adjCash; drBank += adjBank; totDr += adj; running -= adj;
-          adjRowHtml = `<tr><td>—</td><td>मॅन्युअल खर्च समायोजन (Manual adjustment)</td><td>समायोजन</td><td>कॅश/बँक</td><td style="text-align:right">—</td><td style="text-align:right;color:#be123c;">${formatINR(adj)}</td><td style="text-align:right;font-weight:bold;">${formatINR(running)}</td></tr>`;
+          adjRowHtml = `<tr><td style="border:1px solid #cbd5e1;padding:6px 8px;">—</td><td style="border:1px solid #cbd5e1;padding:6px 8px;">मॅन्युअल खर्च समायोजन (Manual adjustment)</td><td style="border:1px solid #cbd5e1;padding:6px 8px;">समायोजन</td><td style="border:1px solid #cbd5e1;padding:6px 8px;">कॅश/बँक</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">—</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;color:#be123c;">${formatINR(adj)}</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;font-weight:700;">${formatINR(running)}</td></tr>`;
         }
 
-        const w = window.open('', '_blank', 'width=960,height=720');
-        if (!w) { window.print(); return; }
-        w.document.write(`<!DOCTYPE html>${'<ht'+'ml'} lang="mr">${'<he'+'ad>'}<meta charset="UTF-8"><title>Monthly Ledger - ${monthLabel}</title>
-          <style>
-            body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;font-size:12px;}
-            h1{text-align:center;margin:0;font-size:16px;text-transform:uppercase;}
-            p.sub{text-align:center;margin:4px 0 14px;font-size:12px;color:#334155;}
-            .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
-            .card{border:1px solid #cbd5e1;padding:8px 10px;border-radius:6px;}
-            table{width:100%;border-collapse:collapse;}
-            th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;}
-            th{background:#f1f5f9;}
-            .sig{margin-top:40px;text-align:right;font-weight:bold;}
-          </style>${'</he'+'ad>'}${'<bo'+'dy>'}
-          <h1>SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
-          <p class="sub">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | मासिक लेजर (Monthly Ledger) — ${escapeHtml(monthLabel)}</p>
-          <div class="cards">
-            <div class="card"><div>मागील शिल्लक (Opening)</div><strong>${formatINR(opening)}</strong><div style="font-size:10px;color:#475569;">कॅश: ${formatINR(openingCash)} | बँक: ${formatINR(openingBank)}</div></div>
-            <div class="card"><div>एकूण जमा (Credit)</div><strong>${formatINR(totCr)}</strong><div style="font-size:10px;color:#475569;">कॅश: ${formatINR(crCash)} | बँक: ${formatINR(crBank)}</div></div>
-            <div class="card"><div>एकूण खर्च (Debit)</div><strong>${formatINR(totDr)}</strong><div style="font-size:10px;color:#475569;">कॅश: ${formatINR(drCash)} | बँक: ${formatINR(drBank)}</div></div>
-            <div class="card"><div>आजची / अखेरची शिल्लक</div><strong>${formatINR(running)}</strong><div style="font-size:10px;color:#475569;">कॅश: ${formatINR(openingCash + crCash - drCash)} | बँक: ${formatINR(openingBank + crBank - drBank)}</div></div>
-          </div>
-          <table>
-            <thead><tr><th>दिनांक</th><th>तपशील</th><th>श्रेणी</th><th>माध्यम</th><th style="text-align:right">जमा (Credit)</th><th style="text-align:right">खर्च (Debit)</th><th style="text-align:right">शिल्लक (Balance)</th></tr></thead>
-            <tbody>
-              <tr style="background:#f8fafc;font-weight:bold;"><td colspan="6">मागील शिल्लक पुढे आणली (Opening Balance B/F)</td><td style="text-align:right">${formatINR(opening)}</td></tr>
-              ${rowsHtml}
-              ${adjRowHtml}
-              <tr style="background:#f1f5f9;font-weight:bold;"><td colspan="4">एकूण व अखेरची शिल्लक (Closing Balance C/F)</td><td style="text-align:right">${formatINR(totCr)}</td><td style="text-align:right">${formatINR(totDr)}</td><td style="text-align:right">${formatINR(running)}</td></tr>
-            </tbody>
-          </table>
-          <div class="sig">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
-          ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
-        w.document.close();
-        w.focus();
-        setTimeout(() => w.print(), 250);
+        const ledgerHtml = `
+          <div style="padding:20px 24px;background:#ffffff;color:#0f172a;font-size:11.5px;line-height:1.45;">
+            <h1 style="text-align:center;margin:0;font-size:16px;font-weight:800;text-transform:uppercase;color:#0f172a;">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
+            <p style="text-align:center;margin:4px 0 14px;font-size:12px;color:#334155;">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | मासिक लेजर (Monthly Ledger) — ${escapeHtml(monthLabel)}</p>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;">
+              <div style="border:1px solid #cbd5e1;padding:8px 10px;border-radius:6px;background:#f8fafc;"><div style="font-size:10.5px;color:#475569;">मागील शिल्लक (Opening)</div><strong style="font-size:13px;">${formatINR(opening)}</strong><div style="font-size:10px;color:#475569;">कॅश: ${formatINR(openingCash)} | बँक: ${formatINR(openingBank)}</div></div>
+              <div style="border:1px solid #a7f3d0;padding:8px 10px;border-radius:6px;background:#ecfdf5;"><div style="font-size:10.5px;color:#065f46;">एकूण जमा (Credit)</div><strong style="font-size:13px;color:#047857;">${formatINR(totCr)}</strong><div style="font-size:10px;color:#047857;">कॅश: ${formatINR(crCash)} | बँक: ${formatINR(crBank)}</div></div>
+              <div style="border:1px solid #fecdd3;padding:8px 10px;border-radius:6px;background:#fff1f2;"><div style="font-size:10.5px;color:#9f1239;">एकूण खर्च (Debit)</div><strong style="font-size:13px;color:#be123c;">${formatINR(totDr)}</strong><div style="font-size:10px;color:#be123c;">कॅश: ${formatINR(drCash)} | बँक: ${formatINR(drBank)}</div></div>
+              <div style="border:1px solid #c7d2fe;padding:8px 10px;border-radius:6px;background:#eef2ff;"><div style="font-size:10.5px;color:#3730a3;">आजची / अखेरची शिल्लक</div><strong style="font-size:13px;color:#312e81;">${formatINR(running)}</strong><div style="font-size:10px;color:#3730a3;">कॅश: ${formatINR(openingCash + crCash - drCash)} | बँक: ${formatINR(openingBank + crBank - drBank)}</div></div>
+            </div>
+            <table style="width:100%;border-collapse:collapse;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">दिनांक</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">तपशील</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">श्रेणी</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:left;">माध्यम</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">जमा (Credit)</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">खर्च (Debit)</th>
+                  <th style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">शिल्लक (Balance)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background:#f8fafc;font-weight:700;"><td colspan="6" style="border:1px solid #cbd5e1;padding:6px 8px;">मागील शिल्लक पुढे आणली (Opening Balance B/F)</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatINR(opening)}</td></tr>
+                ${rowsHtml}
+                ${adjRowHtml}
+                <tr style="background:#f1f5f9;font-weight:700;"><td colspan="4" style="border:1px solid #cbd5e1;padding:6px 8px;">एकूण व अखेरची शिल्लक (Closing Balance C/F)</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;color:#047857;">${formatINR(totCr)}</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;color:#be123c;">${formatINR(totDr)}</td><td style="border:1px solid #cbd5e1;padding:6px 8px;text-align:right;">${formatINR(running)}</td></tr>
+              </tbody>
+            </table>
+            <div style="margin-top:36px;text-align:right;font-weight:700;">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
+          </div>`;
+
+        const tag = String(selYM || 'all').replace(/[^a-zA-Z0-9_-]/g, '');
+        exportReliablePdf({
+          mode: 'multipage',
+          orientation: 'portrait',
+          widthPx: 840,
+          marginMm: 8,
+          filename: `Shivsai_Monthly_Ledger_${tag}.pdf`,
+          html: ledgerHtml,
+          fallbackPrint: () => printHtmlInHiddenIframe(`Monthly Ledger - ${monthLabel}`, ledgerHtml, '', 'portrait')
+        });
       });
 
       // A month-total entry (e.g. "... मासिक देखभाल संकलन (Google Sheet)") that duplicates the per-flat entries of the same month
@@ -17336,39 +17728,40 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         const fy = document.getElementById('pnl-fy-select').value;
         const area = document.getElementById('pnl-print-area');
         if (!area) return;
-        const w = window.open('', '_blank', 'width=900,height=700');
-        if (!w) { window.print(); return; }
-        w.document.write(`<!DOCTYPE html>${'<ht'+'ml'} lang="mr">${'<he'+'ad>'}<meta charset="UTF-8"><title>P&L Account ${fy}</title>
-          <style>
-            body{font-family:Arial,sans-serif;padding:24px;color:#0f172a;}
-            h1{text-align:center;margin:0;font-size:16px;text-transform:uppercase;}
-            p.sub{text-align:center;margin:4px 0 16px;font-size:12px;color:#334155;}
-            .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
-            table{width:100%;border-collapse:collapse;font-size:13px;}
-            th,td{border:1px solid #cbd5e1;padding:8px 10px;}
-            .hdr{background:#f1f5f9;font-weight:bold;}
-            .net{margin-top:16px;padding:12px;border:1px solid #0f766e;font-weight:bold;display:flex;justify-content:space-between;}
-            .sig{margin-top:44px;text-align:right;font-size:12px;font-weight:bold;}
-            .no-print{display:none!important;}
-          </style>${'</he'+'ad>'}${'<bo'+'dy>'}
-          <h1>SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
-          <p class="sub">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | Annual Income &amp; Expenditure (P&amp;L) Account — FY ${fy}</p>
-          <div class="grid">
-            <div><table>
-              <tr class="hdr"><td>Expenditure (खर्च)</td><td style="text-align:right">कॅश</td><td style="text-align:right">बँक</td><td style="text-align:right">${document.getElementById('pnl-total-exp').textContent}</td></tr>
-              ${document.getElementById('pnl-exp-body').innerHTML}
-            </table><p style="font-size:12px;font-weight:bold;margin-top:6px;">${document.getElementById('pnl-exp-split').innerText}</p></div>
-            <div><table>
-              <tr class="hdr"><td>Income (उत्पन्न)</td><td style="text-align:right">कॅश</td><td style="text-align:right">बँक</td><td style="text-align:right">${document.getElementById('pnl-total-inc').textContent}</td></tr>
-              ${document.getElementById('pnl-inc-body').innerHTML}
-            </table><p style="font-size:12px;font-weight:bold;margin-top:6px;">${document.getElementById('pnl-inc-split').innerText}</p></div>
-          </div>
-          <div class="net">${document.getElementById('pnl-net-banner').innerHTML}</div>
-          <div class="sig">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
-          ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
-        w.document.close();
-        w.focus();
-        setTimeout(() => w.print(), 250);
+        const pnlHtml = `
+          <div style="padding:20px 24px;background:#ffffff;color:#0f172a;font-size:12px;line-height:1.45;">
+            <style>.pnl-pdf-tbl{width:100%;border-collapse:collapse;font-size:11.5px;}.pnl-pdf-tbl th,.pnl-pdf-tbl td{border:1px solid #cbd5e1;padding:6px 8px;}</style>
+            <h1 style="text-align:center;margin:0;font-size:16px;font-weight:800;text-transform:uppercase;color:#0f172a;">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h1>
+            <p style="text-align:center;margin:4px 0 16px;font-size:12px;color:#334155;">Regd. No. TNA/VSI/HSG/(TC)/26019/2014 | Annual Income &amp; Expenditure (P&amp;L) Account — FY ${escapeHtml(fy)}</p>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div>
+                <table class="pnl-pdf-tbl">
+                  <tr style="background:#fff1f2;font-weight:700;"><td>Expenditure (खर्च)</td><td style="text-align:right">कॅश</td><td style="text-align:right">बँक</td><td style="text-align:right">${document.getElementById('pnl-total-exp').textContent}</td></tr>
+                  ${document.getElementById('pnl-exp-body').innerHTML}
+                </table>
+                <p style="font-size:11px;font-weight:700;margin-top:6px;color:#9f1239;">${escapeHtml(document.getElementById('pnl-exp-split').innerText)}</p>
+              </div>
+              <div>
+                <table class="pnl-pdf-tbl">
+                  <tr style="background:#ecfdf5;font-weight:700;"><td>Income (उत्पन्न)</td><td style="text-align:right">कॅश</td><td style="text-align:right">बँक</td><td style="text-align:right">${document.getElementById('pnl-total-inc').textContent}</td></tr>
+                  ${document.getElementById('pnl-inc-body').innerHTML}
+                </table>
+                <p style="font-size:11px;font-weight:700;margin-top:6px;color:#065f46;">${escapeHtml(document.getElementById('pnl-inc-split').innerText)}</p>
+              </div>
+            </div>
+            <div style="margin-top:16px;padding:12px;border:1.5px solid #0f766e;border-radius:8px;background:#f0fdfa;font-weight:700;display:flex;justify-content:space-between;align-items:center;">${document.getElementById('pnl-net-banner').innerHTML}</div>
+            <div style="margin-top:40px;text-align:right;font-size:12px;font-weight:700;">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.<br><br><br>Hon. Secretary / Treasurer</div>
+          </div>`;
+        const fyTag = String(fy || 'FY').replace(/[^a-zA-Z0-9_-]/g, '');
+        exportReliablePdf({
+          mode: 'multipage',
+          orientation: 'portrait',
+          widthPx: 840,
+          marginMm: 8,
+          filename: `Shivsai_Annual_PnL_${fyTag}.pdf`,
+          html: pnlHtml,
+          fallbackPrint: () => printHtmlInHiddenIframe(`Annual P&L ${fy}`, pnlHtml, '', 'portrait')
+        });
       });
       document.getElementById('tx-filter-mode').addEventListener('change', renderAccounting);
       document.getElementById('maint-filter-mode').addEventListener('change', renderMaintenance);
@@ -18430,9 +18823,48 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         if (mcrMoSel) mcrMoSel.addEventListener('change', renderMemberChargesRegister);
         if (mcrOnlySp) mcrOnlySp.addEventListener('change', renderMemberChargesRegister);
 
+        function downloadMcrRegisterPdf() {
+          const tableHtml = (document.getElementById('mcr-table-container') || {}).innerHTML || '';
+          if (!tableHtml) return;
+          const flatTxt = (() => {
+            const s = document.getElementById('mcr-flat-select');
+            return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent : '';
+          })();
+          const fyTxt = (() => {
+            const s = document.getElementById('mcr-fy-select');
+            return s && s.selectedOptions && s.selectedOptions[0] ? s.selectedOptions[0].textContent : '';
+          })();
+          const docHtml = `
+            <div style="width:1080px;padding:18px 20px;background:#ffffff;color:#0f172a;font-family:'Noto Sans Devanagari',Arial,sans-serif;box-sizing:border-box;">
+              <style>
+                #pdf-reliable-stage table{width:100%;border-collapse:collapse;font-size:11px;}
+                #pdf-reliable-stage th,#pdf-reliable-stage td{border:1px solid #cbd5e1;padding:5px 7px;vertical-align:top;}
+                #pdf-reliable-stage th,#pdf-reliable-stage tfoot td{background:#f1f5f9;font-weight:700;}
+                #pdf-reliable-stage button{display:none!important;}
+              </style>
+              <div style="text-align:center;border-bottom:2px solid #0f766e;padding-bottom:8px;margin-bottom:12px;">
+                <h2 style="margin:0;font-size:17px;font-weight:800;color:#0f172a;">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड — मासिक चार्जेस रजिस्टर</h2>
+                <p style="margin:4px 0 0;font-size:11px;color:#475569;">${escapeHtml(flatTxt)} | ${escapeHtml(fyTxt)} | दिनांक: ${escapeHtml(getTodayISO())}</p>
+              </div>
+              ${tableHtml}
+            </div>`;
+          exportReliablePdf({
+            html: docHtml,
+            filename: `Shivsai_Charges_Register_${getTodayISO()}.pdf`,
+            mode: 'multipage',
+            orientation: 'landscape',
+            widthPx: 1080,
+            marginMm: 6,
+            expandScrollable: true,
+            fallbackPrint: printMcrRegister
+          });
+        }
+
         const btnMcrCsv = document.getElementById('btn-mcr-export-csv');
+        const btnMcrPdf = document.getElementById('btn-mcr-pdf');
         const btnMcrPrint = document.getElementById('btn-mcr-print');
         if (btnMcrCsv) btnMcrCsv.addEventListener('click', exportMcrCsv);
+        if (btnMcrPdf) btnMcrPdf.addEventListener('click', downloadMcrRegisterPdf);
         if (btnMcrPrint) btnMcrPrint.addEventListener('click', printMcrRegister);
 
         const mcrContainer = document.getElementById('mcr-table-container');
@@ -18594,51 +19026,37 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
 
       let currentCertMember = null;
 
-      function renderCertOffscreen(m) {
-        const host = document.createElement('div');
-        host.style.cssText = 'position:fixed;left:-10000px;top:0;width:1000px;background:#fff;';
-        host.innerHTML = buildShareCertificateHTML(m);
-        document.body.appendChild(host);
-        return host;
-      }
-
       function printShareCertificate(m) {
         if (!m) return;
-        const w = window.open('', '_blank', 'width=1100,height=760');
-        if (!w) { showToast('प्रिंट विंडो ब्लॉक झाली आहे — कृपया पॉप-अप परवानगी द्या.'); return; }
-        w.document.write(`<!DOCTYPE html>${'<ht'+'ml'}>${'<he'+'ad>'}<meta charset="utf-8"><title>Share Certificate - Flat ${escapeHtml(m.flat)}</title><style>@page{size:A4 landscape;margin:8mm}body{margin:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shcert-wrap{zoom:0.95}</style>${'</he'+'ad>'}${'<bo'+'dy>'}${buildShareCertificateHTML(m)}${'<scr'+'ipt>'}window.onload=function(){setTimeout(function(){window.print();},300);}${'</scr'+'ipt>'}${'</bo'+'dy>'}${'</ht'+'ml>'}`);
-        w.document.close();
+        printHtmlInHiddenIframe(
+          `Share Certificate - Flat ${m.flat}`,
+          buildShareCertificateHTML(m),
+          '.shcert-wrap{zoom:0.95}',
+          'landscape'
+        );
       }
 
       function downloadShareCertificatePDF(m) {
         if (!m) return;
-        if (typeof html2pdf === 'undefined') { printShareCertificate(m); return; }
         const filename = `Share_Certificate_Flat_${String(m.flat).padStart(3, '0')}.pdf`;
-        const host = renderCertOffscreen(m);
-        showToast(`${filename} तयार होत आहे...`);
-        html2pdf().set({
-          margin: 6,
+        exportReliablePdf({
+          mode: 'fit-single',
+          orientation: 'landscape',
+          widthPx: 1000,
+          marginMm: 6,
           filename,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
-        }).from(host.firstElementChild).save()
-          .then(() => host.remove())
-          .catch(() => { host.remove(); showToast('PDF तयार करता आला नाही — "प्रिंट करा" वापरा.'); });
+          html: buildShareCertificateHTML(m),
+          fallbackPrint: () => printShareCertificate(m)
+        });
       }
 
       function downloadShareCertificateImage(m) {
         if (!m) return;
-        if (typeof html2pdf === 'undefined') { printShareCertificate(m); return; }
-        const host = renderCertOffscreen(m);
-        html2pdf().set({ html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' } })
-          .from(host.firstElementChild).toCanvas().get('canvas').then(canvas => {
-            const a = document.createElement('a');
-            a.href = canvas.toDataURL('image/png');
-            a.download = `Share_Certificate_Flat_${String(m.flat).padStart(3, '0')}.png`;
-            a.click();
-            host.remove();
-          }).catch(() => { host.remove(); showToast('इमेज तयार करता आली नाही.'); });
+        captureReliablePng({
+          widthPx: 1000,
+          filename: `Share_Certificate_Flat_${String(m.flat).padStart(3, '0')}.png`,
+          html: buildShareCertificateHTML(m)
+        });
       }
 
       function fitCertPreview() {
@@ -19302,10 +19720,37 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
         showToast('देखभाल नोंद अद्ययावत केली!');
       });
 
-      // Print receipt
+      // Print & Direct PDF Download for Maintenance Receipt
       document.getElementById('btn-print-receipt').addEventListener('click', () => {
-        window.print();
+        const area = document.getElementById('receipt-print-area');
+        if (!area) { window.print(); return; }
+        const flatTxt = (document.getElementById('rec-flat') || {}).textContent || '';
+        printHtmlInHiddenIframe(
+          `Maintenance Receipt - ${flatTxt}`,
+          `<div style="padding:12px;">${area.outerHTML}</div>`,
+          'table{width:100%;border-collapse:collapse;}th,td{border-color:#1e293b!important;}.grid{display:grid;}.sm\\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr));}.sm\\:col-span-6{grid-column:span 6/span 6;}.flex{display:flex;}.justify-between{justify-content:space-between;}.text-center{text-align:center;}.text-right{text-align:right;}.font-bold{font-weight:700;}.border{border:1px solid #1e293b;}.border-b{border-bottom:1px solid #1e293b;}.border-t{border-top:1px solid #1e293b;}.sm\\:border-r{border-right:1px solid #1e293b;}.p-2\\.5{padding:10px;}.py-1\\.5{padding-top:6px;padding-bottom:6px;}.px-2{padding-left:8px;padding-right:8px;}.px-2\\.5{padding-left:10px;padding-right:10px;}.hidden{display:none!important;}',
+          'portrait'
+        );
       });
+      const btnDlReceiptPdf = document.getElementById('btn-download-receipt-pdf');
+      if (btnDlReceiptPdf) {
+        btnDlReceiptPdf.addEventListener('click', () => {
+          const area = document.getElementById('receipt-print-area');
+          if (!area) return;
+          const flatTag = String((document.getElementById('rec-flat') || {}).textContent || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
+          const noTag = String((document.getElementById('rec-no') || {}).textContent || 'Bill').replace(/[^a-zA-Z0-9]/g, '');
+          exportReliablePdf({
+            mode: 'fit-single',
+            orientation: 'portrait',
+            widthPx: 760,
+            marginMm: 10,
+            clonePadding: '18px 22px',
+            filename: `Shivsai_Bill_Receipt_Flat_${flatTag}_${noTag}.pdf`,
+            element: area,
+            fallbackPrint: () => document.getElementById('btn-print-receipt').click()
+          });
+        });
+      }
 
       // Notice Modal (Admin only)
       document.getElementById('btn-open-notice-modal').addEventListener('click', () => {
@@ -20090,23 +20535,47 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
           copyTextVal(buildMonthlyReportWhatsAppText(), 'मासिक अहवाल WhatsApp सारांश');
         });
       }
+      const btnPrintReport = document.getElementById('btn-print-monthly-report');
+      if (btnPrintReport) {
+        btnPrintReport.addEventListener('click', () => {
+          const mo = (document.getElementById('report-month-select') || {}).value || getCurrentMarathiMonth();
+          const area = document.getElementById('monthly-report-print-area');
+          if (!area) return;
+          const clone = area.cloneNode(true);
+          clone.querySelectorAll('*').forEach(el => {
+            const cls = String(el.className || '');
+            if (/max-h-|overflow-y-auto|overflow-x-auto/.test(cls)) {
+              el.style.maxHeight = 'none';
+              el.style.overflow = 'visible';
+            }
+          });
+          printHtmlInHiddenIframe(
+            `मासिक अहवाल - ${mo}`,
+            clone.outerHTML,
+            'table{width:100%;border-collapse:collapse;}th,td{border-bottom:1px solid #e2e8f0;padding:5px 7px;font-size:11.5px;}.grid{display:grid;gap:10px;}.sm\\:grid-cols-4{grid-template-columns:repeat(4,1fr);}.md\\:grid-cols-2{grid-template-columns:1fr 1fr;}.flex{display:flex;}.justify-between{justify-content:space-between;}.text-center{text-align:center;}.text-right{text-align:right;}.font-bold,.font-extrabold{font-weight:700;}',
+            'portrait'
+          );
+        });
+      }
       const btnDlReportPdf = document.getElementById('btn-download-monthly-report-pdf');
       if (btnDlReportPdf) {
         btnDlReportPdf.addEventListener('click', () => {
           const mo = (document.getElementById('report-month-select') || {}).value || getCurrentMarathiMonth();
           const area = document.getElementById('monthly-report-print-area');
           if (!area) return;
-          if (typeof html2pdf === 'undefined') { window.print(); return; }
           const ym = marathiMonthToYYYYMM(mo) || 'report';
           const filename = `Shivsai_Monthly_Report_${ym}.pdf`;
-          showToast(`${filename} तयार होत आहे...`);
-          html2pdf().set({
-            margin: 8,
+          exportReliablePdf({
+            mode: 'multipage',
+            orientation: 'portrait',
+            widthPx: 820,
+            marginMm: 8,
+            clonePadding: '20px 24px',
+            expandScrollable: true,
             filename,
-            image: { type: 'jpeg', quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
-            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-          }).from(area).save();
+            element: area,
+            fallbackPrint: () => { if (btnPrintReport) btnPrintReport.click(); }
+          });
         });
       }
 
@@ -20373,7 +20842,7 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
 
       const btnIntDownloadPdf = document.getElementById('btn-int-download-pdf');
       if (btnIntDownloadPdf) {
-        btnIntDownloadPdf.addEventListener('click', async () => {
+        btnIntDownloadPdf.addEventListener('click', () => {
           const area = document.getElementById('intimation-letter-print-area');
           if (!area) return;
           let flatTag = 'Flat';
@@ -20388,94 +20857,25 @@ ${'</bo'+'dy>'}${'</ht'+'ml>'}`);
             if (!t) return;
             flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
           }
-          if (typeof html2pdf === 'undefined') {
-            if (btnIntPrintLetter) btnIntPrintLetter.click();
-            return;
-          }
           const langTag = activeIntimationLang === 'en' ? 'English' : 'Marathi';
           const filename = `${prefix}_Flat_${flatTag}_${langTag}.pdf`;
-          showToast(`${filename} तयार होत आहे...`);
-
-          // Render from a clean, unclipped full-height A4 stage outside the scrollable modal
-          const stage = document.createElement('div');
-          stage.style.position = 'fixed';
-          stage.style.top = '0';
-          stage.style.left = '0';
-          stage.style.width = '730px';
-          stage.style.zIndex = '-9999';
-          stage.style.pointerEvents = 'none';
-          stage.style.background = '#ffffff';
-          stage.style.overflow = 'visible';
-
-          const clone = area.cloneNode(true);
-          clone.removeAttribute('id');
-          clone.style.width = '730px';
-          clone.style.maxWidth = '730px';
-          clone.style.margin = '0';
-          clone.style.padding = '22px 28px';
-          clone.style.boxSizing = 'border-box';
-          clone.style.background = '#ffffff';
-          clone.style.color = '#0f172a';
-          clone.style.border = '1px solid #cbd5e1';
-          clone.style.borderRadius = '0';
-          clone.style.boxShadow = 'none';
-          clone.style.overflow = 'visible';
-          clone.style.height = 'auto';
-          clone.style.maxHeight = 'none';
-          stage.appendChild(clone);
-          document.body.appendChild(stage);
-
-          try {
-            if (document.fonts && document.fonts.ready) {
-              await document.fonts.ready;
-            }
-            normalizeColorsForHtml2Canvas(clone);
-            const fullH = Math.ceil(clone.scrollHeight + 12);
-
-            const worker = html2pdf().set({
-              margin: 0,
-              filename,
-              image: { type: 'jpeg', quality: 0.98 },
-              html2canvas: {
-                scale: 2,
-                useCORS: true,
-                backgroundColor: '#ffffff',
-                scrollX: 0,
-                scrollY: 0,
-                x: 0,
-                y: 0,
-                width: 730,
-                height: fullH,
-                windowWidth: 794,
-                windowHeight: fullH + 40
-              },
-              jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-            }).from(clone);
-
-            const canvas = await worker.toCanvas().get('canvas');
-            const pdf = await worker.toPdf().get('pdf');
-            // Fit entire captured letter cleanly onto 1 crisp A4 page (with 8mm margins) so nothing is ever cut off
-            while (pdf.getNumberOfPages() > 1) {
-              pdf.deletePage(pdf.getNumberOfPages());
-            }
-            pdf.setPage(1);
-            pdf.setFillColor(255, 255, 255);
-            pdf.rect(0, 0, 210, 297, 'F');
-            const maxW = 194;
-            const maxH = 281;
-            const ratio = Math.min(maxW / canvas.width, maxH / canvas.height);
-            const drawW = canvas.width * ratio;
-            const drawH = canvas.height * ratio;
-            const drawX = (210 - drawW) / 2;
-            const drawY = 8;
-            pdf.addImage(canvas.toDataURL('image/jpeg', 0.98), 'JPEG', drawX, drawY, drawW, drawH);
-            pdf.save(filename);
-            showToast(`✅ ${filename} पूर्णपणे डाउनलोड झाले!`);
-          } catch (err) {
-            showToast('PDF डाउनलोडमध्ये अडचण आली — "🖨️ प्रिंट" बटनाने Save as PDF करा.');
-          } finally {
-            stage.remove();
-          }
+          exportReliablePdf({
+            mode: 'fit-single',
+            orientation: 'portrait',
+            widthPx: 740,
+            marginMm: 8,
+            clonePadding: '22px 28px',
+            filename,
+            element: area,
+            prepareStage: (st) => {
+              const first = st.firstElementChild;
+              if (first) {
+                first.style.border = '1px solid #cbd5e1';
+                first.style.borderRadius = '0';
+              }
+            },
+            fallbackPrint: () => { if (btnIntPrintLetter) btnIntPrintLetter.click(); }
+          });
         });
       }
 
