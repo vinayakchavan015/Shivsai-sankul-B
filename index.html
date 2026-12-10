@@ -56,7 +56,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="/_aistudio-iframe.js?v=659ba4cc"></script></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body class="min-h-screen flex flex-col">
 
   <!-- LOGIN OVERLAY -->
@@ -684,20 +684,26 @@
             <p class="text-xs text-slate-500">भाडेकरूंची स्वतंत्र माहिती आणि भाडे करार सुरू व समाप्ती दिनांक (करार संपण्याच्या १५ दिवस आधी ॲडमिनला ऑटो अलर्ट)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-auto">
-            <button id="btn-tenant-phone-notif" type="button" class="admin-only hidden bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="मोबाइल व ब्राउझरवर १५-दिवस भाडेकरार नोटिफिकेशन सुरू करा">
+            <button id="btn-tenant-phone-notif" type="button" class="tenant-mgr-only hidden bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="मोबाइल व ब्राउझरवर १५-दिवस भाडेकरार नोटिफिकेशन सुरू करा">
               🔔 फोन अलर्ट
             </button>
-            <button id="btn-export-rent-ics" type="button" class="admin-only hidden bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="सर्व भाडेकरारांचे १५-दिवस पूर्वसूचना अलार्म फोन कॅलेंडरमध्ये जोडा (.ics)">
+            <button id="btn-export-rent-ics" type="button" class="tenant-mgr-only hidden bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 px-3 py-2 rounded-xl text-xs font-bold transition items-center gap-1.5" title="सर्व भाडेकरारांचे १५-दिवस पूर्वसूचना अलार्म फोन कॅलेंडरमध्ये जोडा (.ics)">
               📅 १५-दिवस कॅलेंडर अलर्ट
             </button>
-            <button id="btn-open-tenant-modal" type="button" class="admin-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2">
+            <button id="btn-open-tenant-modal" type="button" class="tenant-mgr-only hidden bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-sm font-semibold transition items-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               नवीन भाडेकरू जोडा
             </button>
           </div>
         </div>
 
-        <!-- Admin-only Dedicated 15-Day Rental Agreement Expiry Alert Strip -->
+        <!-- Admin-only Tenant Section Member Editor Permission Panel -->
+        <div id="tenant-mgr-admin-panel" class="hidden mb-4 rounded-2xl border border-indigo-200 bg-indigo-50/75 p-4 space-y-2.5"></div>
+
+        <!-- Delegated Member Active Tenant Editor Banner -->
+        <div id="tenant-mgr-member-banner" class="hidden mb-4 rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs sm:text-sm text-emerald-950 font-semibold flex flex-wrap items-center justify-between gap-2"></div>
+
+        <!-- Dedicated 15-Day Rental Agreement Expiry Alert Strip (Admin & Delegated Tenant Manager) -->
         <div id="tenants-15day-alert-panel" class="hidden mb-4 rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-rose-50/70 to-amber-50 p-4 shadow-xs space-y-3"></div>
 
         <div class="flex flex-col sm:flex-row gap-3 mb-4">
@@ -723,7 +729,7 @@
                 <th class="py-3 px-3">करार समाप्ती दिनांक</th>
                 <th class="py-3 px-3">NOC चार्जेस</th>
                 <th class="py-3 px-3">करार स्थिती</th>
-                <th class="py-3 px-3 text-right rounded-tr-lg admin-col hidden">कृती</th>
+                <th class="py-3 px-3 text-right rounded-tr-lg tenant-mgr-col hidden">कृती</th>
               </tr>
             </thead>
             <tbody id="tenants-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -9453,6 +9459,9 @@
               .catch(() => updateSyncBadge(false, 'लोकल मोड (Firestore नियम तपासा)'));
           } else if (Array.isArray(memberAllowedKeys) && memberAllowedKeys.length > 0) {
             const SAFE_MEMBER_KEYS = new Set(['polls', 'complaints', 'accountingAccess', 'auditLog']);
+            if (typeof canManageTenants === 'function' && canManageTenants()) {
+              SAFE_MEMBER_KEYS.add('tenants');
+            }
             const patch = {};
             memberAllowedKeys.forEach(k => {
               if (SAFE_MEMBER_KEYS.has(k) && cleanState[k] !== undefined) patch[k] = cleanState[k];
@@ -9460,7 +9469,12 @@
             if (Object.keys(patch).length > 0) {
               firestoreDocRef.update(patch)
                 .then(() => updateSyncBadge(true, 'क्लाउड सिंक सक्रिय'))
-                .catch(() => updateSyncBadge(false, 'लोकल मोड (Firestore नियम तपासा)'));
+                .catch(() => {
+                  updateSyncBadge(false, 'लोकल मोड (Firestore नियम तपासा)');
+                  if (patch.tenants !== undefined) {
+                    showToast('⚠️ भाडेकरू बदल लोकल सेव्ह झाले — क्लाउड सिंकसाठी ॲडमिनने सुरक्षा केंद्रातून अपडेटेड Firestore Rules लावावेत.');
+                  }
+                });
             }
           }
         } catch (e) {}
@@ -9650,7 +9664,7 @@
         "      allow create, delete: if isVerifiedAdmin();",
         "      allow update: if isVerifiedAdmin()",
         "        || request.resource.data.diff(resource.data).affectedKeys()",
-        "             .hasOnly(['polls', 'complaints', 'accountingAccess', 'auditLog']);",
+        "             .hasOnly(['polls', 'complaints', 'accountingAccess', 'auditLog', 'tenants']);",
         "    }",
         "",
         "    // इतर सर्व पथ डीफॉल्टनुसार बंद (Deny All)",
@@ -9779,8 +9793,33 @@
       ).join('');
     }
 
+    function getTenantMgrAccessMap() {
+      const map = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
+      const out = {};
+      Object.keys(map).forEach(k => {
+        if (k.startsWith('__tmgr_') && map[k] && typeof map[k] === 'object') {
+          out[k.slice(7)] = map[k];
+        }
+      });
+      return out;
+    }
+
+    function canManageTenants() {
+      if (isAdmin()) return true;
+      if (!loggedInFlat) return false;
+      const entry = getTenantMgrAccessMap()[String(loggedInFlat)];
+      if (!entry || entry.tmgrStatus !== 'approved') return false;
+      if (entry.permanent) return true;
+      return Number(entry.expiresAt || 0) > Date.now();
+    }
+
+    function isDelegatedTenantManager() {
+      return !isAdmin() && canManageTenants();
+    }
+
     function applyRoleUI() {
       const admin = isAdmin();
+      const tenantMgr = canManageTenants();
       const badge = document.getElementById('role-badge');
       const banner = document.getElementById('member-readonly-banner');
 
@@ -9788,6 +9827,10 @@
         badge.textContent = 'ॲडमिन मोड (पूर्ण अधिकार)';
         badge.className = 'inline-flex items-center gap-1 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-bold';
         banner.classList.add('hidden');
+      } else if (tenantMgr) {
+        badge.textContent = `सभासद: B/${loggedInFlat} (भाडेकरू संपादक)`;
+        badge.className = 'inline-flex items-center gap-1 bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full font-bold';
+        banner.classList.remove('hidden');
       } else {
         badge.textContent = `सभासद व्ह्यू: ${loggedInFlat} (Read-Only)`;
         badge.className = 'inline-flex items-center gap-1 bg-white/20 text-white px-2.5 py-0.5 rounded-full font-semibold';
@@ -9806,8 +9849,25 @@
         }
       });
 
+      document.querySelectorAll('.tenant-mgr-only').forEach(el => {
+        if (tenantMgr) {
+          el.classList.remove('hidden');
+          if (el.tagName === 'BUTTON' && el.classList.contains('items-center')) {
+            el.classList.add('inline-flex');
+          }
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('inline-flex');
+        }
+      });
+
       document.querySelectorAll('.admin-col').forEach(el => {
         if (admin) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.tenant-mgr-col').forEach(el => {
+        if (tenantMgr) el.classList.remove('hidden');
         else el.classList.add('hidden');
       });
     }
@@ -10278,11 +10338,94 @@
         : `<tr><td colspan="${isAdmin() ? 7 : 6}" class="py-6 text-center text-slate-500">कोणतेही सभासद आढळले नाहीत.</td></tr>`;
     }
 
+    function renderTenantMgrAccessPanels() {
+      const adminPanel = document.getElementById('tenant-mgr-admin-panel');
+      const memberBanner = document.getElementById('tenant-mgr-member-banner');
+      const tmgrMap = getTenantMgrAccessMap();
+      const now = Date.now();
+      const activeList = Object.entries(tmgrMap)
+        .filter(([, e]) => e && e.tmgrStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > now))
+        .map(([flat, e]) => ({ flat, ...e }));
+
+      if (adminPanel) {
+        if (isAdmin()) {
+          adminPanel.classList.remove('hidden');
+          const sortedMembers = [...(state.members || [])].sort((a, b) =>
+            String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+          );
+          const activeHtml = activeList.length
+            ? `<div class="pt-2 border-t border-indigo-200/80 space-y-1.5">
+                <div class="text-[11px] font-bold text-indigo-950">सध्या भाडेकरू व भाडेकरार बदल अधिकार असलेले सभासद (${activeList.length}):</div>
+                <div class="flex flex-wrap gap-2">${activeList.map(a => {
+                  const remTxt = a.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(a.expiresAt) - now);
+                  const mem = (state.members || []).find(m => String(m.flat) === String(a.flat));
+                  const mName = (mem && mem.name) || a.name || 'सभासद';
+                  return `<span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white border border-emerald-300 text-xs shadow-2xs">
+                    <span class="font-extrabold text-slate-900">B/${escapeHtml(a.flat)} — ${escapeHtml(mName)}</span>
+                    <span class="text-emerald-700 font-semibold">(${escapeHtml(remTxt)})</span>
+                    <button type="button" data-tmgr-revoke="${escapeHtml(a.flat)}" class="text-rose-600 hover:underline font-bold">रद्द करा</button>
+                  </span>`;
+                }).join('')}</div>
+              </div>`
+            : `<p class="text-[11px] text-slate-600">सध्या कोणत्याही सभासदाला भाडेकरू सेक्शनमध्ये बदल करण्याचा अधिकार दिलेला नाही. खालील यादीतून सभासद निवडून अधिकार द्या.</p>`;
+
+          adminPanel.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-xs font-bold">🔑</span>
+                <div>
+                  <div class="text-xs sm:text-sm font-extrabold text-indigo-950">भाडेकरू व भाडेकरार संपादन अधिकार (Member Delegation)</div>
+                  <div class="text-[11px] text-indigo-800">निवडलेल्या सभासदाला फक्त भाडेकरू / भाडेकरार विभागात नवीन नोंद, संपादन, काढणे व इंटिमेशन PDF चे पूर्ण अधिकार मिळतील.</div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+              <span class="font-bold text-indigo-950">सभासद निवडा:</span>
+              <select id="tmgr-select-flat" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                ${sortedMembers.map(m => `<option value="${escapeHtml(m.flat)}">B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('')}
+              </select>
+              <select id="tmgr-select-dur" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                <option value="permanent" selected>कायमस्वरूपी (Permanent)</option>
+                <option value="43200">३० दिवस</option>
+                <option value="10080">७ दिवस</option>
+                <option value="1440">२४ तास</option>
+              </select>
+              <button type="button" id="btn-tmgr-grant" class="px-3.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition">✓ अधिकार द्या</button>
+            </div>
+            ${activeHtml}
+          `;
+        } else {
+          adminPanel.classList.add('hidden');
+          adminPanel.innerHTML = '';
+        }
+      }
+
+      if (memberBanner) {
+        if (isDelegatedTenantManager()) {
+          const entry = tmgrMap[String(loggedInFlat)] || {};
+          const remTxt = entry.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(entry.expiresAt || 0) - now);
+          memberBanner.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="text-base">✅</span>
+              <span><strong>भाडेकरू व भाडेकरार संपादन अधिकार सक्रिय (फ्लॅट B/${escapeHtml(loggedInFlat)}):</strong> तुम्ही सर्व भाडेकरूंची यादी पाहू शकता, नवीन भाडेकरू जोडू शकता, करार संपादित/काढू शकता व १५-दिवस इंटिमेशन PDF पाठवू शकता.</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap">कालावधी: ${escapeHtml(remTxt)}</span>
+          `;
+          memberBanner.classList.remove('hidden');
+        } else {
+          memberBanner.classList.add('hidden');
+          memberBanner.innerHTML = '';
+        }
+      }
+    }
+
     function renderTenants() {
+      renderTenantMgrAccessPanels();
+      const canManage = canManageTenants();
       const query = (document.getElementById('tenant-search').value || '').trim().toLowerCase();
       const statusFilter = document.getElementById('tenant-filter-status').value;
 
-      const baseTenants = (!isAdmin() && loggedInFlat)
+      const baseTenants = (!canManage && loggedInFlat)
         ? state.tenants.filter(t => t.flat === loggedInFlat)
         : state.tenants;
       const filtered = baseTenants.filter(t => {
@@ -10318,7 +10461,7 @@
                 ${st.subText ? `<div class="text-[11px] font-semibold ${st.urgent15 ? 'text-rose-700' : 'text-amber-700'} mt-0.5">${escapeHtml(st.subText)}</div>` : ''}
                 ${t.intimationSentDate ? `<div class="text-[10px] font-bold text-emerald-700 mt-0.5">✅ इंटिमेशन: ${escapeHtml(t.intimationSentDate)}</div>` : ''}
               </td>
-              ${isAdmin() ? `
+              ${canManage ? `
                 <td class="py-3 px-3 text-right space-x-1.5 whitespace-nowrap">
                   <button data-intimation-tenant="${t.id}" class="open-intimation-btn px-2 py-1 rounded-lg text-xs font-bold transition ${st.urgent15 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-xs' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200'}">📄 इंटिमेशन PDF</button>
                   <button data-edit-tenant="${t.id}" class="edit-tenant-btn text-xs font-semibold text-teal-700 hover:underline">संपादित</button>
@@ -10327,7 +10470,7 @@
             </tr>
           `;
         }).join('')
-        : `<tr><td colspan="${isAdmin() ? 9 : 8}" class="py-6 text-center text-slate-500">कोणतेही भाडेकरू आढळले नाहीत.</td></tr>`;
+        : `<tr><td colspan="${canManage ? 9 : 8}" class="py-6 text-center text-slate-500">कोणतेही भाडेकरू आढळले नाहीत.</td></tr>`;
     }
 
     function renderMaintenance() {
@@ -16280,7 +16423,7 @@
     }
 
     function openIntimationLetterModal(tenantId, lang) {
-      if (!isAdmin()) return;
+      if (!canManageTenants()) return;
       activeIntimationMode = 'tenant';
       activeIntimationTenantId = Number(tenantId);
       if (lang) activeIntimationLang = lang;
@@ -16299,16 +16442,16 @@
     }
 
     function markTenantIntimationSent(tenantId) {
-      if (!isAdmin()) return;
+      if (!canManageTenants()) return;
       const t = (state.tenants || []).find(x => x.id === Number(tenantId));
       if (!t) return;
       const todayISO = new Date().toISOString().slice(0, 10);
       t.intimationSentDate = todayISO;
       recordAuditEvent('भाडेकरार इंटिमेशन पाठवले', `फ्लॅट ${t.flat} — ${t.name} (अंतिम तारीख: ${t.toDate || '—'})`);
-      saveState();
+      saveState(isAdmin() ? undefined : ['tenants', 'auditLog']);
       renderAll();
       if (activeIntimationMode === 'tenant' && activeIntimationTenantId === t.id) renderIntimationLetterContent();
-      renderAdminNotificationsModal();
+      if (isAdmin()) renderAdminNotificationsModal();
       const rentPop = document.getElementById('modal-rent-15day-alert');
       if (rentPop && !rentPop.classList.contains('hidden')) openRent15DayPopupModal(true);
       showToast(`फ्लॅट ${t.flat} चे भाडेकरार इंटिमेशन पाठवले म्हणून नोंदवले!`);
@@ -16502,7 +16645,7 @@
     }
 
     function exportTenant15DayCalendarICS() {
-      if (!isAdmin()) return;
+      if (!canManageTenants()) return;
       const tenantsWithDate = (state.tenants || []).filter(t => parseAgreementDateLocal(t.toDate));
       if (!tenantsWithDate.length) {
         showToast('भाडेकरूंच्या कराराची समाप्ती तारीख उपलब्ध नाही.');
@@ -16584,7 +16727,7 @@
     function renderTenants15DayAlertPanel(urgent15) {
       const panel = document.getElementById('tenants-15day-alert-panel');
       if (!panel) return;
-      if (!isAdmin() || !urgent15.length) {
+      if (!canManageTenants() || !urgent15.length) {
         panel.classList.add('hidden');
         panel.innerHTML = '';
         return;
@@ -16632,7 +16775,7 @@
     }
 
     function openRent15DayPopupModal(forceShow) {
-      if (!isAdmin()) return;
+      if (!canManageTenants()) return;
       const urgent15 = getUrgent15DayTenantAlerts();
       if (!urgent15.length) return;
       const todayKey = 'shivsai_rent15_seen_' + getLocalTodayISO();
@@ -16695,10 +16838,23 @@
 
       if (!isAdmin()) {
         if (bellBadge) bellBadge.classList.add('hidden');
-        if (tabBadge) tabBadge.classList.add('hidden');
         if (maintBadge) maintBadge.classList.add('hidden');
         if (dashBar) dashBar.classList.add('hidden');
-        renderTenants15DayAlertPanel([]);
+        if (canManageTenants()) {
+          const urgent15Mgr = getUrgent15DayTenantAlerts();
+          renderTenants15DayAlertPanel(urgent15Mgr);
+          if (tabBadge) {
+            if (urgent15Mgr.length > 0) {
+              tabBadge.textContent = String(urgent15Mgr.length);
+              tabBadge.classList.remove('hidden');
+            } else {
+              tabBadge.classList.add('hidden');
+            }
+          }
+        } else {
+          if (tabBadge) tabBadge.classList.add('hidden');
+          renderTenants15DayAlertPanel([]);
+        }
         return;
       }
 
@@ -19513,9 +19669,9 @@
         renderAll();
       });
 
-      // Tenant Modal (Admin only)
+      // Tenant Modal (Admin & Delegated Tenant Manager)
       document.getElementById('btn-open-tenant-modal').addEventListener('click', () => {
-        if (!isAdmin()) return;
+        if (!canManageTenants()) return;
         document.getElementById('form-tenant').reset();
         document.getElementById('tenant-id').value = '';
         document.getElementById('modal-tenant-title').textContent = 'नवीन भाडेकरू जोडा';
@@ -19524,7 +19680,7 @@
 
       document.getElementById('form-tenant').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!isAdmin()) return;
+        if (!canManageTenants()) return;
         const idVal = document.getElementById('tenant-id').value;
         const flat = document.getElementById('tenant-flat').value.trim();
         const name = document.getElementById('tenant-name').value.trim();
@@ -19541,13 +19697,15 @@
             const prev = state.tenants[idx];
             const keepSentDate = prev && prev.toDate === toDate ? prev.intimationSentDate : '';
             state.tenants[idx] = { id: Number(idVal), flat, name, owner, phone, fromDate, toDate, nocStatus, nocAmount, ...(keepSentDate ? { intimationSentDate: keepSentDate } : {}) };
+            recordAuditEvent('भाडेकरू माहिती अद्ययावत', `फ्लॅट B/${flat} — ${name} (करार: ${fromDate || '—'} ते ${toDate || '—'})`);
             showToast('भाडेकरू व करार माहिती अद्ययावत केली!');
           }
         } else {
           state.tenants.push({ id: Date.now(), flat, name, owner, phone, fromDate, toDate, nocStatus, nocAmount });
+          recordAuditEvent('नवीन भाडेकरू जोडला', `फ्लॅट B/${flat} — ${name} (करार: ${fromDate || '—'} ते ${toDate || '—'})`);
           showToast('नवीन भाडेकरू नोंदवला गेला!');
         }
-        saveState();
+        saveState(isAdmin() ? undefined : ['tenants', 'auditLog']);
         closeModal('modal-tenant');
         renderAll();
         const savedSt = getAgreementStatus(toDate);
@@ -19895,7 +20053,80 @@
           return;
         }
 
+        // Tenant Edit / Delete (Admin & Delegated Tenant Manager)
+        const editTenBtn = e.target.closest('.edit-tenant-btn');
+        if (editTenBtn) {
+          if (!canManageTenants()) return;
+          const t = state.tenants.find(x => x.id === Number(editTenBtn.dataset.editTenant));
+          if (t) {
+            document.getElementById('tenant-id').value = t.id;
+            document.getElementById('tenant-flat').value = t.flat;
+            document.getElementById('tenant-name').value = t.name;
+            document.getElementById('tenant-owner').value = t.owner;
+            document.getElementById('tenant-phone').value = t.phone;
+            document.getElementById('tenant-from').value = t.fromDate;
+            document.getElementById('tenant-to').value = t.toDate;
+            document.getElementById('tenant-noc-status').value = t.nocStatus || 'बाकी';
+            document.getElementById('tenant-noc-amount').value = t.nocAmount || 0;
+            document.getElementById('modal-tenant-title').textContent = 'भाडेकरू माहिती संपादित करा';
+            openModal('modal-tenant');
+          }
+          return;
+        }
+        const delTenBtn = e.target.closest('.del-tenant-btn');
+        if (delTenBtn) {
+          if (!canManageTenants()) return;
+          const id = Number(delTenBtn.dataset.delTenant);
+          const victim = state.tenants.find(x => x.id === id);
+          askConfirm('भाडेकरू काढा', 'हा भाडेकरू यादीतून काढून टाकायचा का?', () => {
+            state.tenants = state.tenants.filter(x => x.id !== id);
+            if (victim) recordAuditEvent('भाडेकरू काढला', `फ्लॅट B/${victim.flat} — ${victim.name}`);
+            saveState(isAdmin() ? undefined : ['tenants', 'auditLog']);
+            renderAll();
+            showToast('भाडेकरू काढून टाकला.');
+          });
+          return;
+        }
+
         if (!isAdmin()) return;
+
+        // Admin Grant / Revoke Delegated Tenant Editor Rights
+        if (e.target.closest('#btn-tmgr-grant')) {
+          const flatEl = document.getElementById('tmgr-select-flat');
+          const durEl = document.getElementById('tmgr-select-dur');
+          const flat = flatEl ? String(flatEl.value || '').trim() : '';
+          if (!flat) return;
+          const durVal = durEl ? durEl.value : 'permanent';
+          const isPerm = durVal === 'permanent';
+          const mins = isPerm ? 0 : (Number(durVal) || 1440);
+          const mem = (state.members || []).find(m => String(m.flat) === flat);
+          if (!state.accountingAccess || typeof state.accountingAccess !== 'object') state.accountingAccess = {};
+          state.accountingAccess['__tmgr_' + flat] = {
+            flat,
+            name: (mem && mem.name) || 'सभासद',
+            tmgrStatus: 'approved',
+            permanent: isPerm,
+            expiresAt: isPerm ? null : (Date.now() + mins * 60 * 1000),
+            grantedAt: Date.now()
+          };
+          recordAuditEvent('भाडेकरू संपादन अधिकार दिला', `फ्लॅट B/${flat} — ${(mem && mem.name) || 'सभासद'} (${isPerm ? 'कायमस्वरूपी' : mins + ' मि.'})`);
+          saveState();
+          renderTenants();
+          showToast(`✅ फ्लॅट B/${flat} ला भाडेकरू व भाडेकरार संपादन अधिकार दिला!`);
+          return;
+        }
+        const tmgrRevokeBtn = e.target.closest('[data-tmgr-revoke]');
+        if (tmgrRevokeBtn) {
+          const flat = String(tmgrRevokeBtn.dataset.tmgrRevoke || '').trim();
+          if (flat && state.accountingAccess && state.accountingAccess['__tmgr_' + flat]) {
+            delete state.accountingAccess['__tmgr_' + flat];
+            recordAuditEvent('भाडेकरू संपादन अधिकार रद्द', `फ्लॅट B/${flat}`);
+            saveState();
+            renderTenants();
+            showToast(`फ्लॅट B/${flat} चा भाडेकरू संपादन अधिकार रद्द केला.`);
+          }
+          return;
+        }
 
         const payBtn = e.target.closest('.pay-maint-btn, .quick-pay-btn');
         if (payBtn) {
@@ -19938,35 +20169,6 @@
             saveState();
             renderAll();
             showToast('सभासद काढून टाकला.');
-          });
-          return;
-        }
-        const editTenBtn = e.target.closest('.edit-tenant-btn');
-        if (editTenBtn) {
-          const t = state.tenants.find(x => x.id === Number(editTenBtn.dataset.editTenant));
-          if (t) {
-            document.getElementById('tenant-id').value = t.id;
-            document.getElementById('tenant-flat').value = t.flat;
-            document.getElementById('tenant-name').value = t.name;
-            document.getElementById('tenant-owner').value = t.owner;
-            document.getElementById('tenant-phone').value = t.phone;
-            document.getElementById('tenant-from').value = t.fromDate;
-            document.getElementById('tenant-to').value = t.toDate;
-            document.getElementById('tenant-noc-status').value = t.nocStatus || 'बाकी';
-            document.getElementById('tenant-noc-amount').value = t.nocAmount || 0;
-            document.getElementById('modal-tenant-title').textContent = 'भाडेकरू माहिती संपादित करा';
-            openModal('modal-tenant');
-          }
-          return;
-        }
-        const delTenBtn = e.target.closest('.del-tenant-btn');
-        if (delTenBtn) {
-          const id = Number(delTenBtn.dataset.delTenant);
-          askConfirm('भाडेकरू काढा', 'हा भाडेकरू यादीतून काढून टाकायचा का?', () => {
-            state.tenants = state.tenants.filter(x => x.id !== id);
-            saveState();
-            renderAll();
-            showToast('भाडेकरू काढून टाकला.');
           });
           return;
         }
@@ -20697,6 +20899,18 @@
 
       // Delegated clicks for Intimation Letter PDF, Filter Tabs, Quick Pay & Mark Sent buttons across Maintenance, Tenants, Reminders, & Notification Drawer
       document.body.addEventListener('click', (e) => {
+        const intBtn = e.target.closest('.open-intimation-btn');
+        if (intBtn) {
+          if (!canManageTenants()) return;
+          openIntimationLetterModal(Number(intBtn.dataset.intimationTenant));
+          return;
+        }
+        const markBtn = e.target.closest('.mark-int-sent-btn');
+        if (markBtn) {
+          if (!canManageTenants()) return;
+          markTenantIntimationSent(Number(markBtn.dataset.markIntSent));
+          return;
+        }
         if (!isAdmin()) return;
         const filterBtn = e.target.closest('.notif-filter-btn');
         if (filterBtn) {
@@ -20704,19 +20918,9 @@
           renderAdminNotificationsModal();
           return;
         }
-        const intBtn = e.target.closest('.open-intimation-btn');
-        if (intBtn) {
-          openIntimationLetterModal(Number(intBtn.dataset.intimationTenant));
-          return;
-        }
         const duesIntBtn = e.target.closest('.open-dues-intimation-btn');
         if (duesIntBtn) {
           openMaintenanceIntimationModal(duesIntBtn.dataset.intimationDuesFlat, duesIntBtn.dataset.intimationDuesId);
-          return;
-        }
-        const markBtn = e.target.closest('.mark-int-sent-btn');
-        if (markBtn) {
-          markTenantIntimationSent(Number(markBtn.dataset.markIntSent));
           return;
         }
         const markDuesBtn = e.target.closest('.mark-dues-int-sent-btn');
