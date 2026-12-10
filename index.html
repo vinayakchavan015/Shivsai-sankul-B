@@ -3044,6 +3044,75 @@
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium transform translate-y-16 opacity-0 transition-all duration-300 z-50 pointer-events-none"></div>
 
+  <!-- FLOATING ZERO-COST SMART ASSISTANT LAUNCHER (Members & Admin) -->
+  <button id="smart-agent-fab" type="button" class="hidden fixed bottom-5 right-4 sm:right-6 z-40 items-center gap-2 px-4 py-3 rounded-full bg-gradient-to-r from-teal-700 via-emerald-700 to-teal-800 hover:from-teal-800 hover:to-emerald-900 text-white shadow-xl shadow-teal-900/30 border border-white/25 text-xs sm:text-sm font-extrabold transition transform hover:scale-105 active:scale-95">
+    <span class="text-base leading-none">🤖</span>
+    <span id="smart-agent-fab-label">स्मार्ट सहाय्यक</span>
+    <span id="smart-agent-fab-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950 leading-none">0</span>
+  </button>
+
+  <!-- MODAL: SHIVSAI SMART ASSISTANT (100% Free Local Agent for Members & Admin) -->
+  <div id="modal-smart-agent" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+    <div class="bg-white w-full sm:max-w-2xl sm:rounded-3xl rounded-t-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] sm:max-h-[88vh] overflow-hidden">
+      <!-- Header -->
+      <div id="smart-agent-header" class="bg-gradient-to-r from-teal-800 via-teal-700 to-emerald-800 text-white px-4 sm:px-5 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-xl shrink-0">🤖</div>
+          <div class="min-w-0">
+            <h3 id="smart-agent-title" class="text-sm sm:text-base font-extrabold leading-tight truncate">शिवसाई स्मार्ट सहाय्यक</h3>
+            <p id="smart-agent-subtitle" class="text-[11px] text-teal-100 truncate">१००% मोफत • मराठी व इंग्लिश • व्हॉईस सपोर्ट</p>
+          </div>
+        </div>
+        <button id="btn-close-smart-agent" data-close="modal-smart-agent" type="button" class="close-modal-btn w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-xl font-bold leading-none shrink-0">&times;</button>
+      </div>
+
+      <!-- Mode Switcher Tabs -->
+      <div class="px-3 sm:px-4 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 flex items-center gap-1.5 shrink-0">
+        <button type="button" data-sa-tab="chat" class="sa-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold transition bg-teal-700 text-white shadow-xs">💬 चॅट व व्हॉईस</button>
+        <button type="button" data-sa-tab="draft" id="sa-tab-btn-draft" class="sa-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">✍️ स्मार्ट अर्ज</button>
+        <button type="button" data-sa-tab="guide" id="sa-tab-btn-guide" class="sa-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">⚖️ सोसायटी नियम</button>
+      </div>
+
+      <!-- TAB 1: CHAT + PERSONAL/ADMIN BRIEFING + VOICE -->
+      <div id="sa-panel-chat" class="sa-panel flex-1 flex flex-col min-h-0 overflow-hidden">
+        <!-- Smart Briefing Strip -->
+        <div id="sa-briefing-card" class="px-3.5 sm:px-4 py-2.5 bg-gradient-to-r from-teal-50/90 to-emerald-50/70 border-b border-teal-100 text-xs shrink-0"></div>
+
+        <!-- Chat Thread -->
+        <div id="sa-chat-log" class="flex-1 overflow-y-auto px-3.5 sm:px-4 py-3 space-y-3 bg-slate-50/60"></div>
+
+        <!-- Quick Tap Smart Chips -->
+        <div id="sa-quick-chips" class="px-3.5 sm:px-4 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto tab-scroll shrink-0"></div>
+
+        <!-- Input Bar with Free Browser Voice Mic -->
+        <form id="sa-chat-form" class="px-3 sm:px-4 py-2.5 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+          <button id="sa-voice-btn" type="button" class="w-10 h-10 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center text-base shrink-0 transition" title="मराठी / इंग्लिशमध्ये बोलून विचारा (मोफत)">🎤</button>
+          <input id="sa-chat-input" type="text" autocomplete="off" placeholder="तुमचा प्रश्न मराठीत किंवा English मध्ये लिहा किंवा बोला..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 bg-slate-50 focus:bg-white" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shrink-0 transition">पाठवा</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: SMART AUTO-DRAFTER (Member Application Writer / Admin Notice & Reminder Writer) -->
+      <div id="sa-panel-draft" class="sa-panel hidden flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/60">
+        <div id="sa-draft-controls" class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-3"></div>
+        <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-slate-800">📄 तयार ड्राफ्ट (हवा असल्यास संपादित करा)</span>
+            <button id="sa-draft-copy-btn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[11px] font-bold transition">📋 कॉपी करा</button>
+          </div>
+          <textarea id="sa-draft-output" rows="9" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm leading-relaxed font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-500 bg-slate-50 focus:bg-white"></textarea>
+          <div id="sa-draft-actions" class="flex flex-wrap items-center gap-2 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: MCS BYE-LAWS GUIDE (Members) & AUTO-AUDIT HEALTH CHECK + BYE-LAWS (Admin) -->
+      <div id="sa-panel-guide" class="sa-panel hidden flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/60">
+        <div id="sa-audit-section" class="hidden space-y-2.5"></div>
+        <div id="sa-byelaws-section" class="space-y-2.5"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: Save Society Water Bill Details -->
   <div id="modal-water-info" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl">
@@ -16960,6 +17029,7 @@
       renderDeposits();
       renderNoc(false);
       if (activeTab === 'nomination') renderNomination(false);
+      if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
     }
 
     function openPayMaintenanceModal(id) {
@@ -17338,6 +17408,8 @@
             currentRole = 'member';
             loggedInFlat = '';
             document.getElementById('login-screen').classList.remove('hidden');
+            closeModal('modal-smart-agent');
+            if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
           }
         });
       }
@@ -17354,6 +17426,8 @@
         }
         populateMemberLoginDropdown();
         document.getElementById('login-screen').classList.remove('hidden');
+        closeModal('modal-smart-agent');
+        if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
       });
 
       // Copy Bank Account & IFSC
@@ -21545,6 +21619,949 @@
         window.addEventListener('online', () => { syncOnlineIndicator(); showToast('🟢 इंटरनेट पुन्हा जोडले गेले!'); });
         window.addEventListener('offline', syncOnlineIndicator);
         syncOnlineIndicator();
+      })();
+
+      // ================= ZERO-COST SMART ASSISTANT ENGINE (MEMBERS + ADMIN CO-PILOT) =================
+      (function initSmartAgentModule() {
+        const fab = document.getElementById('smart-agent-fab');
+        const fabLabel = document.getElementById('smart-agent-fab-label');
+        const fabBadge = document.getElementById('smart-agent-fab-badge');
+        const modal = document.getElementById('modal-smart-agent');
+        const chatLog = document.getElementById('sa-chat-log');
+        const chatForm = document.getElementById('sa-chat-form');
+        const chatInput = document.getElementById('sa-chat-input');
+        const voiceBtn = document.getElementById('sa-voice-btn');
+        const chipsWrap = document.getElementById('sa-quick-chips');
+        const briefingEl = document.getElementById('sa-briefing-card');
+        const draftControls = document.getElementById('sa-draft-controls');
+        const draftOutput = document.getElementById('sa-draft-output');
+        const draftActions = document.getElementById('sa-draft-actions');
+        const auditSection = document.getElementById('sa-audit-section');
+        const byelawsSection = document.getElementById('sa-byelaws-section');
+
+        if (!fab || !modal) return;
+
+        let saActiveTab = 'chat';
+        let saLastRoleKey = '';
+        let saDraftLang = 'mr';
+        let saDraftTemplate = '';
+        let saVoiceRec = null;
+        let saVoiceListening = false;
+
+        const MCS_BYELAWS = [
+          {
+            id: 'nomination',
+            q: '१. वारसदार नोंदणी (Nomination — उपविधी क्र. ३२)',
+            a: 'प्रत्येक सभासदाने Form No. 14 (३ प्रतींमध्ये) भरून सोसायटीकडे वारसदार नोंदणी करणे अत्यंत आवश्यक आहे. यासाठी नाममात्र ₹१०० नोंदणी शुल्क (दुसऱ्यांदा बदल केल्यास) लागू होते. आपल्या ॲपमधील "नॉमिनेशन फॉर्म" टॅबमधून मराठी किंवा इंग्लिश फॉर्म थेट PDF काढता येतो.'
+          },
+          {
+            id: 'tenant',
+            q: '२. भाडेकरू ठेवण्याचे नियम व Non-Occupancy Charges (उपविधी क्र. ४३)',
+            a: 'फ्लॅट भाड्याने देताना सोसायटीची पूर्वपरवानगी (NOC), नोंदणीकृत भाडेकरार (Registered Leave & License) आणि पोलीस व्हेरिफिकेशन प्रत सादर करणे बंधनकारक आहे. Non-Occupancy Charges हे सेवा शुल्काच्या (Service Charges) कमाल १०% पर्यंत आकारले जाऊ शकतात.'
+          },
+          {
+            id: 'interest',
+            q: '३. देखभाल शुल्क उशीरा भरल्यास व्याज नियम (उपविधी क्र. ७१)',
+            a: 'मासिक देखभाल बिल दिलेल्या अंतिम तारखेपूर्वी भरणे आवश्यक आहे. थकबाकी राहिल्यास महाराष्ट्र सहकारी संस्था उपविधीनुसार वार्षिक कमाल २१% पर्यंत साधे व्याज (Simple Interest) आकारण्याचा अधिकार सोसायटीला असतो.'
+          },
+          {
+            id: 'leakage',
+            q: '४. फ्लॅट दुरुस्ती, रिनोव्हेशन व पाणी गळती नियम (उपविधी क्र. १५८–१६०)',
+            a: 'फ्लॅटमधील अंतर्गत दुरुस्तीसाठी सोसायटीची लेखी पूर्वपरवानगी आवश्यक आहे व कामाची वेळ सहसा सकाळी ९ ते संध्याकाळी ६ असते. बाह्य भिंती/टेरेस गळती सोसायटीच्या निधीतून केली जाते, तर वरच्या फ्लॅटच्या बाथरूम/नल गळतीसाठी संबंधित सभासद जबाबदार असतो.'
+          },
+          {
+            id: 'noc_sale',
+            q: '५. बँक कर्ज, वीज बिल नाव बदल व फ्लॅट विक्री NOC (उपविधी क्र. ३८)',
+            a: 'कोणत्याही प्रकारचे NOC प्रमाणपत्र मिळविण्यासाठी संबंधित फ्लॅटची संपूर्ण देखभाल थकबाकी शून्य (₹०) असणे आवश्यक आहे. ॲपमधील "NOC प्रमाणपत्र" टॅबमधून तुम्ही थेट ॲडमिनकडे परवानगीची विनंती पाठवू शकता.'
+          },
+          {
+            id: 'parking',
+            q: '६. पार्किंग, स्वच्छता व ध्वनी शिस्त नियम',
+            a: 'वाहने नेमून दिलेल्या जागेतच पार्क करावीत, प्रवेशद्वार किंवा जिना अडवू नये. कचरा ओला व सुका वेगळा द्यावा आणि रात्री १० ते सकाळी ६ दरम्यान शांतता राखावी.'
+          }
+        ];
+
+        function getMemberOwnRecord() {
+          if (!loggedInFlat) return null;
+          return (state.members || []).find(m => String(m.flat) === String(loggedInFlat)) || null;
+        }
+
+        function getMemberOwnBills() {
+          if (!loggedInFlat) return [];
+          return (state.maintenance || [])
+            .filter(b => String(b.flat) === String(loggedInFlat))
+            .sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+        }
+
+        function getAdminSocietyAudit() {
+          const members = state.members || [];
+          const missingPhones = members.filter(m => !String(m.phone || '').replace(/\D/g, ''));
+          const missingNominees = members.filter(m => !String(m.nomineeName || '').trim());
+          const currMonth = getCurrentMarathiMonth();
+          const currMonthBills = (state.maintenance || []).filter(b => b.month === currMonth);
+          const pendingLatest = getLatestPendingBillsByFlat();
+          const over3000 = getOver3000MaintenanceAlerts();
+          const urgent15 = getUrgent15DayTenantAlerts();
+          const pendingTenantNoc = (state.tenants || []).filter(t => (t.nocStatus || 'बाकी') !== 'मिळाले');
+          const openComplaints = (state.complaints || []).filter(c => c.status !== 'निराकरण झाले');
+          const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
+          const bpPending = Object.values(getBpAccessMap()).filter(e => e && e.reqStatus === 'pending');
+          const nocPending = Object.values(getNocAccessMap()).filter(e => e && e.reqStatus === 'pending');
+          const mobMap = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
+          const mobPending = Object.keys(mobMap).filter(k => k.startsWith('__mob_') && mobMap[k] && mobMap[k].reqStatus === 'pending');
+
+          const maturingDeps = [];
+          if (typeof welfare !== 'undefined' && Array.isArray(welfare.deposits) && typeof depCalc === 'function') {
+            const now = new Date();
+            welfare.deposits.forEach(d => {
+              const c = depCalc(d, now);
+              if (c && c.daysLeft != null && c.daysLeft <= 45) {
+                maturingDeps.push({ dep: d, calc: c });
+              }
+            });
+          }
+
+          const totalIssues =
+            (missingPhones.length ? 1 : 0) +
+            (missingNominees.length ? 1 : 0) +
+            (currMonthBills.length === 0 ? 1 : 0) +
+            (over3000.length ? 1 : 0) +
+            (urgent15.length ? 1 : 0) +
+            (openComplaints.length ? 1 : 0) +
+            ((accPending.length + bpPending.length + nocPending.length + mobPending.length) ? 1 : 0) +
+            (maturingDeps.length ? 1 : 0);
+
+          return {
+            members, missingPhones, missingNominees, currMonth, currMonthBills,
+            pendingLatest, over3000, urgent15, pendingTenantNoc, openComplaints,
+            accPending, bpPending, nocPending, mobPending, maturingDeps, totalIssues,
+            totalPendingReqs: accPending.length + bpPending.length + nocPending.length + mobPending.length
+          };
+        }
+
+        function computeAdminFinanceSnapshot() {
+          const txns = state.transactions || [];
+          let income = 0, expense = 0;
+          txns.forEach(t => {
+            if (t.type === 'जमा') income += Number(t.amount || 0);
+            else expense += Number(t.amount || 0);
+          });
+          const balance = income - expense;
+          const l = state.loan || {};
+          const lMode = l.calcMode || (l.autoReduce === false ? 'manual' : 'auto');
+          const lAuto = typeof computeAutomatedLoan === 'function' ? computeAutomatedLoan(l) : { remaining: Number(l.remainingAmount || 0) };
+          const loanRem = lMode === 'manual' ? Number(l.remainingAmount || 0) : Number(lAuto.remaining || 0);
+          let depVal = 0, depCount = 0;
+          if (typeof welfare !== 'undefined' && Array.isArray(welfare.deposits) && typeof depCalc === 'function') {
+            depCount = welfare.deposits.length;
+            const now = new Date();
+            welfare.deposits.forEach(d => { depVal += Number((depCalc(d, now) || {}).value || 0); });
+          }
+          return { income, expense, balance, loanRem, depVal, depCount };
+        }
+
+        function syncSmartAgentUI() {
+          const loginScr = document.getElementById('login-screen');
+          const isLoggedIn = loginScr && loginScr.classList.contains('hidden');
+          if (!isLoggedIn) {
+            fab.classList.add('hidden');
+            fab.classList.remove('inline-flex');
+            return;
+          }
+          fab.classList.remove('hidden');
+          fab.classList.add('inline-flex');
+
+          const admin = isAdmin();
+          if (fabLabel) fabLabel.textContent = admin ? 'ॲडमिन सहाय्यक' : 'स्मार्ट सहाय्यक';
+          const titleEl = document.getElementById('smart-agent-title');
+          const subEl = document.getElementById('smart-agent-subtitle');
+          const tabDraftBtn = document.getElementById('sa-tab-btn-draft');
+          const tabGuideBtn = document.getElementById('sa-tab-btn-guide');
+          if (titleEl) titleEl.textContent = admin ? 'ॲडमिन स्मार्ट को-पायलट (Co-Pilot)' : `शिवसाई स्मार्ट सहाय्यक • फ्लॅट B/${loggedInFlat || ''}`;
+          if (subEl) subEl.textContent = admin ? 'झटपट हिशोब • स्मार्ट नोटीस • ऑटो ऑडिट (१००% मोफत)' : 'तुमची बिले • स्मार्ट अर्ज • सोसायटी नियम (१००% मोफत)';
+          if (tabDraftBtn) tabDraftBtn.textContent = admin ? '📝 स्मार्ट नोटीस' : '✍️ स्मार्ट अर्ज';
+          if (tabGuideBtn) tabGuideBtn.textContent = admin ? '🔍 ऑडिट व नियम' : '⚖️ सोसायटी नियम';
+
+          if (fabBadge) {
+            if (admin) {
+              const au = getAdminSocietyAudit();
+              const urgentCnt = au.urgent15.length + au.over3000.length + au.totalPendingReqs + au.openComplaints.length;
+              if (urgentCnt > 0) {
+                fabBadge.textContent = String(urgentCnt);
+                fabBadge.classList.remove('hidden');
+              } else {
+                fabBadge.classList.add('hidden');
+              }
+            } else {
+              const myPending = getLatestPendingBillsByFlat().find(b => String(b.flat) === String(loggedInFlat));
+              if (myPending && Number(myPending.currentBalance || 0) > 0) {
+                fabBadge.textContent = '!';
+                fabBadge.classList.remove('hidden');
+              } else {
+                fabBadge.classList.add('hidden');
+              }
+            }
+          }
+
+          if (!modal.classList.contains('hidden')) {
+            renderSmartAgentBriefing();
+            renderSmartAgentGuideAndAudit();
+          }
+        }
+        window.syncSmartAgentUI = syncSmartAgentUI;
+
+        function setSmartAgentTab(tab) {
+          saActiveTab = tab;
+          document.querySelectorAll('.sa-tab-btn').forEach(btn => {
+            const active = btn.dataset.saTab === tab;
+            btn.className = active
+              ? 'sa-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold transition bg-teal-700 text-white shadow-xs'
+              : 'sa-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-extrabold transition bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+          });
+          document.querySelectorAll('.sa-panel').forEach(p => p.classList.add('hidden'));
+          const panel = document.getElementById('sa-panel-' + tab);
+          if (panel) panel.classList.remove('hidden');
+          if (tab === 'draft') renderSmartDrafter();
+          if (tab === 'guide') renderSmartAgentGuideAndAudit();
+        }
+
+        function renderSmartAgentBriefing() {
+          if (!briefingEl) return;
+          if (isAdmin()) {
+            const au = getAdminSocietyAudit();
+            const pendAmt = au.pendingLatest.reduce((s, b) => s + Number(b.currentBalance || 0), 0);
+            briefingEl.innerHTML = `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="font-extrabold text-teal-950">📊 आजचा ॲडमिन सारांश:</div>
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                  <span class="px-2 py-0.5 rounded-full ${au.pendingLatest.length ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'}">थकीत: ${au.pendingLatest.length} (${escapeHtml(formatINR(pendAmt))})</span>
+                  <span class="px-2 py-0.5 rounded-full ${au.urgent15.length ? 'bg-amber-100 text-amber-900' : 'bg-slate-100 text-slate-600'}">१५-दिवस करार: ${au.urgent15.length}</span>
+                  <span class="px-2 py-0.5 rounded-full ${au.totalPendingReqs ? 'bg-indigo-100 text-indigo-900' : 'bg-slate-100 text-slate-600'}">विनंत्या: ${au.totalPendingReqs}</span>
+                  <span class="px-2 py-0.5 rounded-full ${au.openComplaints.length ? 'bg-orange-100 text-orange-900' : 'bg-slate-100 text-slate-600'}">तक्रारी: ${au.openComplaints.length}</span>
+                </div>
+              </div>`;
+          } else {
+            const myPend = getLatestPendingBillsByFlat().find(b => String(b.flat) === String(loggedInFlat));
+            const myTen = (state.tenants || []).find(t => String(t.flat) === String(loggedInFlat));
+            const openPolls = (state.polls || []).filter(p => !p.closed).length;
+            const latestNotice = (state.notices || [])[0];
+            const dueBadge = myPend && Number(myPend.currentBalance || 0) > 0
+              ? `<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-extrabold">⏳ थकबाकी: ${escapeHtml(formatINR(myPend.currentBalance))}</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold">✅ थकबाकी शून्य (₹०)</span>`;
+            const tenBadge = myTen
+              ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">🏠 भाडेकरार: ${escapeHtml(myTen.toDate || 'नोंद आहे')}</span>`
+              : '';
+            briefingEl.innerHTML = `
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="font-extrabold text-teal-950">✨ फ्लॅट B/${escapeHtml(loggedInFlat || '')}:</span>
+                ${dueBadge}
+                ${tenBadge}
+                ${openPolls ? `<span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 font-bold">🗳️ ${openPolls} मतदान सुरू</span>` : ''}
+                ${latestNotice ? `<span class="text-slate-600 truncate max-w-[220px]">📢 ${escapeHtml(latestNotice.title || '')}</span>` : ''}
+              </div>`;
+          }
+        }
+
+        function renderQuickChips() {
+          if (!chipsWrap) return;
+          const chips = isAdmin()
+            ? [
+                { label: '📊 आजचा हिशोब सारांश', q: 'आजचा हिशोब सारांश' },
+                { label: '⏳ या महिन्याचे बाकीदार', q: 'बाकीदार यादी दाखवा' },
+                { label: '🔴 ₹३,०००+ थकबाकीदार', q: '३००० पेक्षा जास्त थकबाकी' },
+                { label: '📋 १५-दिवस भाडेकरार', q: '१५ दिवसांत संपणारे भाडेकरार' },
+                { label: '🔔 पेंडिंग विनंत्या', q: 'पेंडिंग विनंत्या आणि तक्रारी' },
+                { label: '🏦 बँक, FD व कर्ज', q: 'बँक शिल्लक FD आणि कर्ज' },
+                { label: '🔍 ऑडिट हेल्थ चेक', q: 'ऑडिट हेल्थ चेक' }
+              ]
+            : [
+                { label: '💰 माझी थकबाकी', q: 'माझी थकबाकी किती आहे?' },
+                { label: '🧾 शेवटची पावती', q: 'माझी शेवटची पावती दाखवा' },
+                { label: '🏠 माझा भाडेकरार', q: 'माझ्या भाडेकराराची माहिती' },
+                { label: '👨‍👩‍👧 माझा नॉमिनी', q: 'माझा नॉमिनी कोण आहे?' },
+                { label: '📢 शेवटची सूचना', q: 'सोसायटीची शेवटची सूचना' },
+                { label: '📞 कमिटी संपर्क', q: 'कमिटी संपर्क नंबर' },
+                { label: '⚖️ सोसायटी नियम', q: 'सोसायटीचे मुख्य नियम' }
+              ];
+          chipsWrap.innerHTML = chips.map(c =>
+            `<button type="button" data-sa-chip="${escapeHtml(c.q)}" class="sa-chip-btn px-2.5 py-1.5 rounded-full bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-[11px] font-bold whitespace-nowrap transition shrink-0">${escapeHtml(c.label)}</button>`
+          ).join('');
+        }
+
+        function appendChatBubble(role, htmlBody, actions) {
+          if (!chatLog) return;
+          const wrap = document.createElement('div');
+          wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+          if (role === 'user') {
+            wrap.innerHTML = `<div class="max-w-[85%] rounded-2xl rounded-tr-sm bg-teal-700 text-white px-3.5 py-2 text-xs sm:text-sm font-medium shadow-xs">${escapeHtml(htmlBody)}</div>`;
+          } else {
+            const actHtml = Array.isArray(actions) && actions.length
+              ? `<div class="flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-100">${actions.map(a => {
+                  if (a.href) {
+                    return `<a href="${escapeHtml(a.href)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">${escapeHtml(a.label)}</a>`;
+                  }
+                  return `<button type="button" data-sa-action="${escapeHtml(a.action)}" data-sa-val="${escapeHtml(a.val || '')}" class="sa-act-btn px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-[11px] font-bold transition">${escapeHtml(a.label)}</button>`;
+                }).join('')}</div>`
+              : '';
+            wrap.innerHTML = `
+              <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-white border border-slate-200 px-3.5 py-2.5 text-xs sm:text-sm text-slate-800 shadow-xs leading-relaxed">
+                ${htmlBody}
+                ${actHtml}
+              </div>`;
+          }
+          chatLog.appendChild(wrap);
+          chatLog.scrollTop = chatLog.scrollHeight;
+        }
+
+        function resolveSmartAgentQuery(rawQuery) {
+          const q = String(rawQuery || '').trim().toLowerCase();
+          const admin = isAdmin();
+
+          if (admin) {
+            if (/थकबाकी|बाकीदार|pending|due|unpaid|३०००|3000|defaulter|कोणाचे बिल/.test(q)) {
+              const only3k = /३०००|३,०००|3000|जास्त|over/.test(q);
+              const list = only3k ? getOver3000MaintenanceAlerts() : getLatestPendingBillsByFlat();
+              const total = list.reduce((s, b) => s + Number(b.currentBalance || 0), 0);
+              if (!list.length) {
+                return {
+                  html: `<div class="font-bold text-emerald-800">🎉 उत्तम! सध्या ${only3k ? '₹३,००० पेक्षा जास्त' : 'कोणतीही'} देखभाल थकबाकी नाही.</div>`,
+                  actions: [{ label: '💰 देखभाल विभाग उघडा', action: 'tab', val: 'maintenance' }]
+                };
+              }
+              const rows = list.slice(0, 10).map(b =>
+                `<div class="flex justify-between gap-2 py-0.5 border-b border-slate-100 text-xs"><span><strong>B/${escapeHtml(b.flat)}</strong> — ${escapeHtml(b.name)}</span><span class="font-extrabold text-rose-700">${escapeHtml(formatINR(b.currentBalance))}</span></div>`
+              ).join('');
+              const waLines = list.map((b, i) => `${i + 1}) फ्लॅट B/${b.flat} (${b.name}) — ${formatINR(b.currentBalance)}`).join('\n');
+              const waMsg = `🏢 *शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि.*\n\n📌 *देखभाल शुल्क थकबाकी आठवण (${getCurrentMarathiMonth()}):*\n${waLines}\n\nएकूण थकीत: ${formatINR(total)}\nकृपया आपले देखभाल शुल्क लवकरात लवकर जमा करावे.\n— व्यवस्थापन समिती`;
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1.5">${only3k ? '🔴 ₹३,००० पेक्षा जास्त थकबाकीदार' : '⏳ एकूण थकबाकीदार यादी'} (${list.length} फ्लॅट • ${escapeHtml(formatINR(total))})</div>${rows}${list.length > 10 ? `<div class="text-[11px] text-slate-500 mt-1">...आणि आणखी ${list.length - 10} फ्लॅट</div>` : ''}`,
+                actions: [
+                  { label: '💬 WhatsApp ग्रुप रिमाइंडर', href: buildWhatsAppGroupUrl(waMsg) },
+                  { label: '💰 देखभाल विभाग पहा', action: 'tab', val: 'maintenance' }
+                ]
+              };
+            }
+
+            if (/भाडेकर|करार|tenant|rent|agreement|१५|15/.test(q)) {
+              const urgent = getUrgent15DayTenantAlerts();
+              const allT = state.tenants || [];
+              const listHtml = urgent.length
+                ? urgent.map(t => `<div class="text-xs py-0.5">• <strong>B/${escapeHtml(t.flat)} (${escapeHtml(t.name)})</strong> — ${t.expired ? `<span class="text-rose-700 font-bold">मुदत संपली (${escapeHtml(t.toDate)})</span>` : `<span class="text-amber-800 font-bold">${t.diffDays} दिवसांत संपणार (${escapeHtml(t.toDate)})</span>`}</div>`).join('')
+                : '<div class="text-xs text-emerald-700 font-bold">✅ पुढील १५ दिवसांत कोणताही भाडेकरार संपत नाही!</div>';
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1">🏠 भाडेकरू व भाडेकरार स्थिती (एकूण ${allT.length} भाडेकरू)</div>${listHtml}`,
+                actions: [{ label: '🏠 भाडेकरू विभाग उघडा', action: 'tab', val: 'tenants' }]
+              };
+            }
+
+            if (/विनंत|तक्रार|request|approval|complaint|अप्रूव्हल|पेंडिंग/.test(q)) {
+              const au = getAdminSocietyAudit();
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1">🔔 प्रलंबित विनंत्या व तक्रारी</div>
+                  <div class="text-xs space-y-1">
+                    <div>• आर्थिक हिशोब विनंत्या: <strong>${au.accPending.length}</strong></div>
+                    <div>• NOC परवानगी विनंत्या: <strong>${au.nocPending.length}</strong></div>
+                    <div>• ब्ल्यूप्रिंट परवानगी विनंत्या: <strong>${au.bpPending.length}</strong></div>
+                    <div>• मोबाईल नंबर बदल विनंत्या: <strong>${au.mobPending.length}</strong></div>
+                    <div>• प्रलंबित सभासद तक्रारी: <strong>${au.openComplaints.length}</strong></div>
+                  </div>`,
+                actions: [
+                  { label: '📜 NOC विभाग', action: 'tab', val: 'noc' },
+                  { label: '💬 तक्रारी पहा', action: 'tab', val: 'community' },
+                  { label: '📊 आर्थिक हिशोब', action: 'tab', val: 'accounting' }
+                ]
+              };
+            }
+
+            if (/बँक|हिशोब|शिल्लक|fd|rd|कर्ज|loan|balance|सारांश|summary|अहवाल/.test(q)) {
+              const f = computeAdminFinanceSnapshot();
+              const au = getAdminSocietyAudit();
+              const pendAmt = au.pendingLatest.reduce((s, b) => s + Number(b.currentBalance || 0), 0);
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1.5">🏦 सोसायटी आर्थिक सारांश (आजपर्यंत)</div>
+                  <div class="grid grid-cols-2 gap-1.5 text-xs">
+                    <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-[10px] text-emerald-700">एकूण जमा</div><div class="font-extrabold text-emerald-900">${escapeHtml(formatINR(f.income))}</div></div>
+                    <div class="p-2 rounded-lg bg-rose-50 border border-rose-200"><div class="text-[10px] text-rose-700">एकूण खर्च</div><div class="font-extrabold text-rose-900">${escapeHtml(formatINR(f.expense))}</div></div>
+                    <div class="p-2 rounded-lg bg-teal-50 border border-teal-200"><div class="text-[10px] text-teal-700">निव्वळ शिल्लक</div><div class="font-extrabold text-teal-900">${escapeHtml(formatINR(f.balance))}</div></div>
+                    <div class="p-2 rounded-lg bg-amber-50 border border-amber-200"><div class="text-[10px] text-amber-800">शिल्लक कर्ज</div><div class="font-extrabold text-amber-950">${escapeHtml(formatINR(f.loanRem))}</div></div>
+                  </div>
+                  <div class="text-xs mt-2 text-slate-700">• देखभाल थकबाकी: <strong>${au.pendingLatest.length} फ्लॅट (${escapeHtml(formatINR(pendAmt))})</strong>${f.depCount ? `<br>• FD / RD (${f.depCount}): <strong>${escapeHtml(formatINR(Math.round(f.depVal)))}</strong>` : ''}</div>`,
+                actions: [
+                  { label: '📊 मासिक अहवाल PDF', action: 'monthly-report' },
+                  { label: '📒 आर्थिक हिशोब', action: 'tab', val: 'accounting' },
+                  { label: '🏦 FD / RD पहा', action: 'tab', val: 'deposits' }
+                ]
+              };
+            }
+
+            if (/ऑडिट|हेल्थ|चूक|audit|health|check|अपूर्ण/.test(q)) {
+              const au = getAdminSocietyAudit();
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1">🔍 सोसायटी ऑटो-ऑडिट सारांश</div>
+                  <div class="text-xs space-y-1">
+                    <div>• मोबाइल नंबर नसलेले सभासद: <strong>${au.missingPhones.length}</strong></div>
+                    <div>• नॉमिनी नोंद अपूर्ण फ्लॅट: <strong>${au.missingNominees.length}</strong></div>
+                    <div>• ${escapeHtml(au.currMonth)} बिले तयार: <strong>${au.currMonthBills.length} / ${au.members.length}</strong></div>
+                    <div>• ४५ दिवसांत मॅच्युअर होणाऱ्या FD/RD: <strong>${au.maturingDeps.length}</strong></div>
+                    <div>• १५-दिवस भाडेकरार अलर्ट: <strong>${au.urgent15.length}</strong></div>
+                  </div>`,
+                actions: [{ label: '🔍 संपूर्ण ऑडिट रिपोर्ट पहा', action: 'sa-tab', val: 'guide' }]
+              };
+            }
+
+            if (/नोटीस|सूचना|notice|मीटिंग|meeting|ड्राफ्ट|draft/.test(q)) {
+              return {
+                html: `<div class="font-bold text-slate-900">📝 तुम्ही १ क्लिकवर अधिकृत मराठी सूचना / मीटिंग नोटीस तयार करून थेट सूचना फलकावर पब्लिश करू शकता!</div>`,
+                actions: [{ label: '📝 स्मार्ट नोटीस रायटर उघडा', action: 'sa-tab', val: 'draft' }]
+              };
+            }
+          }
+
+          if (!admin && /थकबाकी|बिल|देणे|pending|due|bill|maintenance|देखभाल|भर/.test(q)) {
+            const myPend = getLatestPendingBillsByFlat().find(b => String(b.flat) === String(loggedInFlat));
+            const ownBills = getMemberOwnBills();
+            const latest = ownBills[0];
+            if (myPend && Number(myPend.currentBalance || 0) > 0) {
+              return {
+                html: `<div class="font-extrabold text-rose-800 mb-1">⏳ फ्लॅट B/${escapeHtml(loggedInFlat)} — देखभाल शुल्क स्थिती</div>
+                  <div class="text-xs space-y-1">
+                    <div>• शेवटचा बिल महिना: <strong>${escapeHtml(myPend.month || '—')}</strong></div>
+                    <div>• सध्याची थकबाकी: <strong class="text-rose-700 text-sm">${escapeHtml(formatINR(myPend.currentBalance))}</strong></div>
+                  </div>`,
+                actions: [
+                  ...(latest ? [{ label: '🧾 बिल / पावती PDF उघडा', action: 'receipt', val: String(latest.id) }] : []),
+                  { label: '💰 सर्व बिले पहा', action: 'tab', val: 'maintenance' }
+                ]
+              };
+            }
+            return {
+              html: `<div class="font-extrabold text-emerald-800 mb-1">✅ अभिनंदन! फ्लॅट B/${escapeHtml(loggedInFlat)} ची कोणतीही थकबाकी शिल्लक नाही (₹०).</div>
+                ${latest ? `<div class="text-xs text-slate-600">शेवटचे बिल: <strong>${escapeHtml(latest.month)}</strong> (${escapeHtml(latest.status)})</div>` : ''}`,
+              actions: latest ? [{ label: '🧾 शेवटची पावती PDF डाउनलोड', action: 'receipt', val: String(latest.id) }] : [{ label: '💰 देखभाल विभाग', action: 'tab', val: 'maintenance' }]
+            };
+          }
+
+          if (!admin && /पावती|receipt|pdf|डाउनलोड|download/.test(q)) {
+            const ownBills = getMemberOwnBills();
+            const paid = ownBills.find(b => b.status === 'भरलेले' || Number(b.paidAmount || 0) > 0) || ownBills[0];
+            if (!paid) {
+              return {
+                html: `<div class="text-xs">फ्लॅट B/${escapeHtml(loggedInFlat)} साठी अद्याप कोणतीही पावती नोंद उपलब्ध नाही.</div>`,
+                actions: [{ label: '💰 देखभाल विभाग उघडा', action: 'tab', val: 'maintenance' }]
+              };
+            }
+            return {
+              html: `<div class="font-extrabold text-slate-900 mb-1">🧾 तुमची शेवटची पावती उपलब्ध आहे!</div>
+                <div class="text-xs">• महिना: <strong>${escapeHtml(paid.month)}</strong><br>• स्थिती: <strong>${escapeHtml(paid.status)}</strong> • रक्कम: <strong>${escapeHtml(formatINR(paid.paidAmount || paid.amount))}</strong></div>`,
+              actions: [{ label: '⬇️ पावती उघडा व PDF डाउनलोड करा', action: 'receipt', val: String(paid.id) }]
+            };
+          }
+
+          if (!admin && /भाडेकर|करार|tenant|rent|agreement/.test(q)) {
+            const myTenants = (state.tenants || []).filter(t => String(t.flat) === String(loggedInFlat));
+            if (!myTenants.length) {
+              return {
+                html: `<div class="text-xs">फ्लॅट B/${escapeHtml(loggedInFlat)} साठी सध्या कोणतीही भाडेकरू नोंद नाही. नवीन भाडेकरू ठेवण्यासाठी तुम्ही "✍️ स्मार्ट अर्ज" मधून सोसायटीला कळवू शकता.</div>`,
+                actions: [{ label: '✍️ भाडेकरू माहिती अर्ज तयार करा', action: 'sa-tab', val: 'draft' }]
+              };
+            }
+            const t = myTenants[0];
+            const st = getAgreementStatus(t.toDate);
+            return {
+              html: `<div class="font-extrabold text-slate-900 mb-1">🏠 फ्लॅट B/${escapeHtml(loggedInFlat)} — भाडेकरार माहिती</div>
+                <div class="text-xs space-y-0.5">
+                  <div>• भाडेकरू: <strong>${escapeHtml(t.name)}</strong></div>
+                  <div>• करार कालावधी: <strong>${escapeHtml(t.fromDate || '—')} ते ${escapeHtml(t.toDate || '—')}</strong></div>
+                  <div>• स्थिती: <strong>${escapeHtml(st.label)}</strong> ${st.subText ? `(${escapeHtml(st.subText)})` : ''}</div>
+                  <div>• NOC स्थिती: <strong>${escapeHtml(t.nocStatus || 'बाकी')}</strong></div>
+                </div>`,
+              actions: [{ label: '🏠 भाडेकरू विभाग पहा', action: 'tab', val: 'tenants' }]
+            };
+          }
+
+          if (/नॉमिनी|वारस|nominee|nomination|form 14|फॉर्म १४/.test(q)) {
+            const mem = getMemberOwnRecord();
+            if (!admin && mem) {
+              return {
+                html: `<div class="font-extrabold text-slate-900 mb-1">👨‍👩‍👧 फ्लॅट B/${escapeHtml(loggedInFlat)} — वारसदार (Nominee) नोंद</div>
+                  <div class="text-xs">${mem.nomineeName ? `• नोंदवलेले वारसदार: <strong>${escapeHtml(mem.nomineeName)}</strong> (${escapeHtml(mem.nomineeRelation || '—')} • ${escapeHtml(mem.nomineeSharePct || '100%')})` : '⚠️ तुमच्या फ्लॅटसाठी अद्याप वारसदार (Nominee) नोंद झालेली नाही. कृपया Form No. 14 भरून सोसायटीकडे सादर करा.'}</div>`,
+                actions: [{ label: '📝 नॉमिनेशन फॉर्म (Form 14) उघडा', action: 'tab', val: 'nomination' }]
+              };
+            }
+            return {
+              html: `<div class="text-xs"><strong>उपविधी क्र. ३२</strong> नुसार नॉमिनेशन फॉर्म (Form No. 14) मराठी व इंग्लिश दोन्ही भाषांमध्ये थेट PDF डाउनलोड करण्यासाठी उपलब्ध आहे.</div>`,
+              actions: [{ label: '📝 नॉमिनेशन फॉर्म उघडा', action: 'tab', val: 'nomination' }]
+            };
+          }
+
+          if (/noc|ना हरकत|प्रमाणपत्र|कर्ज|loan|वीज/.test(q)) {
+            return {
+              html: `<div class="text-xs"><strong>📜 ना हरकत प्रमाणपत्र (NOC):</strong> बँक कर्ज, वीज बिल नाव बदल, घरपट्टी किंवा फ्लॅट विक्रीसाठी ॲपमधील <strong>NOC प्रमाणपत्र</strong> विभागातून तुम्ही परवानगी विनंती पाठवून अधिकृत A4 PDF मिळवू शकता.</div>`,
+              actions: [{ label: '📜 NOC विभाग उघडा', action: 'tab', val: 'noc' }]
+            };
+          }
+
+          if (/सूचना|नोटीस|notice|announcement/.test(q)) {
+            const notices = (state.notices || []).slice(0, 3);
+            if (!notices.length) {
+              return { html: '<div class="text-xs">सध्या सूचना फलकावर कोणतीही नवीन सूचना नाही.</div>', actions: [] };
+            }
+            const html = `<div class="font-extrabold text-slate-900 mb-1">📢 सोसायटीच्या ताज्या सूचना</div>` +
+              notices.map(n => `<div class="py-1 border-b border-slate-100 text-xs"><strong>${escapeHtml(n.title)}</strong> <span class="text-[10px] text-slate-500">(${escapeHtml(n.date || '')})</span><div class="text-slate-600 line-clamp-2">${escapeHtml(n.body || '')}</div></div>`).join('');
+            return { html, actions: [{ label: '📢 सर्व सूचना पहा', action: 'tab', val: 'notices' }] };
+          }
+
+          if (/कमिटी|अध्यक्ष|सचिव|खजिनदार|संपर्क|नंबर|phone|contact|committee|chairman|secretary/.test(q)) {
+            const comm = Array.isArray(state.committee) ? state.committee : [];
+            const html = comm.length
+              ? `<div class="font-extrabold text-slate-900 mb-1">📞 व्यवस्थापन समिती संपर्क</div>` +
+                comm.map(c => `<div class="text-xs py-0.5">• <strong>${escapeHtml(c.role)}:</strong> ${escapeHtml(c.name)} ${c.flat ? `(B/${escapeHtml(c.flat)})` : ''} ${c.phone ? `— <a href="tel:${escapeHtml(c.phone)}" class="text-teal-700 font-bold underline">${escapeHtml(c.phone)}</a>` : ''}</div>`).join('')
+              : '<div class="text-xs">व्यवस्थापन समिती संपर्क तपशील डॅशबोर्डवर उपलब्ध आहेत.</div>';
+            return { html, actions: [{ label: '🏠 डॅशबोर्ड पहा', action: 'tab', val: 'dashboard' }] };
+          }
+
+          if (/नियम|उपविधी|rule|bye|law|पार्किंग|व्याज|गळती|रिनोव्हेशन/.test(q)) {
+            const hit = MCS_BYELAWS.find(b => q.includes('नॉमि') && b.id === 'nomination' || q.includes('व्याज') && b.id === 'interest' || q.includes('पार्किंग') && b.id === 'parking' || (q.includes('गळती') || q.includes('रिनोव्ह')) && b.id === 'leakage');
+            if (hit) {
+              return {
+                html: `<div class="font-extrabold text-teal-900 mb-1">⚖️ ${escapeHtml(hit.q)}</div><div class="text-xs">${escapeHtml(hit.a)}</div>`,
+                actions: [{ label: '⚖️ सर्व सोसायटी नियम पहा', action: 'sa-tab', val: 'guide' }]
+              };
+            }
+            return {
+              html: `<div class="font-extrabold text-slate-900 mb-1">⚖️ महाराष्ट्र सहकारी गृहनिर्माण उपविधी (MCS Bye-Laws)</div><div class="text-xs">वारसदार नोंदणी, भाडेकरू नियम, व्याज नियम, रिनोव्हेशन, पार्किंग आणि NOC विषयी सर्व नियम खालील बटनावर क्लिक करून वाचा.</div>`,
+              actions: [{ label: '⚖️ नियम मार्गदर्शक उघडा', action: 'sa-tab', val: 'guide' }]
+            };
+          }
+
+          if (/अर्ज|तक्रार|application|complaint|ड्राफ्ट|draft/.test(q)) {
+            return {
+              html: `<div class="text-xs">✍️ तुम्ही <strong>स्मार्ट अर्ज रायटर</strong> वापरून १ क्लिकवर पाणी गळती, पार्किंग, रिनोव्हेशन किंवा NOC चा अधिकृत मराठी/इंग्लिश अर्ज तयार करू शकता!</div>`,
+              actions: [{ label: '✍️ स्मार्ट अर्ज उघडा', action: 'sa-tab', val: 'draft' }]
+            };
+          }
+
+          return {
+            html: admin
+              ? `<div class="text-xs">मी तुमचा <strong>ॲडमिन स्मार्ट को-पायलट</strong> आहे! तुम्ही खालीलपैकी काहीही विचारू शकता:<br>• <em>"या महिन्याचे बाकीदार दाखवा"</em> / <em>"₹३०००+ थकबाकी"</em><br>• <em>"आजचा हिशोब सारांश"</em> / <em>"बँक, FD व कर्ज"</em><br>• <em>"१५-दिवस भाडेकरार"</em> / <em>"पेंडिंग विनंत्या"</em> / <em>"ऑडिट हेल्थ चेक"</em></div>`
+              : `<div class="text-xs">मी तुमचा <strong>शिवसाई स्मार्ट सहाय्यक</strong> आहे! तुम्ही मला खालीलपैकी काहीही विचारू शकता:<br>• <em>"माझी थकबाकी किती आहे?"</em> / <em>"माझी शेवटची पावती"</em><br>• <em>"माझा भाडेकरार"</em> / <em>"माझा नॉमिनी"</em> / <em>"NOC"</em><br>• <em>"शेवटची सूचना"</em> / <em>"कमिटी संपर्क"</em> / <em>"सोसायटी नियम"</em></div>`,
+            actions: [
+              { label: admin ? '📝 स्मार्ट नोटीस रायटर' : '✍️ स्मार्ट अर्ज रायटर', action: 'sa-tab', val: 'draft' },
+              { label: admin ? '🔍 ऑटो ऑडिट पहा' : '⚖️ सोसायटी नियम', action: 'sa-tab', val: 'guide' }
+            ]
+          };
+        }
+
+        function handleSmartQuery(text) {
+          const clean = String(text || '').trim();
+          if (!clean) return;
+          appendChatBubble('user', clean);
+          const reply = resolveSmartAgentQuery(clean);
+          setTimeout(() => appendChatBubble('bot', reply.html, reply.actions), 120);
+        }
+
+        const MEMBER_DRAFT_TYPES = [
+          { id: 'leakage', cat: 'पाणी / प्लंबिंग', label: '💧 पाणी गळती / प्लंबिंग तक्रार' },
+          { id: 'parking', cat: 'पार्किंग', label: '🚗 पार्किंग तक्रार / जागा विनंती' },
+          { id: 'lift_common', cat: 'लिफ्ट / कॉमन एरिया', label: '🛗 लिफ्ट / कॉमन एरिया दुरुस्ती' },
+          { id: 'renovation', cat: 'दुरुस्ती / रिनोव्हेशन', label: '🛠️ फ्लॅट रिनोव्हेशन परवानगी अर्ज' },
+          { id: 'noc_req', cat: 'NOC विनंती', label: '📜 बँक लोन / वीज बिल NOC विनंती' },
+          { id: 'tenant_info', cat: 'भाडेकरू माहिती', label: '🏠 नवीन भाडेकरू माहिती अर्ज' }
+        ];
+
+        const ADMIN_DRAFT_TYPES = [
+          { id: 'meeting', cat: 'मीटिंग', label: '📅 मासिक कमिटी मीटिंग सूचना' },
+          { id: 'tank', cat: 'देखभाल / स्वच्छता', label: '💧 पाणी टाकी स्वच्छता सूचना' },
+          { id: 'maint_rem', cat: 'देखभाल शुल्क', label: '💰 देखभाल शुल्क भरण्याची आठवण' },
+          { id: 'lift_svc', cat: 'देखभाल / स्वच्छता', label: '🛗 लिफ्ट सर्व्हिसिंग सूचना' },
+          { id: 'parking_disc', cat: 'नियम व शिस्त', label: '🚗 पार्किंग व स्वच्छता शिस्त' },
+          { id: 'agm', cat: 'मीटिंग', label: '🏛️ वार्षिक सर्वसाधारण सभा (AGM)' },
+          { id: 'tenant_rules', cat: 'भाडेकरू नियम', label: '🏠 भाडेकरार व पोलीस व्हेरिफिकेशन सूचना' },
+          { id: 'dues_list', cat: 'देखभाल शुल्क', label: '🔴 थकबाकीदारांची एकत्रित WhatsApp यादी' }
+        ];
+
+        function buildDraftText(tplId, extraNote) {
+          const today = getLocalTodayISO();
+          const socName = 'शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड';
+          const noteLine = extraNote ? `\nअतिरिक्त तपशील: ${extraNote}` : '';
+          const noteLineEn = extraNote ? `\nAdditional Details: ${extraNote}` : '';
+
+          if (!isAdmin()) {
+            const mem = getMemberOwnRecord();
+            const mName = (mem && mem.name) || 'सभासद';
+            const flat = loggedInFlat || '___';
+            if (saDraftLang === 'en') {
+              const subjMap = {
+                leakage: `Water Leakage / Plumbing Complaint — Flat B/${flat}`,
+                parking: `Parking Issue / Request — Flat B/${flat}`,
+                lift_common: `Lift / Common Area Maintenance Request — Flat B/${flat}`,
+                renovation: `Request for Flat Renovation / Interior Work Permission — Flat B/${flat}`,
+                noc_req: `Request for Society NOC Certificate — Flat B/${flat}`,
+                tenant_info: `Intimation of New Tenant / Leave & License Agreement — Flat B/${flat}`
+              };
+              const bodyMap = {
+                leakage: `I wish to bring to your kind notice that there is water leakage / plumbing issue affecting my Flat No. B/${flat}. Kindly arrange for inspection and necessary repair at the earliest.${noteLineEn}`,
+                parking: `I would like to bring to your attention a parking related concern / request regarding Flat No. B/${flat}. Kindly look into the matter and assist accordingly.${noteLineEn}`,
+                lift_common: `I request the committee to look into the lift / common area maintenance issue in our building for the convenience and safety of all residents.${noteLineEn}`,
+                renovation: `I intend to carry out minor interior / renovation work in my Flat No. B/${flat}. I assure you that work will be done strictly within society permitted hours without causing structural damage or inconvenience to neighbours. Kindly grant permission.${noteLineEn}`,
+                noc_req: `I am a bonafide member of the society holding Flat No. B/${flat} with zero pending maintenance dues. I request you to kindly issue a No Objection Certificate (NOC) for my official requirement.${noteLineEn}`,
+                tenant_info: `I hereby inform the society that I am giving my Flat No. B/${flat} on Leave & License basis. I shall submit the registered agreement copy, police verification, and applicable society NOC charges promptly.${noteLineEn}`
+              };
+              return {
+                title: subjMap[tplId] || subjMap.leakage,
+                text: `Date: ${today}\n\nTo,\nThe Chairman / Secretary,\nShivsai Sankul B Wing Co-op. Housing Society Ltd.\n\nSubject: ${subjMap[tplId] || subjMap.leakage}\n\nRespected Sir / Madam,\n\n${bodyMap[tplId] || bodyMap.leakage}\n\nThanking you,\nYours faithfully,\n${mName}\nFlat No. B/${flat}`
+              };
+            }
+            const subjMr = {
+              leakage: `फ्लॅट B/${flat} मधील पाणी गळती / प्लंबिंग दुरुस्तीबाबत तक्रार`,
+              parking: `फ्लॅट B/${flat} — पार्किंग व्यवस्थेबाबत विनंती / तक्रार`,
+              lift_common: `लिफ्ट / कॉमन एरिया दुरुस्तीबाबत विनंती (फ्लॅट B/${flat})`,
+              renovation: `फ्लॅट B/${flat} मध्ये दुरुस्ती / रिनोव्हेशन कामासाठी परवानगी मिळण्याबाबत`,
+              noc_req: `फ्लॅट B/${flat} साठी ना हरकत प्रमाणपत्र (NOC) मिळण्याबाबत`,
+              tenant_info: `फ्लॅट B/${flat} मध्ये नवीन भाडेकरू ठेवण्याबाबत पूर्वसूचना`
+            };
+            const bodyMr = {
+              leakage: `माझ्या फ्लॅट क्र. B/${flat} मध्ये पाणी गळती / प्लंबिंगची समस्या उद्भवली आहे. तरी कृपया लवकरात लवकर पाहणी करून योग्य ती दुरुस्ती करून द्यावी, ही नम्र विनंती.${noteLine}`,
+              parking: `माझ्या फ्लॅट क्र. B/${flat} संदर्भात पार्किंग जागेबाबत समस्या / विनंती आपल्या निदर्शनास आणून देत आहे. तरी कृपया योग्य ती कार्यवाही करावी, ही विनंती.${noteLine}`,
+              lift_common: `आपल्या इमारतीमधील लिफ्ट / कॉमन एरियाच्या दुरुस्ती व स्वच्छतेबाबत कृपया लक्ष घालून तात्काळ उपाययोजना करावी, ही सर्व रहिवाशांच्या सोयीसाठी नम्र विनंती.${noteLine}`,
+              renovation: `मला माझ्या फ्लॅट क्र. B/${flat} मध्ये अंतर्गत दुरुस्ती / रिनोव्हेशनचे काम करायचे आहे. हे काम सोसायटीच्या नेमलेल्या वेळेतच व कोणत्याही स्ट्रक्चरल बदल किंवा शेजाऱ्यांना त्रास न होता पूर्ण केले जाईल. तरी कृपया कामास परवानगी द्यावी, ही नम्र विनंती.${noteLine}`,
+              noc_req: `मी फ्लॅट क्र. B/${flat} चा सभासद असून माझी कोणतीही देखभाल थकबाकी शिल्लक नाही. तरी कृपया माझ्या आवश्यक कामासाठी सोसायटीचे अधिकृत ना हरकत प्रमाणपत्र (NOC) देण्याची कृपा करावी.${noteLine}`,
+              tenant_info: `मी माझा फ्लॅट क्र. B/${flat} भाड्याने देत असून नोंदणीकृत भाडेकरार (Leave & License), पोलीस व्हेरिफिकेशन व सोसायटीचे NOC शुल्क लवकरच सादर करीत आहे. तरी कृपया नोंद घ्यावी.${noteLine}`
+            };
+            return {
+              title: subjMr[tplId] || subjMr.leakage,
+              text: `दिनांक: ${today}\n\nप्रति,\nमा. अध्यक्ष / सचिव,\n${socName}.\n\nविषय: ${subjMr[tplId] || subjMr.leakage}\n\nमहोदय / महोदया,\n\nसस्नेह नमस्कार.\n${bodyMr[tplId] || bodyMr.leakage}\n\nआपला विश्वासू,\n${mName}\nफ्लॅट क्र. B/${flat}`
+            };
+          }
+
+          if (tplId === 'dues_list') {
+            const list = getLatestPendingBillsByFlat();
+            const total = list.reduce((s, b) => s + Number(b.currentBalance || 0), 0);
+            const lines = list.length
+              ? list.map((b, i) => `${i + 1}) फ्लॅट B/${b.flat} — ${b.name} : ${formatINR(b.currentBalance)}`).join('\n')
+              : '✅ सर्व सभासदांचे देखभाल शुल्क भरले आहे!';
+            return {
+              title: `देखभाल शुल्क थकबाकी आठवण (${getCurrentMarathiMonth()})`,
+              text: `🏢 *${socName}*\n📅 दिनांक: ${today}\n\n📌 *देखभाल शुल्क थकबाकी यादी (${getCurrentMarathiMonth()}):*\n\n${lines}\n\n💰 एकूण थकीत रक्कम: ${formatINR(total)}${noteLine}\n\nसर्व संबंधित सभासदांना विनंती आहे की त्यांनी आपले थकीत देखभाल शुल्क लवकरात लवकर जमा करून सोसायटीला सहकार्य करावे.\n\n— व्यवस्थापन समिती`
+            };
+          }
+
+          const adminMap = {
+            meeting: {
+              title: 'मासिक व्यवस्थापन समिती बैठक सूचना',
+              body: `सर्व सभासद व कमिटी सदस्यांना कळविण्यात येते की, सोसायटीच्या दैनंदिन कामकाज व देखभाल विषयांवर चर्चा करण्यासाठी मासिक बैठक आयोजित केली आहे.${noteLine || '\nतारीख व वेळ: रविवार सकाळी ११:०० वाजता | स्थळ: सोसायटी कार्यालय'}\n\nतरी सर्वांनी वेळेवर उपस्थित राहावे, ही विनंती.`
+            },
+            tank: {
+              title: 'पाणी टाकी स्वच्छता व पाणीपुरवठा सूचना',
+              body: `सर्व रहिवाशांना कळविण्यात येते की, आपल्या इमारतीच्या पिण्याच्या पाण्याच्या टाक्यांची स्वच्छता करण्यात येणार आहे.${noteLine || '\nदिनांक व वेळ: उद्या सकाळी १०:०० ते दुपारी २:०० वाजेपर्यंत पाणीपुरवठा बंद राहील.'}\n\nतरी सर्व सभासदांनी आवश्यक तेवढे पाणी आगाऊ साठवून ठेवावे व सहकार्य करावे.`
+            },
+            maint_rem: {
+              title: `${getCurrentMarathiMonth()} मासिक देखभाल शुल्क भरण्याबाबत आठवण`,
+              body: `सर्व सन्माननीय सभासदांना नम्र विनंती करण्यात येते की, ${getCurrentMarathiMonth()} महिन्याचे देखभाल शुल्क अंतिम तारखेपूर्वी जमा करावे व पावती आपल्या सोसायटी ॲपवरून PDF स्वरूपात डाउनलोड करून घ्यावी.${noteLine}\n\nवेळेवर देखभाल शुल्क भरून सोसायटीच्या व्यवस्थापनास सहकार्य केल्याबद्दल धन्यवाद!`
+            },
+            lift_svc: {
+              title: 'लिफ्ट सर्व्हिसिंग / देखभाल सूचना',
+              body: `सर्व रहिवाशांना कळविण्यात येते की, इमारतीच्या लिफ्टचे नियमित तांत्रिक सर्व्हिसिंग व तपासणी काम करण्यात येणार आहे.${noteLine || '\nवेळ: सकाळी ११:०० ते दुपारी १:०० वाजेपर्यंत लिफ्ट बंद राहील.'}\n\nया कालावधीत कृपया जिन्याचा वापर करावा. होणाऱ्या असुविधेबद्दल क्षमस्व.`
+            },
+            parking_disc: {
+              title: 'पार्किंग व्यवस्था व इमारत स्वच्छता शिस्त सूचना',
+              body: `सर्व रहिवासी व भाडेकरूंना विनंती करण्यात येते की, आपली दुचाकी व चारचाकी वाहने फक्त नेमून दिलेल्या जागेतच व्यवस्थित पार्क करावीत व प्रवेशद्वार/जिना मोकळा ठेवावा. तसेच कचरा नेहमी ओला व सुका वेगळा करून स्वच्छता राखावी.${noteLine}`
+            },
+            agm: {
+              title: 'वार्षिक सर्वसाधारण सभा (AGM) सूचना',
+              body: `सर्व सन्माननीय सभासदांना कळविण्यात येते की, सोसायटीची वार्षिक सर्वसाधारण सभा (AGM) आयोजित करण्यात आली आहे. यामध्ये वार्षिक जमा-खर्च (P&L), आगामी कामे व महत्त्वाचे ठराव मांडले जातील.${noteLine || '\nदिनांक व वेळ: ___________ | स्थळ: सोसायटी आवार'}\n\nतरी सर्व सभासदांनी आवर्जून उपस्थित राहावे, ही नम्र विनंती.`
+            },
+            tenant_rules: {
+              title: 'भाडेकरार नूतनीकरण व पोलीस व्हेरिफिकेशनबाबत महत्त्वाची सूचना',
+              body: `ज्या फ्लॅट मालकांनी आपले फ्लॅट भाड्याने दिले आहेत त्यांना कळविण्यात येते की, भाडेकराराची मुदत संपण्यापूर्वी १५ दिवस आधी नूतनीकरण करून नोंदणीकृत कराराची प्रत, पोलीस व्हेरिफिकेशन व सोसायटी NOC शुल्क कार्यालयात जमा करणे बंधनकारक आहे.${noteLine}`
+            }
+          };
+          const chosen = adminMap[tplId] || adminMap.meeting;
+          return {
+            title: chosen.title,
+            text: `🏢 *${socName}*\n📅 दिनांक: ${today}\n\n📢 *सूचना: ${chosen.title}*\n\n${chosen.body}\n\nआपला विश्वासू,\n*व्यवस्थापन समिती*\n${socName}`
+          };
+        }
+
+        function refreshDraftOutput() {
+          if (!draftOutput) return;
+          const extraInp = document.getElementById('sa-draft-extra');
+          const built = buildDraftText(saDraftTemplate, extraInp ? extraInp.value.trim() : '');
+          draftOutput.value = built.text;
+          draftOutput.dataset.draftTitle = built.title;
+        }
+
+        function renderSmartDrafter() {
+          if (!draftControls || !draftActions) return;
+          const admin = isAdmin();
+          const list = admin ? ADMIN_DRAFT_TYPES : MEMBER_DRAFT_TYPES;
+          if (!saDraftTemplate || !list.some(x => x.id === saDraftTemplate)) {
+            saDraftTemplate = list[0].id;
+          }
+          draftControls.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs font-extrabold text-slate-900">${admin ? '📝 नोटीस / मेसेज प्रकार निवडा:' : '✍️ अर्जाचा विषय निवडा:'}</div>
+              ${!admin ? `
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-bold">
+                  <button type="button" data-sa-lang="mr" class="sa-lang-btn px-2.5 py-1 rounded-md ${saDraftLang === 'mr' ? 'bg-teal-700 text-white' : 'text-slate-600'}">मराठी</button>
+                  <button type="button" data-sa-lang="en" class="sa-lang-btn px-2.5 py-1 rounded-md ${saDraftLang === 'en' ? 'bg-teal-700 text-white' : 'text-slate-600'}">English</button>
+                </div>` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${list.map(item => `
+                <button type="button" data-sa-tpl="${escapeHtml(item.id)}" class="sa-tpl-btn text-left px-3 py-2 rounded-xl text-xs font-bold border transition ${saDraftTemplate === item.id ? 'bg-teal-700 text-white border-teal-700 shadow-xs' : 'bg-slate-50 hover:bg-teal-50 text-slate-800 border-slate-200'}">
+                  ${escapeHtml(item.label)}
+                </button>`).join('')}
+            </div>
+            <div>
+              <input id="sa-draft-extra" type="text" placeholder="${admin ? 'तारीख, वेळ किंवा खास सूचना जोडा (ऐच्छिक)...' : 'थोडक्यात तपशील जोडा (ऐच्छिक, उदा. बाथरूम गळती / गाडी क्र.)...'}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>`;
+
+          draftActions.innerHTML = admin
+            ? `<button id="sa-admin-publish-notice" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-xs">📢 थेट सूचना फलकावर पब्लिश करा</button>
+               <button id="sa-draft-whatsapp" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">💬 WhatsApp ग्रुपवर पाठवा</button>`
+            : `<button id="sa-member-submit-comp" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-xs">📩 थेट तक्रार विभागात पाठवा</button>
+               <button id="sa-draft-whatsapp" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">💬 WhatsApp वर पाठवा</button>`;
+
+          refreshDraftOutput();
+          const extraInp = document.getElementById('sa-draft-extra');
+          if (extraInp) extraInp.addEventListener('input', refreshDraftOutput);
+        }
+
+        function renderSmartAgentGuideAndAudit() {
+          if (auditSection) {
+            if (isAdmin()) {
+              const au = getAdminSocietyAudit();
+              const itemRow = (ok, icon, title, detail, action, val) => `
+                <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl border ${ok ? 'bg-emerald-50/70 border-emerald-200' : 'bg-amber-50/80 border-amber-300'} text-xs">
+                  <div>
+                    <div class="font-extrabold ${ok ? 'text-emerald-900' : 'text-amber-950'}">${icon} ${escapeHtml(title)}</div>
+                    <div class="text-[11px] text-slate-600 mt-0.5">${detail}</div>
+                  </div>
+                  ${!ok && action ? `<button type="button" data-sa-action="${escapeHtml(action)}" data-sa-val="${escapeHtml(val || '')}" class="sa-act-btn px-2.5 py-1 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-300 text-[11px] font-bold shrink-0">पहा →</button>` : ''}
+                </div>`;
+              auditSection.innerHTML = `
+                <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">🔍 सोसायटी ऑटो-ऑडिट हेल्थ चेक (Live)</h4>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${au.totalIssues === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${au.totalIssues === 0 ? 'सर्व उत्तम ✅' : au.totalIssues + ' बाबी तपासा'}</span>
+                  </div>
+                  ${itemRow(au.currMonthBills.length >= au.members.length && au.members.length > 0, au.currMonthBills.length ? '✅' : '⚠️', `${au.currMonth} मासिक बिले`, `${au.currMonthBills.length} / ${au.members.length} सभासदांची बिले तयार आहेत.`, 'tab', 'maintenance')}
+                  ${itemRow(au.over3000.length === 0, au.over3000.length === 0 ? '✅' : '🔴', `₹३,००० पेक्षा जास्त थकबाकीदार (${au.over3000.length})`, au.over3000.length ? au.over3000.slice(0, 6).map(x => `B/${escapeHtml(x.flat)} (${escapeHtml(formatINR(x.currentBalance))})`).join(', ') : 'कोणतीही मोठी थकबाकी नाही.', 'tab', 'maintenance')}
+                  ${itemRow(au.urgent15.length === 0, au.urgent15.length === 0 ? '✅' : '🟠', `१५-दिवस भाडेकरार अलर्ट (${au.urgent15.length})`, au.urgent15.length ? au.urgent15.map(t => `B/${escapeHtml(t.flat)} (${escapeHtml(t.toDate)})`).join(', ') : 'सर्व भाडेकरार मुदतीत आहेत.', 'tab', 'tenants')}
+                  ${itemRow(au.missingPhones.length === 0, au.missingPhones.length === 0 ? '✅' : '📞', `मोबाइल नंबर अपूर्ण (${au.missingPhones.length})`, au.missingPhones.length ? 'फ्लॅट: ' + au.missingPhones.slice(0, 8).map(m => 'B/' + escapeHtml(m.flat)).join(', ') : 'सर्व सभासदांचे मोबाइल नंबर नोंदवले आहेत.', 'tab', 'members')}
+                  ${itemRow(au.missingNominees.length === 0, au.missingNominees.length === 0 ? '✅' : '👨‍👩‍👧', `नॉमिनी नोंद अपूर्ण (${au.missingNominees.length})`, au.missingNominees.length ? `${au.missingNominees.length} फ्लॅटचे नॉमिनी तपशील भरणे बाकी आहेत.` : 'सर्व सभासदांचे नॉमिनी नोंदवले आहेत.', 'tab', 'members')}
+                  ${itemRow(au.maturingDeps.length === 0, au.maturingDeps.length === 0 ? '✅' : '🏦', `४५ दिवसांत मॅच्युअर होणाऱ्या FD/RD (${au.maturingDeps.length})`, au.maturingDeps.length ? au.maturingDeps.map(x => `${escapeHtml(x.dep.bank || 'FD/RD')} (${x.calc.daysLeft <= 0 ? 'मुदत संपली' : x.calc.daysLeft + ' दिवस'})`).join(', ') : 'सध्या कोणतीही FD/RD मॅच्युअर होत नाही.', 'tab', 'deposits')}
+                  ${itemRow(au.totalPendingReqs + au.openComplaints.length === 0, (au.totalPendingReqs + au.openComplaints.length) === 0 ? '✅' : '🔔', `पेंडिंग विनंत्या (${au.totalPendingReqs}) व तक्रारी (${au.openComplaints.length})`, `हिशोब: ${au.accPending.length} • NOC: ${au.nocPending.length} • ब्ल्यूप्रिंट: ${au.bpPending.length} • तक्रारी: ${au.openComplaints.length}`, 'tab', 'community')}
+                </div>`;
+              auditSection.classList.remove('hidden');
+            } else {
+              auditSection.classList.add('hidden');
+              auditSection.innerHTML = '';
+            }
+          }
+
+          if (byelawsSection) {
+            byelawsSection.innerHTML = `
+              <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2">
+                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">⚖️ महाराष्ट्र सहकारी गृहनिर्माण उपविधी (MCS Bye-Laws) मार्गदर्शक</h4>
+                <div class="space-y-2">
+                  ${MCS_BYELAWS.map(b => `
+                    <details class="group rounded-xl border border-slate-200 bg-slate-50/70 open:bg-teal-50/40 open:border-teal-200 transition">
+                      <summary class="cursor-pointer list-none px-3 py-2.5 text-xs font-extrabold text-slate-800 flex items-center justify-between gap-2">
+                        <span>${escapeHtml(b.q)}</span>
+                        <span class="text-teal-700 group-open:rotate-180 transition-transform text-[10px]">▼</span>
+                      </summary>
+                      <div class="px-3 pb-3 text-xs text-slate-700 leading-relaxed border-t border-slate-200/70 pt-2">${escapeHtml(b.a)}</div>
+                    </details>`).join('')}
+                </div>
+              </div>`;
+          }
+        }
+
+        function openSmartAgent() {
+          const roleKey = isAdmin() ? 'ADMIN' : ('M_' + (loggedInFlat || ''));
+          if (saLastRoleKey !== roleKey) {
+            saLastRoleKey = roleKey;
+            if (chatLog) chatLog.innerHTML = '';
+            appendChatBubble('bot', isAdmin()
+              ? `नमस्कार <strong>ॲडमिन</strong>! 👋 मी तुमचा <strong>१००% मोफत स्मार्ट को-पायलट</strong> आहे. खालील कोणत्याही बटनावर क्लिक करा किंवा मराठी/इंग्लिशमध्ये टाइप करून किंवा 🎤 बोलून विचारा!`
+              : `नमस्कार <strong>फ्लॅट B/${escapeHtml(loggedInFlat || '')}</strong>! 🙏 मी तुमचा <strong>शिवसाई स्मार्ट सहाय्यक</strong> आहे. तुमची थकबाकी, पावती PDF, भाडेकरार, नॉमिनी किंवा सोसायटीचे नियम—खाली टॅप करा किंवा 🎤 बोलून विचारा!`);
+          }
+          renderSmartAgentBriefing();
+          renderQuickChips();
+          setSmartAgentTab('chat');
+          openModal('modal-smart-agent');
+        }
+
+        function toggleSmartVoice() {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) {
+            showToast('या ब्राउझरमध्ये व्हॉईस इनपुट उपलब्ध नाही — कृपया टाइप करून किंवा खालील बटणांवर टॅप करून विचारा.');
+            return;
+          }
+          if (saVoiceListening && saVoiceRec) {
+            try { saVoiceRec.stop(); } catch {}
+            return;
+          }
+          try {
+            saVoiceRec = new SR();
+            saVoiceRec.lang = 'mr-IN';
+            saVoiceRec.interimResults = false;
+            saVoiceRec.maxAlternatives = 1;
+            saVoiceRec.onstart = () => {
+              saVoiceListening = true;
+              if (voiceBtn) {
+                voiceBtn.textContent = '⏹️';
+                voiceBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+                voiceBtn.classList.remove('bg-amber-50', 'text-amber-800', 'border-amber-300');
+              }
+              showToast('🎤 ऐकत आहे... मराठी किंवा English मध्ये बोला');
+            };
+            saVoiceRec.onresult = (ev) => {
+              const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+              if (spoken) {
+                if (chatInput) chatInput.value = spoken;
+                handleSmartQuery(spoken);
+                if (chatInput) chatInput.value = '';
+              }
+            };
+            saVoiceRec.onerror = () => {
+              showToast('आवाज स्पष्ट ऐकू आला नाही — कृपया पुन्हा प्रयत्न करा.');
+            };
+            saVoiceRec.onend = () => {
+              saVoiceListening = false;
+              if (voiceBtn) {
+                voiceBtn.textContent = '🎤';
+                voiceBtn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600', 'animate-pulse');
+                voiceBtn.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-300');
+              }
+            };
+            saVoiceRec.start();
+          } catch {
+            showToast('मायक्रोफोन सुरू करता आला नाही — कृपया परवानगी तपासा.');
+          }
+        }
+
+        fab.addEventListener('click', openSmartAgent);
+        if (voiceBtn) voiceBtn.addEventListener('click', toggleSmartVoice);
+        if (chatForm) {
+          chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!chatInput) return;
+            const txt = chatInput.value.trim();
+            if (!txt) return;
+            chatInput.value = '';
+            handleSmartQuery(txt);
+          });
+        }
+
+        modal.addEventListener('click', (e) => {
+          const tabBtn = e.target.closest('.sa-tab-btn');
+          if (tabBtn) {
+            setSmartAgentTab(tabBtn.dataset.saTab);
+            return;
+          }
+          const chipBtn = e.target.closest('.sa-chip-btn');
+          if (chipBtn) {
+            handleSmartQuery(chipBtn.dataset.saChip);
+            return;
+          }
+          const actBtn = e.target.closest('.sa-act-btn');
+          if (actBtn) {
+            const act = actBtn.dataset.saAction;
+            const val = actBtn.dataset.saVal;
+            if (act === 'tab' && val) {
+              closeModal('modal-smart-agent');
+              switchTab(val);
+            } else if (act === 'sa-tab' && val) {
+              setSmartAgentTab(val);
+            } else if (act === 'receipt' && val) {
+              closeModal('modal-smart-agent');
+              openReceipt(Number(val));
+            } else if (act === 'monthly-report') {
+              closeModal('modal-smart-agent');
+              const mrBtn = document.getElementById('btn-open-monthly-report');
+              if (mrBtn) mrBtn.click();
+            }
+            return;
+          }
+          const tplBtn = e.target.closest('.sa-tpl-btn');
+          if (tplBtn) {
+            saDraftTemplate = tplBtn.dataset.saTpl;
+            renderSmartDrafter();
+            return;
+          }
+          const langBtn = e.target.closest('.sa-lang-btn');
+          if (langBtn) {
+            saDraftLang = langBtn.dataset.saLang;
+            renderSmartDrafter();
+            return;
+          }
+          if (e.target.closest('#sa-draft-copy-btn')) {
+            if (draftOutput && draftOutput.value) {
+              copyTextVal(draftOutput.value, 'तयार ड्राफ्ट');
+            }
+            return;
+          }
+          if (e.target.closest('#sa-draft-whatsapp')) {
+            if (draftOutput && draftOutput.value) {
+              const waUrl = buildWhatsAppGroupUrl(draftOutput.value);
+              const a = document.createElement('a');
+              a.href = waUrl;
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+            }
+            return;
+          }
+          if (e.target.closest('#sa-admin-publish-notice')) {
+            if (!isAdmin() || !draftOutput) return;
+            const body = draftOutput.value.trim();
+            const title = (draftOutput.dataset.draftTitle || 'सोसायटी सूचना').trim();
+            if (!body) return;
+            const meta = ADMIN_DRAFT_TYPES.find(x => x.id === saDraftTemplate);
+            state.notices.unshift({
+              id: Date.now(),
+              title,
+              category: (meta && meta.cat) || 'महत्त्वाची सूचना',
+              date: getLocalTodayISO(),
+              body
+            });
+            recordAuditEvent('स्मार्ट सहाय्यक नोटीस पब्लिश', title);
+            saveState();
+            renderAll();
+            closeModal('modal-smart-agent');
+            switchTab('notices');
+            showToast('✅ नोटीस थेट सूचना फलकावर पब्लिश झाली!');
+            return;
+          }
+          if (e.target.closest('#sa-member-submit-comp')) {
+            if (isAdmin() || !loggedInFlat || !draftOutput) return;
+            const desc = draftOutput.value.trim();
+            const title = (draftOutput.dataset.draftTitle || `फ्लॅट B/${loggedInFlat} अर्ज`).trim();
+            if (!desc) return;
+            const meta = MEMBER_DRAFT_TYPES.find(x => x.id === saDraftTemplate);
+            if (!Array.isArray(state.complaints)) state.complaints = [];
+            state.complaints.unshift({
+              id: Date.now(),
+              flat: String(loggedInFlat),
+              category: (meta && meta.cat) || 'इतर',
+              title,
+              desc,
+              date: getLocalTodayISO(),
+              status: 'प्रलंबित'
+            });
+            saveState(['complaints']);
+            renderAll();
+            closeModal('modal-smart-agent');
+            switchTab('community');
+            showToast('✅ तुमचा अर्ज थेट तक्रार / सूचना विभागात नोंदवला गेला!');
+            return;
+          }
+        });
       })();
 
       renderAll();
