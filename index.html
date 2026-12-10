@@ -9799,6 +9799,8 @@
             firebaseAuth.signOut().catch(() => {});
           }
           document.getElementById('login-screen').classList.remove('hidden');
+          closeModal('modal-smart-agent');
+          if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
           showToast('३० मिनिटे निष्क्रिय राहिल्यामुळे सुरक्षिततेसाठी ॲडमिन सेशन ऑटोमॅटिक लॉगआउट झाले.');
         }
       }, 30000);
@@ -21704,9 +21706,10 @@
           const urgent15 = getUrgent15DayTenantAlerts();
           const pendingTenantNoc = (state.tenants || []).filter(t => (t.nocStatus || 'बाकी') !== 'मिळाले');
           const openComplaints = (state.complaints || []).filter(c => c.status !== 'निराकरण झाले');
-          const accPending = Object.values(getAccAccessMap()).filter(e => e && e.status === 'pending');
-          const bpPending = Object.values(getBpAccessMap()).filter(e => e && e.reqStatus === 'pending');
-          const nocPending = Object.values(getNocAccessMap()).filter(e => e && e.reqStatus === 'pending');
+          const rawAccMap = (typeof getAccAccessMap === 'function') ? getAccAccessMap() : {};
+          const accPending = Object.keys(rawAccMap).filter(k => !k.startsWith('__') && rawAccMap[k] && rawAccMap[k].status === 'pending').map(k => rawAccMap[k]);
+          const bpPending = (typeof getBlueprintAccessMap === 'function') ? Object.values(getBlueprintAccessMap()).filter(e => e && e.reqStatus === 'pending') : [];
+          const nocPending = (typeof getNocAccessMap === 'function') ? Object.values(getNocAccessMap()).filter(e => e && e.reqStatus === 'pending') : [];
           const mobMap = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
           const mobPending = Object.keys(mobMap).filter(k => k.startsWith('__mob_') && mobMap[k] && mobMap[k].reqStatus === 'pending');
 
@@ -21714,10 +21717,12 @@
           if (typeof welfare !== 'undefined' && Array.isArray(welfare.deposits) && typeof depCalc === 'function') {
             const now = new Date();
             welfare.deposits.forEach(d => {
-              const c = depCalc(d, now);
-              if (c && c.daysLeft != null && c.daysLeft <= 45) {
-                maturingDeps.push({ dep: d, calc: c });
-              }
+              try {
+                const c = depCalc(d, now);
+                if (c && c.daysLeft != null && c.daysLeft <= 45) {
+                  maturingDeps.push({ dep: d, calc: c });
+                }
+              } catch {}
             });
           }
 
@@ -21755,7 +21760,9 @@
           if (typeof welfare !== 'undefined' && Array.isArray(welfare.deposits) && typeof depCalc === 'function') {
             depCount = welfare.deposits.length;
             const now = new Date();
-            welfare.deposits.forEach(d => { depVal += Number((depCalc(d, now) || {}).value || 0); });
+            welfare.deposits.forEach(d => {
+              try { depVal += Number((depCalc(d, now) || {}).value || 0); } catch {}
+            });
           }
           return { income, expense, balance, loanRem, depVal, depCount };
         }
@@ -22481,8 +22488,12 @@
               openReceipt(Number(val));
             } else if (act === 'monthly-report') {
               closeModal('modal-smart-agent');
-              const mrBtn = document.getElementById('btn-open-monthly-report');
-              if (mrBtn) mrBtn.click();
+              if (typeof openMonthlyReportModal === 'function') {
+                openMonthlyReportModal();
+              } else {
+                const mrBtn = document.getElementById('btn-maint-monthly-report');
+                if (mrBtn) mrBtn.click();
+              }
             }
             return;
           }
@@ -22500,7 +22511,18 @@
           }
           if (e.target.closest('#sa-draft-copy-btn')) {
             if (draftOutput && draftOutput.value) {
-              copyTextVal(draftOutput.value, 'तयार ड्राफ्ट');
+              const txt = draftOutput.value;
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showToast('📋 तयार ड्राफ्ट कॉपी झाला!')).catch(() => {
+                  draftOutput.select();
+                  try { document.execCommand('copy'); } catch {}
+                  showToast('📋 तयार ड्राफ्ट कॉपी झाला!');
+                });
+              } else {
+                draftOutput.select();
+                try { document.execCommand('copy'); } catch {}
+                showToast('📋 तयार ड्राफ्ट कॉपी झाला!');
+              }
             }
             return;
           }
