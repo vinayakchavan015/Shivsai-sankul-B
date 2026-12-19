@@ -289,6 +289,10 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
           तक्रार व मतदान
         </button>
+        <button data-tab="byelaws" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          उपविधी (Bye-Laws)
+        </button>
       </nav>
     </div>
   </header>
@@ -587,6 +591,12 @@
             <button id="btn-dash-nom-blank" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold transition">
               📄 कोरा फॉर्म (Blank)
             </button>
+            <button id="btn-dash-share-transfer" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              ✍️ शेअरवर नाव चढवा
+            </button>
+            <button id="btn-dash-byelaws" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              ⚖️ सर्व उपविधी (Bye-Laws)
+            </button>
           </div>
         </div>
       </div>
@@ -682,6 +692,10 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-top-view-cert" type="button" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition">📜 शेअर सर्टिफिकेट पहा</button>
+            <button id="btn-top-share-transfer" type="button" class="px-3.5 py-2 rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 shadow-xs">
+              ✍️ शेअरवर नाव चढवा
+              <span id="share-tr-req-badge" class="hidden px-1.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] font-extrabold leading-none">0</span>
+            </button>
             <button id="btn-top-nom-mr" type="button" class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-semibold transition">📝 नॉमिनेशन फॉर्म (मराठी)</button>
             <button id="btn-top-nom-en" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs sm:text-sm font-semibold transition">📝 Nomination Form (English)</button>
             <button id="btn-open-mobile-update-entry" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition inline-flex items-center gap-1.5 shadow-xs">
@@ -1723,6 +1737,77 @@
       </div>
     </section>
 
+    <!-- TAB: COMPLETE SOCIETY BYE-LAWS (महाराष्ट्र सहकारी गृहनिर्माण संस्था आदर्श उपविधी २०१४) -->
+    <section id="tab-byelaws" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-slate-900 via-teal-900 to-emerald-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-teal-700/40">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">MCS Act, 1960 • Model Bye-Laws 2014</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-teal-100">नोंदणी क्र.: TNA/VSI/HSG/(TC)/26019/2014</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">⚖️ सोसायटीच्या सर्व उपविधी (Complete Bye-Laws)</h2>
+            <p class="text-xs sm:text-sm text-teal-100/95 max-w-3xl leading-relaxed">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह हाऊसिंग सोसायटीसाठी लागू असलेले महाराष्ट्र सहकारी गृहनिर्माण संस्थेचे सर्व १७ प्रकरणांतील आदर्श उपविधी (क्र. १ ते १७६+) व सर्वसाधारण सभेने मंजूर केलेले स्थानिक नियम.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="btn-byelaws-print" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold transition shadow-xs">🖨️ उपविधी प्रिंट / PDF</button>
+            <button id="btn-byelaws-expand-all" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-white border border-white/20 text-xs sm:text-sm font-bold transition">📂 सर्व उघडा / बंद करा</button>
+            <button id="btn-open-custom-rule-modal" type="button" class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-xs">+ सोसायटी नियम जोडा</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">एकूण प्रकरणे / उपविधी</div>
+            <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">१७ प्रकरणे • १–१७६+</div>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">कमाल विलंब व्याज (क्र. ७१)</div>
+            <div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">२१% वार्षिक (साधे)</div>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">हस्तांतरण प्रीमियम (क्र. ३८)</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">कमाल ₹२५,०००</div>
+          </div>
+          <div class="rounded-xl bg-white/10 backdrop-blur-xs border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">बिन-वस्ती शुल्क (क्र. ४३)</div>
+            <div class="text-base sm:text-lg font-extrabold text-sky-300 mt-0.5">कमाल १०% सेवा शुल्क</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Society House Rules (Admin Editable) -->
+      <div id="byelaws-custom-rules-card" class="bg-amber-50/70 rounded-2xl p-4 sm:p-5 border border-amber-200/90 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-amber-950">🏢 सोसायटीचे विशेष व स्थानिक नियम (House Rules / AGM ठराव)</h3>
+            <p class="text-[11px] sm:text-xs text-amber-900/80">शिवसाई संकुल बी विंगच्या दैनंदिन कामकाजासाठी व सर्वसाधारण सभेने मंजूर केलेले नियम</p>
+          </div>
+          <button type="button" id="btn-custom-rule-add-inline" class="admin-only hidden px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">+ नवीन नियम जोडा</button>
+        </div>
+        <div id="byelaws-custom-rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- Search & Chapter Filters -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <input id="byelaws-search" type="text" placeholder="उपविधी क्रमांक किंवा विषय शोधा (उदा. 32, 38, शेअर, नॉमिनी, पार्किंग, भाडेकरू, व्याज, गळती, NOC, ऑडिट)..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <button id="btn-byelaws-clear-search" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">साफ करा</button>
+        </div>
+        <div id="byelaws-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 tab-scroll"></div>
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+          <span id="byelaws-count-text">सर्व उपविधी दाखवत आहोत</span>
+          <span class="hidden sm:inline">कोणताही नियम WhatsApp वर शेअर किंवा कॉपी करण्यासाठी कार्डवरील बटण वापरा</span>
+        </div>
+        <div id="byelaws-list" class="space-y-3"></div>
+      </div>
+
+      <div class="bg-slate-100 rounded-2xl p-4 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+        <strong>कायदेशीर टीप (Disclaimer):</strong> वरील उपविधींचा सारांश <em>महाराष्ट्र सहकारी संस्था अधिनियम १९६०</em> व <em>आदर्श उपविधी २०१४ (सुधारित)</em> वर आधारित सर्व सभासदांच्या माहितीसाठी व मार्गदर्शनासाठी दिला आहे. अंतिम कायदेशीर अर्थ लावताना सहकार विभागाचे (Co-operation Department, Maharashtra) अधिकृत उपविधी पुस्तक व सोसायटीच्या नोंदणीकृत उपविधीची प्रत ग्राह्य धरली जाईल.
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -2186,8 +2271,165 @@
         <button id="btn-download-share-cert" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-indigo-700 hover:bg-indigo-800 text-white">⬇️ PDF डाउनलोड</button>
         <button id="btn-download-share-cert-img" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">🖼️ इमेज (PNG) डाउनलोड</button>
         <button id="btn-print-share-cert" type="button" class="px-4 py-1.5 rounded-xl text-xs font-semibold bg-teal-700 hover:bg-teal-800 text-white">🖨️ प्रिंट करा</button>
+        <button id="btn-open-transfer-from-cert" type="button" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white">✍️ नाव चढवा / ट्रान्सफर</button>
       </div>
       <div id="share-cert-preview" class="overflow-auto p-2 bg-slate-100 rounded-xl"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: SHARE CERTIFICATE NAME TRANSFER / CO-OWNER ENDORSEMENT -->
+  <div id="modal-share-transfer" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-200 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">✍️ शेअर सर्टिफिकेटवर नाव चढवणे / हस्तांतरण (Share Transfer)</h3>
+          <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">उपविधी क्र. २४–२६ (सह-सभासद), क्र. ३४–३५ (वारसदार) व क्र. ३८ (फ्लॅट विक्री / बक्षीसपत्र) अन्वये नोंद व अर्ज</p>
+        </div>
+        <button data-close="modal-share-transfer" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none px-1">&times;</button>
+      </div>
+
+      <div class="overflow-y-auto space-y-4 py-3 flex-1">
+        <!-- Admin Pending Requests Queue -->
+        <div id="share-tr-pending-box" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/80 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">📩 सभासदांकडून आलेल्या नाव चढवण्याच्या प्रलंबित विनंत्या</h4>
+            <span id="share-tr-pending-count" class="px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">0</span>
+          </div>
+          <div id="share-tr-pending-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Member Status Banner -->
+        <div id="share-tr-member-status" class="hidden rounded-xl border border-teal-200 bg-teal-50 p-3 text-xs text-teal-950"></div>
+
+        <!-- Flat Selector & Current Certificate Summary -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">फ्लॅट क्रमांक निवडा *</label>
+              <select id="str-flat-select" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white font-semibold focus:ring-2 focus:ring-teal-500 outline-none"></select>
+            </div>
+            <div id="str-current-info" class="text-xs bg-white border border-slate-200 rounded-xl px-3 py-2 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Transfer Form -->
+        <form id="form-share-transfer" class="space-y-3.5 rounded-2xl border border-slate-200 p-4 bg-white">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 id="str-form-heading" class="text-sm font-extrabold text-slate-900">नवीन नाव नोंद / हस्तांतरण तपशील</h4>
+            <button type="button" id="btn-str-fill-nominee" class="hidden px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold">📥 नोंदवलेला वारसदार भरा</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">नाव चढवण्याचा प्रकार (Transfer Type) *</label>
+              <select id="str-type" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white font-semibold focus:ring-2 focus:ring-teal-500 outline-none">
+                <option value="co_owner">सह-सभासद / जॉइंट नाव जोडणे (उपविधी क्र. २४–२६)</option>
+                <option value="sale">फ्लॅट विक्री / खरेदी हस्तांतरण (उपविधी क्र. ३८)</option>
+                <option value="gift">बक्षीसपत्र / कुटुंबातील हस्तांतरण (Gift Deed)</option>
+                <option value="transmission">मृत्यूनंतर वारसदार नाव चढवणे (उपविधी क्र. ३४–३५)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">नोंद / हस्तांतरण दिनांक *</label>
+              <input id="str-date" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label id="str-new-name-label" class="block text-xs font-bold text-slate-700 mb-1">नवीन / जोडायचे पूर्ण नाव (New / Co-Owner Name) *</label>
+              <input id="str-new-name" type="text" required placeholder="उदा. सौ. सुनीता राजेश पाटील" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">नाते / संपर्क मोबाइल (ऐच्छिक)</label>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="str-relation" type="text" placeholder="नाते (पत्नी/मुलगा/खरेदीदार)" class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+                <input id="str-phone" type="tel" maxlength="14" placeholder="मोबाइल क्र." class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">दस्त / ठराव क्रमांक (Deed / MC Resolution No.)</label>
+              <input id="str-res-no" type="text" placeholder="उदा. MC/2026/08 किंवा रजि. दस्त क्र." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">फी तपशील (₹) (प्रवेश ₹१०० / हस्तांतरण ₹५०० / प्रीमियम)</label>
+              <input id="str-fee" type="number" min="0" step="1" placeholder="उदा. 100 किंवा 500" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-slate-700 mb-1">जमा केलेली कागदपत्रे / शेरा (Remarks)</label>
+              <textarea id="str-remarks" rows="2" placeholder="उदा. मूळ शेअर सर्टिफिकेट, खरेदीखत / फॉर्म 20A, स्टॅम्प ड्युटी पावती, थकबाकी नसल्याची पावती तपासली." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+            </div>
+          </div>
+
+          <div id="str-admin-update-phone-wrap" class="admin-only hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <label class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer">
+              <input id="str-update-primary-phone" type="checkbox" class="rounded border-slate-300 text-teal-700 focus:ring-teal-500" />
+              <span>नवीन मालकाचा मोबाइल क्र. मुख्य सभासद नोंदीतही अपडेट करा (विक्री / बक्षीसपत्र / वारसदार प्रकरणी)</span>
+            </label>
+          </div>
+
+          <!-- Dynamic Required Documents Checklist -->
+          <div class="rounded-xl bg-sky-50/80 border border-sky-200 p-3 space-y-1.5">
+            <div class="text-xs font-extrabold text-sky-950">📋 आवश्यक कागदपत्रांची यादी (Required Documents Checklist):</div>
+            <ul id="str-docs-checklist" class="list-disc pl-5 text-[11px] sm:text-xs text-sky-900 space-y-0.5 leading-relaxed"></ul>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <button type="button" id="btn-str-print-form" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold transition">🖨️ अधिकृत अर्ज प्रिंट / PDF</button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-str-view-cert" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition">📜 सर्टिफिकेट पहा</button>
+              <button type="submit" id="btn-str-submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-extrabold transition shadow-xs">✅ शेअर सर्टिफिकेटवर नोंद करा</button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Endorsement / Transfer History Table -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">📜 या फ्लॅटचा शेअर नाव चढवण्याचा इतिहास (Memorandum of Transfers)</h4>
+            <button type="button" id="btn-str-clear-coowner" class="admin-only hidden text-[11px] font-bold text-rose-700 hover:underline">सह-सभासद नाव काढा</button>
+          </div>
+          <div id="str-history-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT CUSTOM SOCIETY RULE -->
+  <div id="modal-custom-rule" class="fixed inset-0 bg-slate-900/55 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-custom-rule-title" class="text-base sm:text-lg font-extrabold text-slate-900">नवीन सोसायटी नियम जोडा</h3>
+        <button data-close="modal-custom-rule" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none">&times;</button>
+      </div>
+      <form id="form-custom-rule" class="space-y-3">
+        <input id="cr-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">नियमाचे शीर्षक *</label>
+          <input id="cr-title" type="text" required placeholder="उदा. दुपारच्या शांततेच्या वेळा व ड्रिलिंग बंदी" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">प्रकार</label>
+            <select id="cr-category" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white">
+              <option value="दैनंदिन शिस्त">दैनंदिन शिस्त</option>
+              <option value="पार्किंग व सुरक्षा">पार्किंग व सुरक्षा</option>
+              <option value="पाणी व स्वच्छता">पाणी व स्वच्छता</option>
+              <option value="दुरुस्ती व आवाज">दुरुस्ती व आवाज</option>
+              <option value="AGM / SGM ठराव">AGM / SGM ठराव</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">मंजुरी दिनांक / ठराव</label>
+            <input id="cr-date" type="text" placeholder="उदा. AGM 2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">नियमाचा सविस्तर मजकूर *</label>
+          <textarea id="cr-body" rows="4" required placeholder="सर्व सभासद व भाडेकरूंसाठी लागू नियम येथे सविस्तर लिहा..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close="modal-custom-rule" class="close-modal-btn px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100">रद्द करा</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold">जतन करा</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -3157,6 +3399,15 @@
           <button type="button" data-sheet-tab="community" class="mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-slate-50 hover:bg-teal-50 border border-slate-200/80 text-slate-800 active:scale-95 transition">
             <span class="text-xl leading-none">🗳️</span>
             <span class="text-[11px] font-bold text-center leading-tight">तक्रार / मतदान</span>
+          </button>
+          <button type="button" data-sheet-tab="byelaws" class="mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-teal-50/70 hover:bg-teal-100 border border-teal-200/80 text-teal-950 active:scale-95 transition">
+            <span class="text-xl leading-none">⚖️</span>
+            <span class="text-[11px] font-bold text-center leading-tight">उपविधी (Bye-Laws)</span>
+          </button>
+          <button type="button" id="btn-sheet-share-transfer" class="mob-proxy-btn relative flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-rose-50/80 hover:bg-rose-100 border border-rose-200 text-rose-950 active:scale-95 transition">
+            <span class="text-xl leading-none">✍️</span>
+            <span class="text-[11px] font-bold text-center leading-tight">शेअर नाव नोंद</span>
+            <span id="sheet-share-tr-badge" class="hidden absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold leading-none">0</span>
           </button>
           <button type="button" data-sheet-tab="deposits" class="admin-only hidden mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 active:scale-95 transition">
             <span class="text-xl leading-none">🏦</span>
@@ -9636,6 +9887,7 @@
             if (!Array.isArray(merged.transactions)) merged.transactions = fallback.transactions;
             if (!Array.isArray(merged.authorizedAdminEmails)) merged.authorizedAdminEmails = fallback.authorizedAdminEmails;
             if (!Array.isArray(merged.auditLog)) merged.auditLog = [];
+            if (!Array.isArray(merged.customRules)) merged.customRules = [];
             if (!merged.loan || typeof merged.loan !== 'object') merged.loan = fallback.loan;
             if (!merged.bankDetails || typeof merged.bankDetails !== 'object') merged.bankDetails = fallback.bankDetails;
             if (!merged.accountingAccess || typeof merged.accountingAccess !== 'object') merged.accountingAccess = {};
@@ -10542,10 +10794,16 @@
           const pendReq = mobMap['__mob_' + String(m.flat)];
           const hasPendReq = Boolean(pendReq && pendReq.type === 'mobile_update' && pendReq.reqStatus === 'pending' && pendReq.newPhone);
           const nomInfo = (typeof getEffectiveNomineeInfo === 'function') ? getEffectiveNomineeInfo(m) : { hasNominee: Boolean(String(m.nomineeName || '').trim()), source: 'official', name: m.nomineeName || '', relation: m.nomineeRelation || '', sharePct: m.nomineeSharePct || '100%' };
+          const strReq = mobMap['__share_tr_' + String(m.flat)];
+          const hasStrPend = Boolean(strReq && strReq.type === 'share_transfer' && strReq.reqStatus === 'pending' && strReq.newName);
+          const endCount = Array.isArray(m.shareEndorsements) ? m.shareEndorsements.length : 0;
           return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="py-3 px-3 font-bold text-teal-800">${escapeHtml(m.flat)}</td>
-            <td class="py-3 px-3 font-medium text-slate-900">${escapeHtml(m.name)}</td>
+            <td class="py-3 px-3 font-medium text-slate-900">
+              <div>${escapeHtml(m.name)}</div>
+              ${m.coOwnerName ? `<div class="text-[11px] font-semibold text-indigo-700 mt-0.5">सह-सभासद: ${escapeHtml(m.coOwnerName)}</div>` : ''}
+            </td>
             <td class="py-3 px-3 text-slate-600">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${m.phone ? `<a href="tel:${escapeHtml(m.phone)}" class="text-teal-700 font-medium hover:underline">${escapeHtml(m.phone)}</a>` : '<span class="text-xs text-slate-400">अपडेट बाकी</span>'}
@@ -10556,10 +10814,17 @@
                 : `<div class="mt-1 text-[10px] font-semibold text-amber-700">⏳ विनंती पाठवली: ${escapeHtml(pendReq.newPhone)} (मंजुरी बाकी)</div>`) : ''}
             </td>
             <td class="py-3 px-3 text-xs">
-              <div class="font-bold text-amber-800">क्र. ${escapeHtml(m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2,'0'))}</div>
+              <div class="font-bold text-amber-800 flex items-center gap-1 flex-wrap">
+                <span>क्र. ${escapeHtml(m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2,'0'))}</span>
+                ${endCount > 0 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 font-bold" title="शेअर सर्टिफिकेट नाव बदल नोंदी">नोंद: ${endCount}</span>` : ''}
+              </div>
               <div class="text-[11px] text-slate-500 mb-1">शेअर्स: ${escapeHtml(m.shareFrom || String(((parseInt(m.flat,10)||1)-1)*10+1).padStart(3,'0'))} ते ${escapeHtml(m.shareTo || String((parseInt(m.flat,10)||1)*10).padStart(3,'0'))}</div>
-              <button data-id="${m.id}" class="view-cert-btn text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-semibold">📜 सर्टिफिकेट पहा</button>
-              <button data-id="${m.id}" class="dl-cert-btn text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-md font-semibold">⬇️ डाउनलोड</button>
+              <div class="flex flex-wrap gap-1">
+                <button data-id="${m.id}" class="view-cert-btn text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-semibold">📜 पहा</button>
+                <button data-id="${m.id}" class="dl-cert-btn text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 px-2 py-0.5 rounded-md font-semibold">⬇️ डाउनलोड</button>
+                <button type="button" data-transfer-flat="${escapeHtml(m.flat)}" class="open-share-tr-btn text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 px-2 py-0.5 rounded-md font-bold">✍️ नाव चढवा</button>
+              </div>
+              ${hasStrPend ? `<div class="mt-1 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded inline-block">⏳ नाव नोंद विनंती: ${escapeHtml(strReq.newName)}</div>` : ''}
             </td>
             <td class="py-3 px-3 text-xs">
               <div class="flex items-center gap-1 flex-wrap">
@@ -17353,6 +17618,8 @@
       renderDeposits();
       renderNoc(false);
       if (activeTab === 'nomination') renderNomination(false);
+      if (typeof window.updateShareTransferBadges === 'function') window.updateShareTransferBadges();
+      if (typeof window.renderSocietyByeLaws === 'function') window.renderSocietyByeLaws();
       if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
       if (typeof syncMobileNavUI === 'function') syncMobileNavUI();
     }
@@ -19520,8 +19787,36 @@
             <text x="180" y="40" text-anchor="middle" fill="#c4161c" font-family="Georgia,'Times New Roman',serif" font-size="25" font-weight="700" font-style="italic">Share Certificate</text>
           </svg>`;
 
+        const coOwnerStr = String(m.coOwnerName || '').trim();
+        const displayCertName = coOwnerStr ? `${name} & ${coOwnerStr.toUpperCase()}` : name;
         const nomineeStrip = m.nomineeName
           ? `<div style="margin-top:8px;padding:6px 12px;border:1px dashed #b45309;background:#fffbeb;font-size:12px;font-family:Arial,sans-serif;color:#1f2937;"><strong style="color:#92400e;">वारसदार नोंद (Nominee):</strong> <strong>${H(m.nomineeName)}</strong> (${H(m.nomineeRelation || '—')} — ${H(m.nomineeSharePct || '100%')})</div>`
+          : '';
+        const endList = Array.isArray(m.shareEndorsements) ? m.shareEndorsements : [];
+        const endorseStrip = endList.length
+          ? `<div style="margin-top:8px;border:1.5px solid #2f6f93;background:#f8fafc;padding:8px 12px;font-family:Arial,sans-serif;color:#1e293b;">
+              <div style="font-size:12px;font-weight:700;color:#1e3a8a;margin-bottom:5px;border-bottom:1px solid #cbd5e1;padding-bottom:3px;">MEMORANDUM OF TRANSFERS / ENDORSEMENTS (शेअर हस्तांतरण व नाव चढवल्याची नोंद — P.T.O.)</div>
+              <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+                <thead><tr style="background:#e2e8f0;color:#0f172a;">
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:left;">दिनांक</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:left;">प्रकार (Type)</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:left;">पूर्वीचे नाव (From)</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:left;">नवीन / सह-सभासद नाव (To)</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:left;">ठराव / दस्त क्र.</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:right;">फी (₹)</th>
+                  <th style="border:1px solid #94a3b8;padding:3px 5px;text-align:center;">सचिव / अध्यक्ष स्वाक्षरी</th>
+                </tr></thead>
+                <tbody>${endList.map(ev => `<tr>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;white-space:nowrap;">${H(ev.date || '—')}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;">${H(ev.typeLabel || ev.type || '—')}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;">${H(ev.fromName || '—')}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;font-weight:700;color:#1d3a8a;">${H(ev.toName || '—')}${ev.relation ? ` (${H(ev.relation)})` : ''}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;">${H(ev.resolutionNo || '—')}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;text-align:right;">${ev.fee ? H(ev.fee) : '—'}</td>
+                  <td style="border:1px solid #cbd5e1;padding:3px 5px;text-align:center;color:#64748b;">अधिकृत नोंद</td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>`
           : '';
 
         return `
@@ -19582,7 +19877,7 @@
                     <span>Date <span class="ink ul" style="font-size:14px;">10/01/2014</span></span>
                   </div>
                   <div style="font-size:14.5px;line-height:2.25;color:#1f2937;margin-top:4px;">
-                    <div style="padding-left:34px;">This is to certify that Shri / Smt. / M/s. <span class="ink ul" style="font-size:16px;min-width:300px;">${H(name)}</span></div>
+                    <div style="padding-left:34px;">This is to certify that Shri / Smt. / M/s. <span class="ink ul" style="font-size:${displayCertName.length > 36 ? '13px' : '16px'};min-width:300px;">${H(displayCertName)}</span></div>
                     <div><span class="ink ul" style="font-size:15px;min-width:170px;">FLAT NO:- ${H(flatPadded)}</span> is the Registered Holder of <span class="ink ul" style="font-size:16px;min-width:64px;text-align:center;">${H(shareCount)}</span> fully paid up share</div>
                     <div>of <strong>Rs. FIFTY</strong> each numbered from <span class="ink ul" style="font-size:16px;min-width:70px;text-align:center;">${H(shareFrom)}</span> to <span class="ink ul" style="font-size:16px;min-width:70px;text-align:center;">${H(shareTo)}</span> both inclusive, in <span class="ink ul" style="font-size:12px;">SHIV SAI</span></div>
                     <div><span class="ink ul" style="font-size:13px;">SANKUL "B" WING</span> Co-operative Housing Society Ltd., <span class="ink ul" style="font-size:13px;">VIRAR (E)</span></div>
@@ -19602,6 +19897,7 @@
             </div>
           </div>
           ${nomineeStrip}
+          ${endorseStrip}
         </div>`;
       }
 
@@ -19719,6 +20015,12 @@
         if (nomBtn) {
           const m = state.members.find(x => String(x.id) === String(nomBtn.dataset.id));
           if (m) openNominationTab(nomBtn.dataset.lang || 'mr', 'member', m.flat);
+          return;
+        }
+        const trBtn = e.target.closest('.open-share-tr-btn');
+        if (trBtn) {
+          const fl = trBtn.dataset.transferFlat;
+          if (typeof window.openShareTransferModal === 'function') window.openShareTransferModal(fl);
           return;
         }
         const dlBtn = e.target.closest('.dl-cert-btn');
@@ -21997,7 +22299,7 @@
         syncOnlineIndicator();
 
         // ================= PLAY STORE NATIVE APP SHELL (SPLASH, AUTO-LOGIN, BOTTOM BAR, BACK BUTTON, SHORTCUTS) =================
-        const VALID_TABS = new Set(['dashboard', 'members', 'nomination', 'noc', 'blueprints', 'tenants', 'maintenance', 'notices', 'accounting', 'deposits', 'welfare', 'community']);
+        const VALID_TABS = new Set(['dashboard', 'members', 'nomination', 'noc', 'blueprints', 'tenants', 'maintenance', 'notices', 'accounting', 'deposits', 'welfare', 'community', 'byelaws']);
         const PRIMARY_MOBILE_TABS = new Set(['dashboard', 'maintenance', 'notices', 'nomination']);
 
         function readShortcutTabParam() {
@@ -22069,7 +22371,8 @@
             copyBadge('tenants-nav-badge', 'sheet-tenants-badge') +
             copyBadge('noc-req-nav-badge', 'sheet-noc-badge') +
             copyBadge('bp-req-nav-badge', 'sheet-bp-badge') +
-            copyBadge('acc-req-nav-badge', 'sheet-acc-badge');
+            copyBadge('acc-req-nav-badge', 'sheet-acc-badge') +
+            copyBadge('share-tr-req-badge', 'sheet-share-tr-badge');
           const mobMoreBadge = document.getElementById('mob-more-badge');
           if (mobMoreBadge) {
             if (moreCount > 0) {
@@ -22942,8 +23245,11 @@
 
           if (byelawsSection) {
             byelawsSection.innerHTML = `
-              <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2">
-                <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">⚖️ महाराष्ट्र सहकारी गृहनिर्माण उपविधी (MCS Bye-Laws) मार्गदर्शक</h4>
+              <div class="bg-white rounded-2xl p-3.5 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">⚖️ महाराष्ट्र सहकारी गृहनिर्माण उपविधी (MCS Bye-Laws) मार्गदर्शक</h4>
+                  <button type="button" id="btn-sa-open-full-byelaws" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold">सर्व उपविधी वाचा →</button>
+                </div>
                 <div class="space-y-2">
                   ${MCS_BYELAWS.map(b => `
                     <details class="group rounded-xl border border-slate-200 bg-slate-50/70 open:bg-teal-50/40 open:border-teal-200 transition">
@@ -22955,6 +23261,13 @@
                     </details>`).join('')}
                 </div>
               </div>`;
+            const fullBtn = document.getElementById('btn-sa-open-full-byelaws');
+            if (fullBtn) {
+              fullBtn.addEventListener('click', () => {
+                closeModal('modal-smart-agent');
+                switchTab('byelaws');
+              });
+            }
           }
         }
 
@@ -23158,6 +23471,977 @@
             return;
           }
         });
+      })();
+
+      // ================= SHARE CERTIFICATE NAME TRANSFER & CO-OWNER ENDORSEMENT =================
+      (function initShareTransferModule() {
+        const TRANSFER_META = {
+          co_owner: {
+            label: 'सह-सभासद / जॉइंट नाव जोडणे',
+            short: 'सह-सभासद जोडला',
+            byelaw: 'उपविधी क्र. २४ ते २६',
+            defaultFee: 100,
+            nameLabel: 'जोडायच्या सह-सभासदाचे पूर्ण नाव (Co-Owner / Associate Name) *',
+            docs: [
+              'सह-सभासद प्रवेश अर्ज (Form No. 5 / Appendix 10A) — मूळ व सह-सभासद दोघांच्या स्वाक्षरीसह.',
+              'प्रवेश शुल्क ₹१०० पावती (Entrance Fee — उपविधी क्र. २४).',
+              'नातेसंबंध किंवा सह-मालकीचा पुरावा (नोंदणीकृत करारनामा / पॅन / आधार / लग्न प्रमाणपत्र).',
+              'नाव चढवण्यासाठी मूळ शेअर सर्टिफिकेट (Original Share Certificate).'
+            ]
+          },
+          sale: {
+            label: 'फ्लॅट विक्री / खरेदी हस्तांतरण',
+            short: 'विक्री हस्तांतरण',
+            byelaw: 'उपविधी क्र. ३८',
+            defaultFee: 500,
+            nameLabel: 'नवीन फ्लॅट मालकाचे पूर्ण नाव (Transferee / Buyer Name) *',
+            docs: [
+              'हस्तांतरणाची १५ दिवस आगाऊ नोटीस व फॉर्म 20A (विक्रेता) व 20B (खरेदीदार).',
+              'नोंदणीकृत खरेदीखत (Registered Sale Deed) व स्टॅम्प ड्युटी भरल्याची प्रत.',
+              'सोसायटीचे थकबाकी नसल्याचे प्रमाणपत्र (No Dues) व विक्री NOC प्रत.',
+              'हस्तांतरण फी ₹५०० + प्रवेश फी ₹१०० + ट्रान्सफर प्रीमियम (कमाल ₹२५,००० मर्यादा).',
+              'मूळ शेअर सर्टिफिकेट, खरेदीदाराचे पॅन/आधार व Indemnity Bond (परिशिष्ट २३).'
+            ]
+          },
+          gift: {
+            label: 'बक्षीसपत्र / कुटुंबातील हस्तांतरण',
+            short: 'बक्षीसपत्र हस्तांतरण',
+            byelaw: 'उपविधी क्र. ३८',
+            defaultFee: 500,
+            nameLabel: 'नवीन धारकाचे पूर्ण नाव (Donee / Relative Name) *',
+            docs: [
+              'नोंदणीकृत बक्षीसपत्र (Registered Gift Deed) व स्टॅम्प ड्युटी पावती.',
+              'रक्ताच्या नात्याचा पुरावा (कुटुंबातील हस्तांतरणास ट्रान्सफर प्रीमियम लागू नाही!).',
+              'फॉर्म 20A / 20B, प्रवेश फी ₹१०० व हस्तांतरण फी ₹५०० पावती.',
+              'मूळ शेअर सर्टिफिकेट व हमीपत्र (Indemnity Bond).'
+            ]
+          },
+          transmission: {
+            label: 'मृत्यूनंतर वारसदार नाव चढवणे',
+            short: 'वारसदार नोंद',
+            byelaw: 'उपविधी क्र. ३४ ते ३५',
+            defaultFee: 100,
+            nameLabel: 'वारसदाराचे पूर्ण नाव (Nominee / Legal Heir Name) *',
+            docs: [
+              'मूळ सभासदाचा मृत्यू दाखला (Death Certificate — प्रमाणित प्रत).',
+              'नॉमिनेशन फॉर्म १४ ची नोंद किंवा वारस प्रमाणपत्र / Probate / Succession Certificate.',
+              'वारसदाराचा सभासदत्वाचा अर्ज (Appendix 15 / 16) व ₹१०० प्रवेश फी पावती.',
+              'इतर वारसांच्या दाव्यांपासून सोसायटीस संरक्षण देणारे Indemnity Bond (Appendix 18).',
+              'मूळ शेअर सर्टिफिकेट (नॉमिनी नसल्यास १४ दिवसांची जाहीर नोटीस आवश्यक).'
+            ]
+          }
+        };
+
+        function getMap() {
+          if (!state.accountingAccess || typeof state.accountingAccess !== 'object') state.accountingAccess = {};
+          return state.accountingAccess;
+        }
+
+        function getSortedMembers() {
+          return [...(state.members || [])].sort((a, b) =>
+            String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+          );
+        }
+
+        function getPendingShareRequests() {
+          const map = getMap();
+          return Object.entries(map)
+            .filter(([k, v]) => k.startsWith('__share_tr_') && v && v.type === 'share_transfer' && v.reqStatus === 'pending' && v.newName)
+            .map(([key, v]) => ({ key, ...v }));
+        }
+
+        function updateShareTransferBadges() {
+          const pending = isAdmin() ? getPendingShareRequests() : [];
+          const badge = document.getElementById('share-tr-req-badge');
+          if (badge) {
+            if (pending.length > 0) {
+              badge.textContent = String(pending.length);
+              badge.classList.remove('hidden');
+            } else {
+              badge.classList.add('hidden');
+            }
+          }
+          const sheetBadge = document.getElementById('sheet-share-tr-badge');
+          if (sheetBadge) {
+            if (pending.length > 0) {
+              sheetBadge.textContent = String(pending.length);
+              sheetBadge.classList.remove('hidden');
+            } else {
+              sheetBadge.classList.add('hidden');
+            }
+          }
+        }
+        window.updateShareTransferBadges = updateShareTransferBadges;
+
+        function renderChecklistForType(typeKey) {
+          const meta = TRANSFER_META[typeKey] || TRANSFER_META.co_owner;
+          const lbl = document.getElementById('str-new-name-label');
+          if (lbl) lbl.textContent = meta.nameLabel;
+          const listEl = document.getElementById('str-docs-checklist');
+          if (listEl) {
+            listEl.innerHTML = meta.docs.map(d => `<li>${escapeHtml(d)}</li>`).join('');
+          }
+        }
+
+        function renderPendingQueue() {
+          const box = document.getElementById('share-tr-pending-box');
+          const listEl = document.getElementById('share-tr-pending-list');
+          const cntEl = document.getElementById('share-tr-pending-count');
+          if (!box || !listEl) return;
+          if (!isAdmin()) {
+            box.classList.add('hidden');
+            return;
+          }
+          const pending = getPendingShareRequests();
+          if (cntEl) cntEl.textContent = String(pending.length);
+          if (!pending.length) {
+            box.classList.add('hidden');
+            listEl.innerHTML = '';
+            return;
+          }
+          box.classList.remove('hidden');
+          listEl.innerHTML = pending.map(r => {
+            const meta = TRANSFER_META[r.transferType] || TRANSFER_META.co_owner;
+            return `
+              <div class="bg-white rounded-xl border border-amber-200 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+                <div class="space-y-0.5">
+                  <div class="font-extrabold text-slate-900">फ्लॅट B/${escapeHtml(r.flat)} — ${escapeHtml(meta.label)}</div>
+                  <div class="text-slate-700">नवीन / जोडायचे नाव: <strong class="text-teal-800">${escapeHtml(r.newName)}</strong> ${r.relation ? `(${escapeHtml(r.relation)})` : ''} ${r.phone ? `• 📞 ${escapeHtml(r.phone)}` : ''}</div>
+                  ${r.resolutionNo || r.remarks ? `<div class="text-[11px] text-slate-500">${r.resolutionNo ? `दस्त क्र.: ${escapeHtml(r.resolutionNo)} • ` : ''}${escapeHtml(r.remarks || '')}</div>` : ''}
+                </div>
+                <div class="flex flex-wrap gap-1.5 shrink-0">
+                  <button type="button" data-str-load-req="${escapeHtml(r.flat)}" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold">फॉर्ममध्ये घ्या व मंजूर करा</button>
+                  <button type="button" data-str-reject-req="${escapeHtml(r.flat)}" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold">नाकारा</button>
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        function renderSelectedFlatDetails(flatStr) {
+          const m = (state.members || []).find(x => String(x.flat) === String(flatStr));
+          const infoEl = document.getElementById('str-current-info');
+          const histEl = document.getElementById('str-history-list');
+          const clearCoBtn = document.getElementById('btn-str-clear-coowner');
+          const fillNomBtn = document.getElementById('btn-str-fill-nominee');
+          const memberBanner = document.getElementById('share-tr-member-status');
+
+          if (!m) {
+            if (infoEl) infoEl.innerHTML = '<span class="text-slate-400">कृपया फ्लॅट निवडा.</span>';
+            if (histEl) histEl.innerHTML = '';
+            return;
+          }
+
+          const certNo = m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2, '0');
+          const sFrom = m.shareFrom || String(((parseInt(m.flat, 10) || 1) - 1) * 10 + 1).padStart(3, '0');
+          const sTo = m.shareTo || String((parseInt(m.flat, 10) || 1) * 10).padStart(3, '0');
+          if (infoEl) {
+            infoEl.innerHTML = `
+              <div class="font-bold text-slate-900">सध्याचे मालक: <span class="text-teal-800">${escapeHtml(m.name)}</span></div>
+              ${m.coOwnerName ? `<div class="font-semibold text-indigo-700">सह-सभासद: ${escapeHtml(m.coOwnerName)}</div>` : ''}
+              <div class="text-[11px] text-slate-600 mt-0.5">सर्टिफिकेट क्र. <strong>${escapeHtml(certNo)}</strong> • शेअर्स <strong>${escapeHtml(sFrom)}–${escapeHtml(sTo)}</strong> ${m.nomineeName ? `• वारसदार: <strong>${escapeHtml(m.nomineeName)}</strong>` : ''}</div>`;
+          }
+
+          if (clearCoBtn) {
+            if (isAdmin() && m.coOwnerName) clearCoBtn.classList.remove('hidden');
+            else clearCoBtn.classList.add('hidden');
+          }
+
+          const nomInfo = (typeof getEffectiveNomineeInfo === 'function') ? getEffectiveNomineeInfo(m) : { hasNominee: Boolean(m.nomineeName), name: m.nomineeName || '', relation: m.nomineeRelation || '' };
+          if (fillNomBtn) {
+            if (nomInfo && nomInfo.hasNominee && nomInfo.name) fillNomBtn.classList.remove('hidden');
+            else fillNomBtn.classList.add('hidden');
+          }
+
+          if (memberBanner) {
+            const req = getMap()['__share_tr_' + String(m.flat)];
+            if (!isAdmin() && req && req.type === 'share_transfer') {
+              if (req.reqStatus === 'pending') {
+                memberBanner.className = 'rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 font-semibold';
+                memberBanner.textContent = `⏳ तुमची विनंती ॲडमिन मंजुरीसाठी प्रलंबित आहे: "${req.newName}" (${(TRANSFER_META[req.transferType] || TRANSFER_META.co_owner).label}).`;
+                memberBanner.classList.remove('hidden');
+              } else if (req.reqStatus === 'approved') {
+                memberBanner.className = 'rounded-xl border border-emerald-300 bg-emerald-50 p-3 text-xs text-emerald-950 font-semibold';
+                memberBanner.textContent = `✅ तुमची शेअर सर्टिफिकेट नाव चढवण्याची विनंती ("${req.newName}") मंजूर झाली आहे! खालील सर्टिफिकेट व इतिहास पहा.`;
+                memberBanner.classList.remove('hidden');
+              } else if (req.reqStatus === 'rejected') {
+                memberBanner.className = 'rounded-xl border border-rose-300 bg-rose-50 p-3 text-xs text-rose-900 font-semibold';
+                memberBanner.textContent = `❌ तुमची मागील विनंती ("${req.newName}") अपूर्ण कागदपत्रांमुळे नाकारली गेली होती. आवश्यक कागदपत्रांसह पुन्हा अर्ज करा.`;
+                memberBanner.classList.remove('hidden');
+              } else {
+                memberBanner.classList.add('hidden');
+              }
+            } else {
+              memberBanner.classList.add('hidden');
+            }
+          }
+
+          const endList = Array.isArray(m.shareEndorsements) ? m.shareEndorsements : [];
+          if (histEl) {
+            if (!endList.length) {
+              histEl.innerHTML = `<div class="text-slate-500 bg-white rounded-xl border border-dashed border-slate-300 p-3 text-center">या फ्लॅटवर अद्याप कोणतीही नाव बदल / सह-सभासद नोंद झालेली नाही. मूळ सर्टिफिकेटधारक: <strong>${escapeHtml(m.name)}</strong>.</div>`;
+            } else {
+              histEl.innerHTML = endList.map((ev, idx) => `
+                <div class="bg-white rounded-xl border border-slate-200 p-3 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                  <div class="space-y-0.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded bg-teal-50 border border-teal-200 text-teal-800 text-[10px] font-bold">${escapeHtml(ev.typeLabel || ev.type)}</span>
+                      <span class="text-[11px] text-slate-500 font-semibold">📅 ${escapeHtml(ev.date || '—')}</span>
+                      ${ev.resolutionNo ? `<span class="text-[11px] text-slate-500">• ठराव/दस्त: ${escapeHtml(ev.resolutionNo)}</span>` : ''}
+                      ${ev.fee ? `<span class="text-[11px] text-emerald-700 font-bold">• ₹${escapeHtml(ev.fee)}</span>` : ''}
+                    </div>
+                    <div class="text-xs text-slate-800 mt-1">
+                      <span class="text-slate-500">${escapeHtml(ev.fromName || '—')}</span>
+                      <span class="mx-1.5 font-bold text-teal-700">→</span>
+                      <strong class="text-slate-900">${escapeHtml(ev.toName || '—')}</strong>
+                      ${ev.relation ? `<span class="text-slate-500"> (${escapeHtml(ev.relation)})</span>` : ''}
+                    </div>
+                    ${ev.remarks ? `<div class="text-[11px] text-slate-600">टीप: ${escapeHtml(ev.remarks)}</div>` : ''}
+                  </div>
+                  ${isAdmin() ? `<button type="button" data-del-endorse-idx="${idx}" data-del-endorse-flat="${escapeHtml(m.flat)}" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">नोंद काढा</button>` : ''}
+                </div>`).join('');
+            }
+          }
+        }
+
+        function printShareTransferApplication() {
+          const flat = (document.getElementById('str-flat-select').value || '').trim();
+          const m = (state.members || []).find(x => String(x.flat) === String(flat));
+          if (!m) { showToast('कृपया प्रथम फ्लॅट निवडा.'); return; }
+          const typeKey = document.getElementById('str-type').value || 'co_owner';
+          const meta = TRANSFER_META[typeKey] || TRANSFER_META.co_owner;
+          const dt = document.getElementById('str-date').value || getTodayISO();
+          const newName = (document.getElementById('str-new-name').value || '').trim() || '_____________________________';
+          const relation = (document.getElementById('str-relation').value || '').trim() || '______________';
+          const phone = (document.getElementById('str-phone').value || '').trim() || '______________';
+          const resNo = (document.getElementById('str-res-no').value || '').trim() || '______________';
+          const fee = (document.getElementById('str-fee').value || '').trim() || String(meta.defaultFee);
+          const remarks = (document.getElementById('str-remarks').value || '').trim() || 'आवश्यक कागदपत्रे सोबत जोडली आहेत.';
+          const certNo = m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2, '0');
+          const sFrom = m.shareFrom || String(((parseInt(m.flat, 10) || 1) - 1) * 10 + 1).padStart(3, '0');
+          const sTo = m.shareTo || String((parseInt(m.flat, 10) || 1) * 10).padStart(3, '0');
+          const H = escapeHtml;
+
+          const docHtml = `
+            <div style="font-family:'Noto Sans Devanagari',Arial,sans-serif;max-width:740px;margin:0 auto;padding:20px 24px;color:#0f172a;line-height:1.75;font-size:13px;">
+              <div style="text-align:center;border-bottom:2.5px solid #0f766e;padding-bottom:10px;margin-bottom:16px;">
+                <div style="font-size:18px;font-weight:800;color:#0f766e;">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</div>
+                <div style="font-size:11.5px;color:#334155;">नोंदणी क्र.: TNA/VSI/HSG/(TC)/26019/2014 | स.नं. 226, हि.नं. 4 (भाग), मनवेलपाडा रोड, संतनगर, विरार (पूर्व)</div>
+                <div style="margin-top:8px;display:inline-block;padding:4px 14px;background:#f0fdfa;border:1.5px solid #0f766e;border-radius:6px;font-weight:800;font-size:13.5px;">शेअर सर्टिफिकेटवर नाव चढवण्याचा / हस्तांतरणाचा अर्ज (${H(meta.byelaw)})</div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:12.5px;">
+                <div><strong>प्रति,</strong><br/>मा. अध्यक्ष / मा. सचिव,<br/>शिवसाई संकुल बी विंग को-ऑप. हाऊसिंग सोसायटी लि.,<br/>विरार (पूर्व).</div>
+                <div style="text-align:right;"><strong>दिनांक:</strong> ${H(dt)}<br/><strong>फ्लॅट क्र.:</strong> B/${H(m.flat)}<br/><strong>शेअर सर्टि. क्र.:</strong> ${H(certNo)}<br/><strong>शेअर्स क्र.:</strong> ${H(sFrom)} ते ${H(sTo)}</div>
+              </div>
+              <p style="margin:10px 0;"><strong>विषय:</strong> शेअर सर्टिफिकेट क्र. <strong>${H(certNo)}</strong> वर <strong>${H(meta.label)}</strong> करण्याबाबत अर्ज.</p>
+              <p style="margin:10px 0;">महोदय / महोदया,<br/>मी/आम्ही खालील स्वाक्षरीकर्ता <strong>${H(m.name)}</strong>, फ्लॅट क्र. <strong>B/${H(m.flat)}</strong> चे नोंदणीकृत सभासद असून, महाराष्ट्र सहकारी संस्था अधिनियम १९६० व सोसायटीच्या आदर्श उपविधी <strong>${H(meta.byelaw)}</strong> अन्वये खालील तपशिलानुसार शेअर सर्टिफिकेटवर नाव नोंदवण्याची / हस्तांतरण करण्याची विनंती करीत आहे/आहोत.</p>
+              <table style="width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px;">
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;width:42%;background:#f8fafc;font-weight:700;">नोंदीचा प्रकार (Transfer Type)</td><td style="border:1px solid #94a3b8;padding:6px 10px;">${H(meta.label)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">विद्यमान मुख्य सभासद</td><td style="border:1px solid #94a3b8;padding:6px 10px;">${H(m.name)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">नवीन / जोडायचे पूर्ण नाव</td><td style="border:1px solid #94a3b8;padding:6px 10px;font-weight:800;color:#0f766e;">${H(newName)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">नाते / संपर्क क्र.</td><td style="border:1px solid #94a3b8;padding:6px 10px;">${H(relation)} &nbsp;|&nbsp; मो. ${H(phone)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">दस्त / ठराव क्र.</td><td style="border:1px solid #94a3b8;padding:6px 10px;">${H(resNo)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">फी रक्कम (₹)</td><td style="border:1px solid #94a3b8;padding:6px 10px;">₹${H(fee)}</td></tr>
+                <tr><td style="border:1px solid #94a3b8;padding:6px 10px;background:#f8fafc;font-weight:700;">कागदपत्रे / शेरा</td><td style="border:1px solid #94a3b8;padding:6px 10px;">${H(remarks)}</td></tr>
+              </table>
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 14px;margin:12px 0;">
+                <div style="font-weight:800;font-size:12px;margin-bottom:4px;">जोडलेल्या आवश्यक कागदपत्रांची यादी:</div>
+                <ul style="margin:0;padding-left:18px;font-size:12px;">${meta.docs.map(d => `<li>${H(d)}</li>`).join('')}</ul>
+              </div>
+              <p style="font-size:12px;margin-top:10px;">सोसायटीचे उपविधी व सर्व नियम पाळण्यास मी/आम्ही बांधील आहोत. कृपया समितीच्या सभेत सदर अर्जास मंजुरी देऊन मूळ शेअर सर्टिफिकेटवर नाव नोंदवावे ही नम्र विनंती.</p>
+              <div style="display:flex;justify-content:space-between;margin-top:38px;font-size:12px;text-align:center;">
+                <div>____________________________<br/><strong>विद्यमान सभासदाची स्वाक्षरी</strong><br/>(${H(m.name)})</div>
+                <div>____________________________<br/><strong>नवीन / सह-सभासदाची स्वाक्षरी</strong><br/>(${H(newName)})</div>
+              </div>
+              <div style="margin-top:26px;padding-top:12px;border-top:1.5px dashed #64748b;font-size:11.5px;">
+                <div style="font-weight:800;margin-bottom:8px;">फक्त सोसायटी कार्यालयाच्या वापरासाठी (Office Use Only):</div>
+                <div>व्यवस्थापन समिती सभा दिनांक: _______________ &nbsp;&nbsp; ठराव क्रमांक: _______________ &nbsp;&nbsp; पावती क्र.: _______________</div>
+                <div style="display:flex;justify-content:space-between;margin-top:30px;text-align:center;">
+                  <div>____________________<br/>खजिनदार</div>
+                  <div>____________________<br/>सचिव (Secretary)</div>
+                  <div>____________________<br/>अध्यक्ष (Chairman)</div>
+                </div>
+              </div>
+            </div>`;
+          printHtmlInHiddenIframe(`Share Transfer Application - Flat ${m.flat}`, docHtml, '', 'portrait');
+        }
+
+        function openShareTransferModal(preferredFlat) {
+          const list = (!isAdmin() && loggedInFlat)
+            ? getSortedMembers().filter(x => String(x.flat) === String(loggedInFlat))
+            : getSortedMembers();
+          const sel = document.getElementById('str-flat-select');
+          if (!sel) return;
+          if (!list.length) {
+            showToast('सभासद नोंद आढळली नाही.');
+            return;
+          }
+          sel.innerHTML = list.map(m => `<option value="${escapeHtml(m.flat)}">फ्लॅट B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('');
+          const chosenFlat = (preferredFlat && list.some(x => String(x.flat) === String(preferredFlat)))
+            ? String(preferredFlat)
+            : String(list[0].flat);
+          sel.value = chosenFlat;
+
+          const dateEl = document.getElementById('str-date');
+          if (dateEl && !dateEl.value) dateEl.value = getTodayISO();
+          const typeEl = document.getElementById('str-type');
+          if (typeEl) renderChecklistForType(typeEl.value);
+
+          const heading = document.getElementById('str-form-heading');
+          const submitBtn = document.getElementById('btn-str-submit');
+          if (isAdmin()) {
+            if (heading) heading.textContent = 'ॲडमिन थेट नाव नोंद / हस्तांतरण (Share Certificate Endorsement)';
+            if (submitBtn) submitBtn.textContent = '✅ शेअर सर्टिफिकेटवर नाव नोंदवा (मंजूर)';
+          } else {
+            if (heading) heading.textContent = 'नाव चढवण्याची ऑनलाइन विनंती पाठवा (Member Request)';
+            if (submitBtn) submitBtn.textContent = '📩 ॲडमिनकडे नाव नोंद विनंती पाठवा';
+          }
+
+          renderPendingQueue();
+          renderSelectedFlatDetails(chosenFlat);
+          openModal('modal-share-transfer');
+        }
+        window.openShareTransferModal = openShareTransferModal;
+
+        // Wire modal events
+        const topBtn = document.getElementById('btn-top-share-transfer');
+        if (topBtn) topBtn.addEventListener('click', () => openShareTransferModal(loggedInFlat || null));
+        const dashBtn = document.getElementById('btn-dash-share-transfer');
+        if (dashBtn) dashBtn.addEventListener('click', () => openShareTransferModal(loggedInFlat || null));
+        const sheetBtn = document.getElementById('btn-sheet-share-transfer');
+        if (sheetBtn) sheetBtn.addEventListener('click', () => { closeModal('modal-mobile-more'); openShareTransferModal(loggedInFlat || null); });
+        const fromCertBtn = document.getElementById('btn-open-transfer-from-cert');
+        if (fromCertBtn) {
+          fromCertBtn.addEventListener('click', () => {
+            const flat = (typeof currentCertMember === 'object' && currentCertMember) ? currentCertMember.flat : (loggedInFlat || null);
+            closeModal('modal-share-cert');
+            openShareTransferModal(flat);
+          });
+        }
+
+        const selFlat = document.getElementById('str-flat-select');
+        if (selFlat) selFlat.addEventListener('change', () => renderSelectedFlatDetails(selFlat.value));
+
+        const selType = document.getElementById('str-type');
+        if (selType) {
+          selType.addEventListener('change', () => {
+            renderChecklistForType(selType.value);
+            const feeEl = document.getElementById('str-fee');
+            if (feeEl && !feeEl.value) {
+              feeEl.value = String((TRANSFER_META[selType.value] || TRANSFER_META.co_owner).defaultFee);
+            }
+          });
+        }
+
+        const fillNomBtn = document.getElementById('btn-str-fill-nominee');
+        if (fillNomBtn) {
+          fillNomBtn.addEventListener('click', () => {
+            const flat = selFlat ? selFlat.value : '';
+            const m = (state.members || []).find(x => String(x.flat) === String(flat));
+            if (!m) return;
+            const info = (typeof getEffectiveNomineeInfo === 'function') ? getEffectiveNomineeInfo(m) : { name: m.nomineeName || '', relation: m.nomineeRelation || '' };
+            if (!info || !info.name) { showToast('या फ्लॅटसाठी वारसदार नोंद सापडली नाही.'); return; }
+            document.getElementById('str-type').value = 'transmission';
+            renderChecklistForType('transmission');
+            document.getElementById('str-new-name').value = info.name;
+            document.getElementById('str-relation').value = info.relation || 'वारसदार';
+            showToast('वारसदाराचे नाव फॉर्ममध्ये भरले आहे!');
+          });
+        }
+
+        const printBtn = document.getElementById('btn-str-print-form');
+        if (printBtn) printBtn.addEventListener('click', printShareTransferApplication);
+
+        const viewCertBtn = document.getElementById('btn-str-view-cert');
+        if (viewCertBtn) {
+          viewCertBtn.addEventListener('click', () => {
+            const flat = selFlat ? selFlat.value : '';
+            const m = (state.members || []).find(x => String(x.flat) === String(flat));
+            if (!m) return;
+            closeModal('modal-share-transfer');
+            openShareCertForMember(m);
+          });
+        }
+
+        const clearCoBtn = document.getElementById('btn-str-clear-coowner');
+        if (clearCoBtn) {
+          clearCoBtn.addEventListener('click', () => {
+            if (!isAdmin()) return;
+            const flat = selFlat ? selFlat.value : '';
+            const m = (state.members || []).find(x => String(x.flat) === String(flat));
+            if (!m || !m.coOwnerName) return;
+            askConfirm('सह-सभासद नाव काढा', `फ्लॅट B/${m.flat} वरील सह-सभासद "${m.coOwnerName}" चे नाव काढायचे का?`, () => {
+              const prev = m.coOwnerName;
+              delete m.coOwnerName;
+              recordAuditEvent('सह-सभासद नाव काढले', `फ्लॅट ${m.flat}: ${prev}`);
+              saveState();
+              renderAll();
+              renderSelectedFlatDetails(m.flat);
+              showToast('सह-सभासद नाव काढले गेले.');
+            });
+          });
+        }
+
+        // Delegate pending queue actions + delete endorsement history
+        const modalEl = document.getElementById('modal-share-transfer');
+        if (modalEl) {
+          modalEl.addEventListener('click', (e) => {
+            const loadBtn = e.target.closest('[data-str-load-req]');
+            if (loadBtn && isAdmin()) {
+              const fl = loadBtn.dataset.strLoadReq;
+              const req = getMap()['__share_tr_' + String(fl)];
+              if (req) {
+                document.getElementById('str-flat-select').value = String(fl);
+                document.getElementById('str-type').value = req.transferType || 'co_owner';
+                renderChecklistForType(req.transferType || 'co_owner');
+                document.getElementById('str-date').value = req.date || getTodayISO();
+                document.getElementById('str-new-name').value = req.newName || '';
+                document.getElementById('str-relation').value = req.relation || '';
+                document.getElementById('str-phone').value = req.phone || '';
+                document.getElementById('str-res-no').value = req.resolutionNo || '';
+                document.getElementById('str-fee').value = req.fee || '';
+                document.getElementById('str-remarks').value = req.remarks || '';
+                renderSelectedFlatDetails(fl);
+                showToast(`फ्लॅट B/${fl} ची विनंती फॉर्ममध्ये भरली आहे — कागदपत्रे तपासून मंजूर करा!`);
+              }
+              return;
+            }
+            const rejBtn = e.target.closest('[data-str-reject-req]');
+            if (rejBtn && isAdmin()) {
+              const fl = rejBtn.dataset.strRejectReq;
+              const map = getMap();
+              if (map['__share_tr_' + String(fl)]) {
+                map['__share_tr_' + String(fl)].reqStatus = 'rejected';
+                recordAuditEvent('शेअर नाव विनंती नाकारली', `फ्लॅट ${fl}`);
+                saveState();
+                renderAll();
+                renderPendingQueue();
+                renderSelectedFlatDetails(fl);
+                showToast(`फ्लॅट B/${fl} ची विनंती नाकारली.`);
+              }
+              return;
+            }
+            const delBtn = e.target.closest('[data-del-endorse-idx]');
+            if (delBtn && isAdmin()) {
+              const fl = delBtn.dataset.delEndorseFlat;
+              const idx = parseInt(delBtn.dataset.delEndorseIdx, 10);
+              const m = (state.members || []).find(x => String(x.flat) === String(fl));
+              if (!m || !Array.isArray(m.shareEndorsements) || isNaN(idx)) return;
+              askConfirm('हस्तांतरण नोंद काढा', 'ही शेअर सर्टिफिकेट नोंद इतिहासातून काढायची का?', () => {
+                m.shareEndorsements.splice(idx, 1);
+                recordAuditEvent('शेअर हस्तांतरण नोंद काढली', `फ्लॅट ${fl}`);
+                saveState();
+                renderAll();
+                renderSelectedFlatDetails(fl);
+                showToast('नोंद इतिहासातून काढली.');
+              });
+            }
+          });
+        }
+
+        // Submit handler (Member Request OR Admin Direct Approval)
+        const form = document.getElementById('form-share-transfer');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const flat = (!isAdmin() && loggedInFlat) ? String(loggedInFlat) : String(document.getElementById('str-flat-select').value || '');
+            const m = (state.members || []).find(x => String(x.flat) === flat);
+            if (!m) { showToast('फ्लॅट नोंद आढळली नाही.'); return; }
+            const transferType = document.getElementById('str-type').value || 'co_owner';
+            const meta = TRANSFER_META[transferType] || TRANSFER_META.co_owner;
+            const date = document.getElementById('str-date').value || getTodayISO();
+            const newName = (document.getElementById('str-new-name').value || '').trim();
+            const relation = (document.getElementById('str-relation').value || '').trim();
+            const phone = (document.getElementById('str-phone').value || '').trim();
+            const resolutionNo = (document.getElementById('str-res-no').value || '').trim();
+            const fee = (document.getElementById('str-fee').value || '').trim();
+            const remarks = (document.getElementById('str-remarks').value || '').trim();
+            if (!newName) { showToast('कृपया नवीन / जोडायचे पूर्ण नाव टाका.'); return; }
+
+            const map = getMap();
+            const key = '__share_tr_' + flat;
+
+            if (!isAdmin()) {
+              map[key] = {
+                type: 'share_transfer',
+                flat,
+                transferType,
+                date,
+                newName,
+                relation,
+                phone,
+                resolutionNo,
+                fee,
+                remarks,
+                reqStatus: 'pending',
+                requestedAt: new Date().toISOString()
+              };
+              saveState(['accountingAccess']);
+              renderAll();
+              renderSelectedFlatDetails(flat);
+              showToast('📩 तुमची नाव चढवण्याची विनंती ॲडमिनकडे पाठवली गेली!');
+              return;
+            }
+
+            // Admin: Record endorsement & update Share Certificate holder / Co-Owner
+            const oldPrimary = String(m.name || '').trim();
+            const fromDesc = transferType === 'co_owner'
+              ? (m.coOwnerName ? `${oldPrimary} + ${m.coOwnerName}` : oldPrimary)
+              : oldPrimary;
+            const toDesc = transferType === 'co_owner'
+              ? `${oldPrimary} + ${newName}`
+              : newName;
+
+            if (!Array.isArray(m.shareEndorsements)) m.shareEndorsements = [];
+            m.shareEndorsements.push({
+              id: Date.now(),
+              date,
+              type: transferType,
+              typeLabel: meta.short,
+              fromName: fromDesc,
+              toName: toDesc,
+              relation,
+              phone,
+              resolutionNo,
+              fee,
+              remarks
+            });
+
+            if (transferType === 'co_owner') {
+              m.coOwnerName = newName;
+            } else {
+              m.name = newName;
+              if (document.getElementById('str-update-primary-phone')?.checked && phone) {
+                m.phone = phone;
+              }
+            }
+
+            if (map[key] && map[key].type === 'share_transfer') {
+              map[key].reqStatus = 'approved';
+              map[key].approvedAt = new Date().toISOString();
+            }
+
+            recordAuditEvent('शेअर सर्टिफिकेट नाव नोंद', `फ्लॅट ${flat}: ${meta.short} → ${newName}`);
+            saveState();
+            document.getElementById('str-new-name').value = '';
+            document.getElementById('str-relation').value = '';
+            document.getElementById('str-phone').value = '';
+            document.getElementById('str-res-no').value = '';
+            document.getElementById('str-fee').value = '';
+            document.getElementById('str-remarks').value = '';
+            renderAll();
+            renderPendingQueue();
+            renderSelectedFlatDetails(flat);
+            showToast(`✅ फ्लॅट B/${flat} च्या शेअर सर्टिफिकेटवर "${newName}" चे नाव यशस्वीपणे नोंदवले गेले!`);
+          });
+        }
+      })();
+
+      // ================= COMPLETE SOCIETY BYE-LAWS (महाराष्ट्र सहकारी गृहनिर्माण आदर्श उपविधी २०१४) =================
+      (function initSocietyByeLawsModule() {
+        const BYELAWS_CHAPTERS = [
+          {
+            id: 'ch1-4',
+            badge: 'उपविधी क्र. १ ते १६',
+            category: 'ओळख व निधी',
+            title: 'प्रकरण १ ते ४: सोसायटीचे नाव, उद्दिष्टे, निधी व शेअर भांडवल',
+            summary: 'संस्थेचे कार्यक्षेत्र, नोंदणी, उद्देश, निधी उभारणी व राखीव निधींचे नियम.',
+            clauses: [
+              { no: '१–४', heading: 'नाव, पत्ता व व्याख्या', text: 'संस्थेचे अधिकृत नाव, नोंदणीकृत पत्ता, कार्यक्षेत्र (विरार पूर्व) व महाराष्ट्र सहकारी संस्था अधिनियम १९६० मधील व्याख्यांची तरतूद.' },
+              { no: '५', heading: 'सोसायटीची मुख्य उद्दिष्टे', text: 'इमारतीची देखभाल, सुरक्षा, पाणी व वीज व्यवस्था, सभासदांचे हक्क जपणे, सांस्कृतिक व सामाजिक एकोपा राखणे.' },
+              { no: '६–१०', heading: 'संस्थेची सदस्यता व बंधने', text: 'सर्व सभासदांनी सोसायटीच्या उपविधी, सर्वसाधारण सभेचे ठराव व व्यवस्थापन समितीचे कायदेशीर निर्णय पाळणे बंधनकारक आहे.' },
+              { no: '११–१६', heading: 'निधी उभारणी, सिंकिंग व रिपेअर फंड', text: 'प्रवेश शुल्क, शेअर भांडवल, देखभाल निधी, राखीव निधी (Reserve Fund), सिंकिंग फंड व इमारत दुरुस्ती निधी स्वतंत्र खात्यात ठेवण्याचे नियम.' }
+            ]
+          },
+          {
+            id: 'ch5',
+            badge: 'उपविधी क्र. १७ ते २४',
+            category: 'सभासदत्व',
+            title: 'प्रकरण ५: सभासदत्व प्रकार, पात्रता व जबाबदाऱ्या',
+            summary: 'मूळ सभासद, सह-सभासद (Associate) व नाममात्र सभासद (Nominal) यांचे हक्क व प्रवेश फी.',
+            clauses: [
+              { no: '१७–१९', heading: 'सभासदत्व पात्रता व अर्ज प्रक्रिया', text: 'फ्लॅटचा कायदेशीर करारनामा, स्टॅम्प ड्युटी पावती व ₹१०० प्रवेश फी भरून विहित नमुन्यात अर्ज केल्यावर समिती सभासदत्व मंजूर करते.' },
+              { no: '२०–२३', heading: 'मूळ, सह-सभासद व नाममात्र सभासद', text: 'मूळ सभासदाचे नाव प्रथम क्रमांकावर असते. सह-सभासद (Associate) मूळ सभासदाच्या लेखी संमतीने बैठकीत मतदान करू शकतो. भाडेकरू हे नाममात्र सभासद मानले जातात.' },
+              { no: '२४', heading: 'सह-सभासद (Associate / Joint Member) जोडणे', text: 'प्रवेश शुल्क ₹१०० भरून कुटुंबातील व्यक्ती किंवा सह-खरेदीदाराचे नाव शेअर सर्टिफिकेटवर जोडता येते (परिशिष्ट ५ / १०A).' }
+            ]
+          },
+          {
+            id: 'ch6-7',
+            badge: 'उपविधी क्र. २५ ते ३७',
+            category: 'शेअर व नॉमिनी',
+            title: 'प्रकरण ६ ते ७: शेअर्स, शेअर सर्टिफिकेट व वारसदार नोंदणी (Nomination)',
+            summary: 'प्रत्येक शेअरचे मूल्य ₹५०, डुप्लिकेट सर्टिफिकेट, फॉर्म १४ नॉमिनेशन व मृत्यूनंतर हस्तांतरण.',
+            clauses: [
+              { no: '२५–२८', heading: 'शेअर वाटप व शेअर सर्टिफिकेट', text: 'प्रत्येक फ्लॅटसाठी सामान्यतः ₹५० चे ५ किंवा १० शेअर्स दिले जातात. सर्टिफिकेटवर अध्यक्ष, सचिव व अधिकृत समिती सदस्याची स्वाक्षरी आणि संस्थेचा शिक्का असणे आवश्यक.' },
+              { no: '२९–३१', heading: 'डुप्लिकेट शेअर सर्टिफिकेट व हक्क', text: 'मूळ सर्टिफिकेट हरवल्यास पोलीस तक्रार, हमीपत्र (Indemnity Bond) व वर्तमानपत्रात जाहीर नोटीस देऊन डुप्लिकेट शेअर सर्टिफिकेट घेता येते.' },
+              { no: '३२–३३', heading: 'वारसदार नोंदणी (Nomination — Form No. 14)', text: 'प्रत्येक सभासदाने मृत्यूनंतर शेअर्स व फ्लॅटच्या हस्तांतरणासाठी Form No. 14 मध्ये १ किंवा अधिक वारसदार नोंदवणे आवश्यक आहे. वारसदाराचे नाव केव्हाही बदलता येते.' },
+              { no: '३४–३५', heading: 'मृत्यूनंतर वारसदाराच्या नावावर हस्तांतरण', text: 'मृत्यू दाखला, हमीपत्र व अर्जानंतर समिती नोंदणीकृत वारसदारास (Nominee) शेअर्स हस्तांतरित करते. वारसदार नसल्यास १४ दिवसांची जाहीर नोटीस आवश्यक असते.' },
+              { no: '३६–३७', heading: 'जमीन/फ्लॅट हक्कांचे संरक्षण', text: 'संस्थेच्या मान्यतेशिवाय शेअर्सचे विभाजन करता येत नाही; एका फ्लॅटचे शेअर्स एकत्रच हस्तांतरित केले जातात.' }
+            ]
+          },
+          {
+            id: 'ch8',
+            badge: 'उपविधी क्र. ३८ ते ४५',
+            category: 'विक्री व भाडेकरू',
+            title: 'प्रकरण ८: फ्लॅट विक्री हस्तांतरण, NOC व भाडेकरू नियम',
+            summary: 'विक्री ट्रान्सफर फी व प्रीमियम मर्यादा, बक्षीसपत्र, भाडेकरार व बिन-वस्ती शुल्क (Non-Occupancy Charges).',
+            clauses: [
+              { no: '३८', heading: 'फ्लॅट विक्री / हस्तांतरण व प्रीमियम मर्यादा', text: 'विक्रीसाठी १५ दिवस आगाऊ नोटीस, फॉर्म 20A/20B, थकबाकी नसल्याची पावती व नोंदणीकृत खरेदीखत आवश्यक. हस्तांतरण फी ₹५००, प्रवेश फी ₹१०० व प्रीमियम कमाल ₹२५,००० (शहरी/ठाणे/वसई-विरार मर्यादा). कुटुंबातील रक्ताच्या नात्यात (बक्षीसपत्र/वारस) प्रीमियम आकारता येत नाही!' },
+              { no: '३९–४१', heading: 'फ्लॅट गहाण (Mortgage) व बँक कर्ज NOC', text: 'बँक किंवा वित्तीय संस्थेकडून गृहकर्जासाठी सोसायटी ना-हरकत प्रमाणपत्र (NOC) देते; त्यासाठी कोणतेही अवाजवी शुल्क आकारता येत नाही.' },
+              { no: '४२–४३', heading: 'भाडेकरू (Leave & License) व Non-Occupancy Charges', text: 'फ्लॅट भाड्याने देताना नोंदणीकृत भाडेकरार, पोलीस पडताळणी व सोसायटीला पूर्वसूचना अनिवार्य आहे. बिन-वस्ती शुल्क (Non-Occupancy Charges) मासिक सेवा शुल्काच्या (Service Charges) कमाल १०% पर्यंतच आकारता येते. जवळच्या रक्ताच्या नातेवाईकाला हे शुल्क लागू होत नाही.' },
+              { no: '४४–४५', heading: 'भाडेकरूंच्या जबाबदाऱ्या', text: 'भाडेकरूने सोसायटीची शांतता, पार्किंग व स्वच्छता नियम पाळणे बंधनकारक आहे; कोणतीही गैरसोय झाल्यास मूळ मालक जबाबदार राहील.' }
+            ]
+          },
+          {
+            id: 'ch9-10',
+            badge: 'उपविधी क्र. ४६ ते ७७',
+            category: 'देखभाल व व्याज',
+            title: 'प्रकरण ९ ते १०: फ्लॅट वापर, मासिक देखभाल बिल, व्याज व थकबाकी वसुली',
+            summary: 'देखभाल शुल्काचे घटक (सिंकिंग/रिपेअर/सेवा शुल्क), कमाल २१% व्याज नियम व कलम १०१ वसुली.',
+            clauses: [
+              { no: '४६–५४', heading: 'फ्लॅटचा योग्य वापर व बंदी असलेल्या कृती', text: 'निवासी फ्लॅटचा व्यावसायिक वापर करता येत नाही. धोकादायक साहित्य साठवणे, सामायिक पॅसेज अडवणे किंवा इमारतीच्या स्ट्रक्चरला हानी पोहोचवण्यास सक्त मनाई आहे.' },
+              { no: '५५–६४', heading: 'सभासदाचे कर्तव्य व सभासदत्व समाप्ती', text: 'नियमित देखभाल शुल्क भरणे, संस्थेशी सहकार्य करणे व खोट्या माहितीच्या आधारे किंवा सतत नियमभंग केल्यास कायदेशीर कारवाईस सामोरे जाणे.' },
+              { no: '६५–६९', heading: 'देखभाल बिलाचे घटक (Maintenance Charges)', text: 'मालमत्ता कर, पाणीपट्टी, सामायिक वीज, सिंकिंग फंड (इमारत बांधकाम किमतीच्या किमान ०.२५% वार्षिक), रिपेअर फंड (किमान ०.७५% वार्षिक), लिफ्ट, सुरक्षा व सेवा शुल्क (सर्व फ्लॅटसाठी समान).' },
+              { no: '७०–७२', heading: 'बिल तारीख व विलंब व्याज (कमाल २१%)', text: 'अंतिम तारखेपूर्वी बिल न भरल्यास थकबाकीवर वार्षिक कमाल २१% पर्यंत साधे व्याज (Simple Interest — चक्रवाढ नाही!) आकारण्याचा अधिकार सोसायटीला आहे.' },
+              { no: '७३–७७', heading: 'थकबाकी नोटीस व कलम १०१ वसुली', text: 'सलग थकबाकीदार सभासदांना अंतिम स्मरणपत्र देऊन सहकार विभागाकडे महाराष्ट्र सहकारी संस्था अधिनियम कलम १०१ अंतर्गत वसुली प्रमाणपत्रासाठी अर्ज करता येतो.' }
+            ]
+          },
+          {
+            id: 'ch11',
+            badge: 'उपविधी क्र. ७८ ते ८४',
+            category: 'पार्किंग',
+            title: 'प्रकरण ११: पार्किंग जागा वाटप व वाहन नियम',
+            summary: 'स्टिल्ट/ओपन पार्किंगचे नियम, पाहुणे पार्किंग व बेकायदेशीर पार्किंगवरील कारवाई.',
+            clauses: [
+              { no: '७८–८०', heading: 'पार्किंग जागा ही सोसायटीची मालमत्ता', text: 'कोणत्याही बिल्डरला किंवा व्यक्तीला ओपन/स्टिल्ट पार्किंग स्वतंत्रपणे विकण्याचा अधिकार नाही. पार्किंग वाटपाचा अधिकार सर्वसाधारण सभेच्या निर्णयानुसार सोसायटीचा असतो.' },
+              { no: '८१–८२', heading: 'पार्किंग स्टिकर व शुल्क', text: 'प्रत्येक वाहनधारकाने सोसायटीकडे वाहनाची नोंदणी करून विहित पार्किंग शुल्क भरावे. एका सभासदाला दुसऱ्याची किंवा मार्ग अडवणारी जागा वापरता येत नाही.' },
+              { no: '८३–८४', heading: 'बाहेरील/पाहुणे वाहने व दंड', text: 'सोसायटी आवारात मोकळी जागा असल्यास पाहुण्यांच्या वाहनांसाठी तात्पुरती परवानगी मिळू शकते; नियमभंग केल्यास सर्वसाधारण सभेने ठरवलेला दंड लागू होतो.' }
+            ]
+          },
+          {
+            id: 'ch12-13',
+            badge: 'उपविधी क्र. ८५ ते १३८',
+            category: 'सभा व समिती',
+            title: 'प्रकरण १२ ते १३: सर्वसाधारण सभा (AGM/SGM) व व्यवस्थापन समिती',
+            summary: '१४ दिवस नोटीस, गणसंख्या (Quorum), समितीचे अधिकार, अध्यक्ष/सचिव/खजिनदार कर्तव्ये व निवडणूक.',
+            clauses: [
+              { no: '८५–९८', heading: 'वार्षिक सर्वसाधारण सभा (AGM) व विशेष सभा (SGM)', text: 'AGM दरवर्षी ३० सप्टेंबरपूर्वी घेणे बंधनकारक आहे. सभेची किमान १४ दिवस आगाऊ नोटीस (SGM साठी ५ दिवस) देणे आवश्यक. लेखापरीक्षण अहवाल, बजेट व वार्षिक कामाचा आढावा सभेत मंजूर केला जातो.' },
+              { no: '९९–१०८', heading: 'गणसंख्या (Quorum) व ठराव मंजुरी', text: 'एकूण सभासदांपैकी किमान २/३ किंवा २० (जे कमी असेल ते) सभासद उपस्थित असल्यास गणसंख्या पूर्ण होते. बहुमताने मंजूर ठराव सर्व सभासदांवर बंधनकारक राहतात.' },
+              { no: '१०९–१२२', heading: 'व्यवस्थापन समिती (Managing Committee) व कार्यकाळ', text: 'समितीचा कार्यकाळ ५ वर्षांचा असतो. दरमहा किमान एक समिती बैठक होणे अपेक्षित आहे. सलग ३ बैठकांना गैरहजर राहिल्यास किंवा थकबाकीदार झाल्यास सदस्यत्व रद्द होऊ शकते.' },
+              { no: '१२३–१३८', heading: 'अध्यक्ष, सचिव व खजिनदार यांची कर्तव्ये', text: 'अध्यक्ष: सभांचे अध्यक्षपद व देखरेख. सचिव: पत्रव्यवहार, सभा इतिवृत्त (Minutes), नोंदवह्या व शेअर सर्टिफिकेट जपणे. खजिनदार: बँक व्यवहार, पावती व हिशोब अद्ययावत ठेवणे.' }
+            ]
+          },
+          {
+            id: 'ch14-15',
+            badge: 'उपविधी क्र. १३९ ते १५५',
+            category: 'ऑडिट व कागदपत्रे',
+            title: 'प्रकरण १४ ते १५: बँक व्यवहार, लेखापरीक्षण (Audit) व कागदपत्रे पाहण्याचा अधिकार',
+            summary: 'कॅश व्यवहार मर्यादा, वार्षिक शासकीय ऑडिट, I/J रजिस्टर व सभासदांना प्रती मिळण्याचा हक्क.',
+            clauses: [
+              { no: '१३९–१४६', heading: 'बँक खाते, गुंतवणूक व कॅश मर्यादा', text: 'सोसायटीचा सर्व निधी मान्यताप्राप्त सहकारी/राष्ट्रीयीकृत बँकेत ठेवावा. सर्व मोठी देयके धनादेश (Cheque) किंवा डिजिटल पद्धतीनेच करावीत. ठराविक मर्यादेपेक्षा जास्त खर्च सर्वसाधारण सभेच्या मंजुरीशिवाय करू नये.' },
+              { no: '१४७–१५१', heading: 'नोंदवह्या (I-Register, J-Register, Share Register)', text: 'सोसायटीने सभासद रजिस्टर (Form I), यादी (Form J), शेअर रजिस्टर, नॉमिनेशन रजिस्टर व मालमत्ता नोंदवही अद्ययावत ठेवणे कायद्याने बंधनकारक आहे.' },
+              { no: '१५२–१५५', heading: 'वार्षिक ऑडिट व सभासदांचा माहिती अधिकार', text: 'प्रत्येक आर्थिक वर्ष संपल्यानंतर ४ महिन्यांत ऑडिट पूर्ण करून दुरुस्ती अहवाल (Rectification Report) सादर करावा. कोणत्याही सभासदाला विहित नाममात्र शुल्क भरून हिशोब, मिनिट्स व कागदपत्रांची प्रत मागण्याचा पूर्ण अधिकार आहे.' }
+            ]
+          },
+          {
+            id: 'ch16',
+            badge: 'उपविधी क्र. १५६ ते १६४',
+            category: 'दुरुस्ती व गळती',
+            title: 'प्रकरण १६: इमारत दुरुस्ती, स्ट्रक्चरल ऑडिट, रिनोव्हेशन व पाणी गळती',
+            summary: 'बाह्य दुरुस्ती (सोसायटी) vs अंतर्गत दुरुस्ती (सभासद), परवानगी व गळती तपासणी.',
+            clauses: [
+              { no: '१५६–१५७', heading: 'स्ट्रक्चरल ऑडिट (Structural Audit)', text: 'इमारत १५ ते ३० वर्षे जुनी असल्यास दर ५ वर्षांनी व ३० वर्षांपेक्षा जुनी असल्यास दर ३ वर्षांनी मान्यताप्राप्त इंजिनिअरकडून स्ट्रक्चरल ऑडिट करून घ्यावे.' },
+              { no: '१५८', heading: 'अंतर्गत फ्लॅट दुरुस्ती व रिनोव्हेशन परवानगी', text: 'कोणत्याही कॉलम/बीमला धक्का लावू नये व बाहेरील दर्शनी भाग (Elevation) बदलू नये. मोठे रिनोव्हेशन सुरू करण्यापूर्वी सोसायटीची लेखी पूर्वपरवानगी व आवाजाच्या वेळा पाळणे आवश्यक.' },
+              { no: '१५९–१६०', heading: 'बाह्य दुरुस्ती व पाणी गळती (Leakage)', text: 'बाह्य भिंती, छत/टेरेस, मुख्य पाणी पाईप व ड्रेनेज लाइनची दुरुस्ती सोसायटीच्या निधीतून केली जाते. फ्लॅटमधील बाथरूम/अंतर्गत नळातून खालच्या फ्लॅटमध्ये गळती झाल्यास संबंधित फ्लॅटधारकाने तातडीने दुरुस्ती करणे बंधनकारक आहे.' },
+              { no: '१६१–१६४', heading: 'इमारतीचा विमा व सुरक्षा', text: 'भूकंप, आग व नैसर्गिक आपत्तींपासून संरक्षणासाठी इमारतीचा विमा काढणे व अग्निशमन यंत्रणा कार्यरत ठेवणे समितीचे कर्तव्य आहे.' }
+            ]
+          },
+          {
+            id: 'ch17',
+            badge: 'उपविधी क्र. १६५ ते १७६+',
+            category: 'तक्रार व कारवाई',
+            title: 'प्रकरण १७: तक्रार निवारण, दंड, नोटिस व अपील प्रक्रिया',
+            summary: 'समितीकडून निवारण, उपनिबंधक (Deputy Registrar) व सहकारी न्यायालय (Co-op Court) मार्ग.',
+            clauses: [
+              { no: '१६५–१६७', heading: 'नियमभंगाबद्दल दंड (Penalty)', text: 'सर्वसाधारण सभेने मंजूर केलेल्या मर्यादेनुसार (सामान्यतः ₹१,००० ते ₹५,००० पर्यंत) स्वच्छता, पार्किंग किंवा शांतता भंग करणाऱ्यांवर समिती नोटीस देऊन दंड आकारू शकते.' },
+              { no: '१६८–१७१', heading: 'नोटीस देण्याची पद्धत व सुनावणी', text: 'कोणतीही कारवाई करण्यापूर्वी संबंधित सभासदास लेखी नोटीस देऊन बाजू मांडण्याची संधी देणे नैसर्गिक न्यायानुसार आवश्यक आहे.' },
+              { no: '१७२–१७४', heading: 'तक्रार निवारण टप्पे (Escalation)', text: '१) प्रथम सोसायटी सचिवांकडे लेखी तक्रार → २) निराकरण न झाल्यास उपनिबंधक (Deputy Registrar, Co-op Societies, वसई/ठाणे) यांच्याकडे तक्रार → ३) मालकी/निवडणूक वादासाठी सहकारी न्यायालय (Co-operative Court).' },
+              { no: '१७५–१७६', heading: 'उपविधी दुरुस्ती व अर्थ लावणे', text: 'उपविधीमध्ये कोणताही बदल करण्यासाठी विशेष सर्वसाधारण सभेचा २/३ बहुमताचा ठराव व सहकार विभागाची मंजुरी आवश्यक असते.' }
+            ]
+          }
+        ];
+
+        const DEFAULT_LOCAL_RULES = [
+          { id: 'def-1', category: 'दुरुस्ती व आवाज', date: 'सोसायटी शिस्त', title: 'फ्लॅट दुरुस्ती व ड्रिलिंग वेळा', body: 'सकाळी ९:३० ते दुपारी १:३० आणि दुपारी ४:३० ते संध्याकाळी ६:३० या वेळेतच ड्रिलिंग/तोडफोड कामे करावीत. रविवारी व सार्वजनिक सुट्टीच्या दिवशी मोठे आवाजाचे काम बंद ठेवावे.' },
+          { id: 'def-2', category: 'पार्किंग व सुरक्षा', date: 'सोसायटी शिस्त', title: 'पार्किंग व मुख्य गेट सुरक्षा', body: 'वाहने फक्त नेमून दिलेल्या जागेतच पार्क करावीत. अनोळखी व्यक्ती, डिलिव्हरी किंवा भाडेकरूंची नोंद मुख्य गेटवर करणे आवश्यक आहे.' },
+          { id: 'def-3', category: 'पाणी व स्वच्छता', date: 'सोसायटी शिस्त', title: 'कचरा वर्गीकरण व पॅसेज स्वच्छता', body: 'ओला व सुका कचरा वेगळा ठेवावा. सामायिक पॅसेज, पायऱ्या किंवा टेरेसवर जुने सामान, सायकली किंवा कचरा ठेवू नये.' },
+          { id: 'def-4', category: 'दैनंदिन शिस्त', date: 'सोसायटी शिस्त', title: 'देखभाल शुल्क व भाडेकरू नोंद', body: 'मासिक देखभाल शुल्क वेळेत भरावे. भाडेकरू ठेवण्यापूर्वी नोंदणीकृत भाडेकरार व पोलीस पडताळणी प्रत सोसायटी ऑफिसमध्ये जमा करणे अनिवार्य आहे.' }
+        ];
+
+        let blCategory = 'सर्व';
+        let blExpandAll = false;
+
+        function getActiveCustomRules() {
+          if (Array.isArray(state.customRules) && state.customRules.length > 0) return state.customRules;
+          return [];
+        }
+
+        function renderCategoryPills() {
+          const box = document.getElementById('byelaws-category-pills');
+          if (!box) return;
+          const cats = ['सर्व', ...BYELAWS_CHAPTERS.map(c => c.category)];
+          box.innerHTML = cats.map(cat => {
+            const active = blCategory === cat;
+            return `<button type="button" data-bl-cat="${escapeHtml(cat)}" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition border ${active ? 'bg-teal-700 text-white border-teal-700 shadow-xs' : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200'}">${escapeHtml(cat)}</button>`;
+          }).join('');
+        }
+
+        function renderCustomRules() {
+          const listEl = document.getElementById('byelaws-custom-rules-list');
+          if (!listEl) return;
+          const saved = getActiveCustomRules();
+          const showList = saved.length ? saved : DEFAULT_LOCAL_RULES;
+          listEl.innerHTML = showList.map(r => {
+            const isDefault = String(r.id).startsWith('def-');
+            return `
+              <div class="bg-white rounded-xl border border-amber-200/80 p-3.5 shadow-2xs flex flex-col justify-between gap-2">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">${escapeHtml(r.category || 'सोसायटी नियम')}</span>
+                    <span class="text-[10px] font-semibold text-slate-500">${escapeHtml(r.date || '')}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(r.title)}</div>
+                  <p class="text-xs text-slate-700 leading-relaxed mt-1">${escapeHtml(r.body)}</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100">
+                  <button type="button" data-bl-share-text="${escapeHtml('📌 ' + r.title + '\n' + r.body + '\n— शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि.')}" class="text-[11px] font-bold text-emerald-700 hover:underline">📲 WhatsApp शेअर</button>
+                  ${isAdmin() && !isDefault ? `
+                    <div class="flex gap-2">
+                      <button type="button" data-cr-edit="${escapeHtml(r.id)}" class="text-[11px] font-bold text-teal-700 hover:underline">संपादित</button>
+                      <button type="button" data-cr-del="${escapeHtml(r.id)}" class="text-[11px] font-bold text-rose-600 hover:underline">काढा</button>
+                    </div>` : (isAdmin() && isDefault ? `<span class="text-[10px] text-slate-400">डीफॉल्ट मार्गदर्शक</span>` : '')}
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        function renderSocietyByeLaws() {
+          renderCategoryPills();
+          renderCustomRules();
+          const listEl = document.getElementById('byelaws-list');
+          const countEl = document.getElementById('byelaws-count-text');
+          if (!listEl) return;
+
+          const q = (document.getElementById('byelaws-search')?.value || '').trim().toLowerCase();
+          const matched = [];
+          BYELAWS_CHAPTERS.forEach(ch => {
+            if (blCategory !== 'सर्व' && ch.category !== blCategory) return;
+            if (!q) {
+              matched.push({ ch, clauses: ch.clauses });
+              return;
+            }
+            const chHit = (ch.title + ' ' + ch.summary + ' ' + ch.badge + ' ' + ch.category).toLowerCase().includes(q);
+            const hitClauses = ch.clauses.filter(cl => (cl.no + ' ' + cl.heading + ' ' + cl.text).toLowerCase().includes(q));
+            if (chHit || hitClauses.length) {
+              matched.push({ ch, clauses: hitClauses.length ? hitClauses : ch.clauses });
+            }
+          });
+
+          const totalClauses = matched.reduce((s, x) => s + x.clauses.length, 0);
+          if (countEl) {
+            countEl.textContent = matched.length
+              ? `${matched.length} प्रकरणे • ${totalClauses} प्रमुख उपविधी गट दाखवत आहोत`
+              : 'या शोधासाठी कोणतेही उपविधी आढळले नाहीत.';
+          }
+
+          if (!matched.length) {
+            listEl.innerHTML = `<div class="p-8 text-center text-sm text-slate-500 rounded-2xl border border-dashed border-slate-300">तुम्ही शोधलेला शब्द आढळला नाही. कृपया दुसरा शब्द वापरा (उदा. शेअर, 32, पार्किंग, भाडेकरू, व्याज, ऑडिट).</div>`;
+            return;
+          }
+
+          listEl.innerHTML = matched.map(({ ch, clauses }, idx) => {
+            const shouldOpen = blExpandAll || Boolean(q) || idx === 0;
+            return `
+              <details ${shouldOpen ? 'open' : ''} class="bl-chapter-card group rounded-2xl border border-slate-200 bg-slate-50/60 open:bg-white open:border-teal-300 open:shadow-xs transition overflow-hidden">
+                <summary class="cursor-pointer list-none px-4 py-3.5 flex items-start justify-between gap-3 bg-slate-50 group-open:bg-teal-50/70 border-b border-transparent group-open:border-teal-100">
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-extrabold">${escapeHtml(ch.badge)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-slate-200/80 text-slate-800 text-[10px] font-bold">${escapeHtml(ch.category)}</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(ch.title)}</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600">${escapeHtml(ch.summary)}</p>
+                  </div>
+                  <span class="text-teal-700 text-sm font-bold shrink-0 mt-1 group-open:rotate-180 transition-transform">▼</span>
+                </summary>
+                <div class="p-3.5 sm:p-4 space-y-2.5">
+                  ${clauses.map(cl => {
+                    const shareTxt = `⚖️ उपविधी क्र. ${cl.no}: ${cl.heading}\n${cl.text}\n— शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि.`;
+                    return `
+                      <div class="rounded-xl border border-slate-200/90 bg-white hover:border-teal-200 p-3.5 transition">
+                        <div class="flex flex-wrap items-start justify-between gap-2 mb-1">
+                          <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-extrabold">क्र. ${escapeHtml(cl.no)}</span>
+                            <span class="text-xs sm:text-sm font-extrabold text-slate-900">${escapeHtml(cl.heading)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-bl-copy-text="${escapeHtml(shareTxt)}" class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold">📋 कॉपी</button>
+                            <button type="button" data-bl-share-text="${escapeHtml(shareTxt)}" class="px-2 py-0.5 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-bold">📲 WhatsApp</button>
+                          </div>
+                        </div>
+                        <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">${escapeHtml(cl.text)}</p>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </details>`;
+          }).join('');
+        }
+        window.renderSocietyByeLaws = renderSocietyByeLaws;
+
+        function printByeLawsBooklet() {
+          const H = escapeHtml;
+          const custom = getActiveCustomRules();
+          const showRules = custom.length ? custom : DEFAULT_LOCAL_RULES;
+          const html = `
+            <div style="font-family:'Noto Sans Devanagari',Arial,sans-serif;max-width:780px;margin:0 auto;padding:18px 20px;color:#0f172a;line-height:1.65;font-size:12px;">
+              <div style="text-align:center;border-bottom:2.5px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
+                <div style="font-size:19px;font-weight:800;color:#0f766e;">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</div>
+                <div style="font-size:11px;color:#334155;">नोंदणी क्र.: TNA/VSI/HSG/(TC)/26019/2014 | स.नं. 226, हि.नं. 4 (भाग), मनवेलपाडा रोड, संतनगर, विरार (पूर्व)</div>
+                <div style="margin-top:6px;font-size:14px;font-weight:800;">सोसायटी उपविधी व आदर्श नियम पुस्तिका (MCS Act 1960 • Model Bye-Laws 2014)</div>
+              </div>
+              <div style="margin-bottom:14px;padding:10px 12px;border:1px solid #f59e0b;background:#fffbeb;border-radius:6px;">
+                <div style="font-weight:800;font-size:13px;color:#78350f;margin-bottom:6px;">सोसायटीचे विशेष व स्थानिक नियम (House Rules / AGM ठराव)</div>
+                ${showRules.map(r => `<div style="margin-bottom:5px;"><strong>• ${H(r.title)} (${H(r.category || '')}):</strong> ${H(r.body)}</div>`).join('')}
+              </div>
+              ${BYELAWS_CHAPTERS.map(ch => `
+                <div style="margin-bottom:12px;page-break-inside:avoid;">
+                  <div style="background:#0f766e;color:#fff;padding:5px 10px;font-weight:800;font-size:12.5px;border-radius:4px;">${H(ch.title)} (${H(ch.badge)})</div>
+                  <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                    <tbody>${ch.clauses.map(cl => `<tr>
+                      <td style="border:1px solid #cbd5e1;padding:5px 8px;width:12%;font-weight:800;background:#f8fafc;vertical-align:top;">क्र. ${H(cl.no)}</td>
+                      <td style="border:1px solid #cbd5e1;padding:5px 8px;vertical-align:top;"><strong>${H(cl.heading)}:</strong> ${H(cl.text)}</td>
+                    </tr>`).join('')}</tbody>
+                  </table>
+                </div>`).join('')}
+              <div style="margin-top:14px;font-size:10.5px;color:#475569;text-align:center;border-top:1px solid #cbd5e1;padding-top:8px;">ही माहिती सर्व सभासदांच्या सोयीसाठी व मार्गदर्शनासाठी प्रसिद्ध करण्यात आली आहे.</div>
+            </div>`;
+          printHtmlInHiddenIframe('Society Bye-Laws - Shivsai Sankul B Wing', html, '', 'portrait');
+        }
+
+        function openCustomRuleModal(ruleObj) {
+          if (!isAdmin()) return;
+          document.getElementById('modal-custom-rule-title').textContent = ruleObj ? 'सोसायटी नियम संपादित करा' : 'नवीन सोसायटी नियम जोडा';
+          document.getElementById('cr-id').value = ruleObj ? String(ruleObj.id) : '';
+          document.getElementById('cr-title').value = ruleObj ? (ruleObj.title || '') : '';
+          document.getElementById('cr-category').value = ruleObj ? (ruleObj.category || 'दैनंदिन शिस्त') : 'दैनंदिन शिस्त';
+          document.getElementById('cr-date').value = ruleObj ? (ruleObj.date || '') : 'AGM ठराव';
+          document.getElementById('cr-body').value = ruleObj ? (ruleObj.body || '') : '';
+          openModal('modal-custom-rule');
+        }
+
+        // Wire Bye-Laws controls
+        const dashBlBtn = document.getElementById('btn-dash-byelaws');
+        if (dashBlBtn) dashBlBtn.addEventListener('click', () => switchTab('byelaws'));
+        const searchInp = document.getElementById('byelaws-search');
+        if (searchInp) searchInp.addEventListener('input', renderSocietyByeLaws);
+        const clearBtn = document.getElementById('btn-byelaws-clear-search');
+        if (clearBtn) clearBtn.addEventListener('click', () => {
+          if (searchInp) searchInp.value = '';
+          blCategory = 'सर्व';
+          renderSocietyByeLaws();
+        });
+        const expandBtn = document.getElementById('btn-byelaws-expand-all');
+        if (expandBtn) expandBtn.addEventListener('click', () => {
+          blExpandAll = !blExpandAll;
+          expandBtn.textContent = blExpandAll ? '📁 सर्व बंद करा' : '📂 सर्व उघडा / बंद करा';
+          renderSocietyByeLaws();
+        });
+        const printBlBtn = document.getElementById('btn-byelaws-print');
+        if (printBlBtn) printBlBtn.addEventListener('click', printByeLawsBooklet);
+        const addRuleBtn1 = document.getElementById('btn-open-custom-rule-modal');
+        if (addRuleBtn1) addRuleBtn1.addEventListener('click', () => openCustomRuleModal(null));
+        const addRuleBtn2 = document.getElementById('btn-custom-rule-add-inline');
+        if (addRuleBtn2) addRuleBtn2.addEventListener('click', () => openCustomRuleModal(null));
+
+        const blTabSection = document.getElementById('tab-byelaws');
+        if (blTabSection) {
+          blTabSection.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-bl-cat]');
+            if (catBtn) {
+              blCategory = catBtn.dataset.blCat || 'सर्व';
+              renderSocietyByeLaws();
+              return;
+            }
+            const copyBtn = e.target.closest('[data-bl-copy-text]');
+            if (copyBtn) {
+              const txt = copyBtn.dataset.blCopyText || '';
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).then(() => showToast('📋 नियम कॉपी झाला!')).catch(() => showToast('कॉपी करता आले नाही.'));
+              } else {
+                showToast('कृपया मजकूर सिलेक्ट करून कॉपी करा.');
+              }
+              return;
+            }
+            const waBtn = e.target.closest('[data-bl-share-text]');
+            if (waBtn) {
+              const txt = waBtn.dataset.blShareText || '';
+              const a = document.createElement('a');
+              a.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+              a.target = '_blank';
+              a.rel = 'noopener noreferrer';
+              document.body.appendChild(a);
+              a.click();
+              a.remove();
+              return;
+            }
+            const editCr = e.target.closest('[data-cr-edit]');
+            if (editCr && isAdmin()) {
+              const id = editCr.dataset.crEdit;
+              const item = (state.customRules || []).find(x => String(x.id) === String(id));
+              if (item) openCustomRuleModal(item);
+              return;
+            }
+            const delCr = e.target.closest('[data-cr-del]');
+            if (delCr && isAdmin()) {
+              const id = delCr.dataset.crDel;
+              askConfirm('सोसायटी नियम काढा', 'हा विशेष नियम यादीतून काढायचा का?', () => {
+                state.customRules = (state.customRules || []).filter(x => String(x.id) !== String(id));
+                recordAuditEvent('सोसायटी नियम काढला', id);
+                saveState();
+                renderSocietyByeLaws();
+                showToast('नियम काढला गेला.');
+              });
+            }
+          });
+        }
+
+        const crForm = document.getElementById('form-custom-rule');
+        if (crForm) {
+          crForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!isAdmin()) return;
+            const idVal = document.getElementById('cr-id').value;
+            const title = document.getElementById('cr-title').value.trim();
+            const category = document.getElementById('cr-category').value;
+            const date = document.getElementById('cr-date').value.trim();
+            const body = document.getElementById('cr-body').value.trim();
+            if (!title || !body) return;
+            if (!Array.isArray(state.customRules) || !state.customRules.length) {
+              state.customRules = DEFAULT_LOCAL_RULES.map(x => ({ ...x, id: Date.now() + Math.floor(Math.random() * 1000) }));
+            }
+            if (idVal) {
+              const idx = state.customRules.findIndex(x => String(x.id) === String(idVal));
+              if (idx >= 0) state.customRules[idx] = { ...state.customRules[idx], title, category, date, body };
+              recordAuditEvent('सोसायटी नियम अपडेट', title);
+            } else {
+              state.customRules.unshift({ id: Date.now(), title, category, date, body });
+              recordAuditEvent('नवीन सोसायटी नियम जोडला', title);
+            }
+            saveState();
+            closeModal('modal-custom-rule');
+            renderSocietyByeLaws();
+            showToast('✅ सोसायटी नियम जतन झाला!');
+          });
+        }
       })();
 
       renderAll();
