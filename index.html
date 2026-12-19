@@ -293,6 +293,10 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           उपविधी (Bye-Laws)
         </button>
+        <button data-tab="forms" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          उपविधी फॉर्म (Forms)
+        </button>
       </nav>
     </div>
   </header>
@@ -596,6 +600,9 @@
             </button>
             <button id="btn-dash-byelaws" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
               ⚖️ सर्व उपविधी (Bye-Laws)
+            </button>
+            <button id="btn-dash-byelaw-forms" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              📋 सर्व उपविधी फॉर्म (१८)
             </button>
           </div>
         </div>
@@ -1750,6 +1757,7 @@
             <p class="text-xs sm:text-sm text-teal-100/95 max-w-3xl leading-relaxed">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह हाऊसिंग सोसायटीसाठी लागू असलेले महाराष्ट्र सहकारी गृहनिर्माण संस्थेचे सर्व १७ प्रकरणांतील आदर्श उपविधी (क्र. १ ते १७६+) व सर्वसाधारण सभेने मंजूर केलेले स्थानिक नियम.</p>
           </div>
           <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="btn-byelaws-open-forms" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-xs">📋 सर्व उपविधी फॉर्म (१८)</button>
             <button id="btn-byelaws-print" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-900 text-xs sm:text-sm font-bold transition shadow-xs">🖨️ उपविधी प्रिंट / PDF</button>
             <button id="btn-byelaws-expand-all" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600/80 hover:bg-teal-500 text-white border border-white/20 text-xs sm:text-sm font-bold transition">📂 सर्व उघडा / बंद करा</button>
             <button id="btn-open-custom-rule-modal" type="button" class="admin-only hidden px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-xs">+ सोसायटी नियम जोडा</button>
@@ -1808,7 +1816,120 @@
       </div>
     </section>
 
+    <!-- TAB: ALL STATUTORY BYE-LAW FORMS (परिशिष्टे व अर्ज नमुने) -->
+    <section id="tab-forms" class="tab-panel hidden space-y-5">
+      <div class="bg-gradient-to-br from-teal-900 via-emerald-900 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-teal-700/40">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950">Model Bye-Laws 2014 • सर्व परिशिष्टे</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-teal-100">पहा • भरा • PDF डाउनलोड • कोरा प्रिंट</span>
+            </div>
+            <h2 class="text-lg sm:text-2xl font-extrabold tracking-tight">📋 उपविधीनुसार सर्व सोसायटी फॉर्म (All Bye-Law Forms)</h2>
+            <p class="text-xs sm:text-sm text-teal-100/95 max-w-3xl leading-relaxed">सभासदत्व, सह-सभासद, वारसदार नोंदणी, मृत्यूनंतर हस्तांतरण, फ्लॅट विक्री (२०A/२०B/२१/२३), डुप्लिकेट शेअर सर्टिफिकेट, भाडेकरार, रिनोव्हेशन परवानगी, NOC, तक्रार, कागदपत्र प्रत व सभेचे प्राधिकारपत्र — सर्व १८ अधिकृत फॉर्म एकाच ठिकाणी भरा आणि लगेच PDF डाउनलोड करा.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button id="btn-forms-open-byelaws" type="button" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold transition">⚖️ उपविधी वाचा</button>
+            <button id="btn-forms-print-index" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition shadow-xs">🖨️ फॉर्म यादी प्रिंट</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">एकूण अधिकृत फॉर्म</div>
+            <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">१८ परिशिष्ट / अर्ज</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">ऑटो-फिल सुविधा</div>
+            <div class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">फ्लॅटनुसार झटपट</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">डाउनलोड प्रकार</div>
+            <div class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">A4 PDF + कोरा प्रिंट</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-teal-100">मसुदा जतन (Draft)</div>
+            <div class="text-base sm:text-lg font-extrabold text-sky-300 mt-0.5">ब्राउझरमध्ये सुरक्षित</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="forms-search" type="text" placeholder="फॉर्म क्र., परिशिष्ट (Appendix), उपविधी किंवा विषय शोधा (उदा. 2, 14, 20, सह-सभासद, वारसदार, विक्री, भाडेकरू, दुरुस्ती, NOC, तक्रार)..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="btn-forms-clear-search" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">साफ करा</button>
+        </div>
+        <div id="forms-category-pills" class="flex items-center gap-1.5 overflow-x-auto pb-1 tab-scroll"></div>
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+          <span id="forms-count-text">सर्व १८ फॉर्म दाखवत आहोत</span>
+          <span class="hidden sm:inline">कोणत्याही फॉर्मवर 'पहा / भरा' दाबून माहिती भरा किंवा थेट 'कोरा डाउनलोड' करा</span>
+        </div>
+        <div id="forms-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+      </div>
+
+      <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+        <strong>सूचना:</strong> सर्व फॉर्म <em>महाराष्ट्र सहकारी गृहनिर्माण संस्था आदर्श उपविधी २०१४ (Model Bye-Laws)</em> प्रमाणे तयार केले आहेत. पूर्ण भरलेला फॉर्म डाउनलोड/प्रिंट करून त्यावर आवश्यक स्वाक्षऱ्या व कागदपत्रे (खरेदीखत, आधार/पॅन, मृत्यू दाखला इ.) जोडून सोसायटी कार्यालयात जमा करावा.
+      </div>
+    </section>
+
   </main>
+
+  <!-- MODAL: INTERACTIVE BYE-LAW FORM VIEWER, AUTO-FILL EDITOR & PDF DOWNLOAD -->
+  <div id="modal-byelaw-form-editor" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-6xl w-full p-3.5 sm:p-5 shadow-2xl my-auto max-h-[95vh] flex flex-col">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+            <span id="bfe-appendix-badge" class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-extrabold">Appendix</span>
+            <span id="bfe-byelaw-badge" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-200 text-[10px] font-bold">उपविधी</span>
+          </div>
+          <h3 id="bfe-title" class="text-sm sm:text-lg font-extrabold text-slate-900 truncate">अर्ज नमुना</h3>
+          <p id="bfe-subtitle" class="text-[11px] text-slate-500"></p>
+        </div>
+        <button data-close="modal-byelaw-form-editor" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none px-1.5 shrink-0">&times;</button>
+      </div>
+
+      <!-- Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 py-2.5 border-b border-slate-100 shrink-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="bfe-flat-select" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-white max-w-[230px]"></select>
+          <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer bg-slate-100 px-2.5 py-1.5 rounded-lg">
+            <input id="bfe-blank-mode" type="checkbox" class="rounded border-slate-400 text-teal-700 focus:ring-teal-500" />
+            <span>कोरा फॉर्म (Blank)</span>
+          </label>
+          <button id="bfe-btn-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔄 साफ करा</button>
+          <button id="bfe-btn-save-draft" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold">💾 मसुदा सेव्ह</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="bfe-btn-pdf" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow-xs">⬇️ PDF डाउनलोड</button>
+          <button id="bfe-btn-print" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-xs">🖨️ प्रिंट करा</button>
+          <button id="bfe-btn-wa" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">📲 WhatsApp</button>
+        </div>
+      </div>
+
+      <!-- Body: Split Editor + Live A4 Preview -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 overflow-y-auto flex-1 min-h-0">
+        <!-- Left: Dynamic Form Fields -->
+        <div class="lg:col-span-5 space-y-3 overflow-y-auto pr-0.5">
+          <div id="bfe-fields-wrap" class="space-y-2.5 bg-slate-50 border border-slate-200 rounded-xl p-3.5"></div>
+          <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 space-y-1">
+            <div class="text-xs font-extrabold text-sky-950">📎 सोबत जोडण्याची आवश्यक कागदपत्रे:</div>
+            <ul id="bfe-docs-list" class="list-disc pl-5 text-[11px] text-sky-900 space-y-0.5 leading-relaxed"></ul>
+          </div>
+          <div id="bfe-shortcut-note" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-amber-950"></div>
+        </div>
+
+        <!-- Right: Live Printable Document Preview -->
+        <div class="lg:col-span-7 bg-slate-200/80 rounded-xl p-2.5 sm:p-3 overflow-auto border border-slate-300/80">
+          <div class="text-[11px] font-bold text-slate-600 mb-2 flex items-center justify-between">
+            <span>अधिकृत A4 प्रिव्ह्यू (Live Preview)</span>
+            <span class="text-[10px] font-medium">प्रिंट व PDF याच स्वरूपात येईल</span>
+          </div>
+          <div id="bfe-preview-stage" class="bg-white rounded-lg shadow-sm border border-slate-200 mx-auto overflow-x-auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Footer -->
   <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
@@ -3403,6 +3524,10 @@
           <button type="button" data-sheet-tab="byelaws" class="mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-teal-50/70 hover:bg-teal-100 border border-teal-200/80 text-teal-950 active:scale-95 transition">
             <span class="text-xl leading-none">⚖️</span>
             <span class="text-[11px] font-bold text-center leading-tight">उपविधी (Bye-Laws)</span>
+          </button>
+          <button type="button" data-sheet-tab="forms" class="mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-emerald-50/80 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-950 active:scale-95 transition">
+            <span class="text-xl leading-none">📋</span>
+            <span class="text-[11px] font-bold text-center leading-tight">उपविधी फॉर्म</span>
           </button>
           <button type="button" id="btn-sheet-share-transfer" class="mob-proxy-btn relative flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-rose-50/80 hover:bg-rose-100 border border-rose-200 text-rose-950 active:scale-95 transition">
             <span class="text-xl leading-none">✍️</span>
@@ -17620,6 +17745,7 @@
       if (activeTab === 'nomination') renderNomination(false);
       if (typeof window.updateShareTransferBadges === 'function') window.updateShareTransferBadges();
       if (typeof window.renderSocietyByeLaws === 'function') window.renderSocietyByeLaws();
+      if (typeof window.renderByeLawForms === 'function') window.renderByeLawForms();
       if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
       if (typeof syncMobileNavUI === 'function') syncMobileNavUI();
     }
@@ -22299,7 +22425,7 @@
         syncOnlineIndicator();
 
         // ================= PLAY STORE NATIVE APP SHELL (SPLASH, AUTO-LOGIN, BOTTOM BAR, BACK BUTTON, SHORTCUTS) =================
-        const VALID_TABS = new Set(['dashboard', 'members', 'nomination', 'noc', 'blueprints', 'tenants', 'maintenance', 'notices', 'accounting', 'deposits', 'welfare', 'community', 'byelaws']);
+        const VALID_TABS = new Set(['dashboard', 'members', 'nomination', 'noc', 'blueprints', 'tenants', 'maintenance', 'notices', 'accounting', 'deposits', 'welfare', 'community', 'byelaws', 'forms']);
         const PRIMARY_MOBILE_TABS = new Set(['dashboard', 'maintenance', 'notices', 'nomination']);
 
         function readShortcutTabParam() {
@@ -24442,6 +24568,682 @@
             showToast('✅ सोसायटी नियम जतन झाला!');
           });
         }
+      })();
+
+      // ================= ALL 18 STATUTORY BYE-LAW FORMS (परिशिष्टे व अधिकृत अर्ज नमुने) =================
+      (function initByeLawFormsModule() {
+        const DRAFT_KEY = 'shivsai_byelaw_form_drafts_v1';
+        const SOCIETY_NAME = 'शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड';
+        const SOCIETY_REG = 'TNA/VSI/HSG/(TC)/26019/2014';
+        const SOCIETY_ADDR = 'स.नं. 226, हि.नं. 4 (भाग), मनवेलपाडा रोड, संतनगर, विरार (पूर्व), जि. पालघर';
+
+        const F = {
+          date: { id: 'date', label: 'अर्जाचा दिनांक (Date)', type: 'date' },
+          flat: { id: 'flat', label: 'फ्लॅट क्रमांक (Flat No.)', type: 'text', placeholder: 'उदा. 101' },
+          certNo: { id: 'certNo', label: 'शेअर सर्टिफिकेट क्र.', type: 'text', placeholder: 'उदा. 01' },
+          shareRange: { id: 'shareRange', label: 'शेअर्स क्र. (From–To)', type: 'text', placeholder: 'उदा. 001 ते 010' },
+          memberName: { id: 'memberName', label: 'मूळ सभासदाचे पूर्ण नाव', type: 'text' },
+          phone: { id: 'phone', label: 'संपर्क मोबाइल क्र.', type: 'tel' },
+          applicantName: { id: 'applicantName', label: 'अर्जदाराचे / नवीन व्यक्तीचे पूर्ण नाव', type: 'text', placeholder: 'संपूर्ण नाव येथे लिहा' },
+          relation: { id: 'relation', label: 'नाते / पद / संबंध (Relation / Role)', type: 'text', placeholder: 'उदा. पत्नी / मुलगा / खरेदीदार' },
+          email: { id: 'email', label: 'ईमेल / पत्ता (Address)', type: 'text', placeholder: 'संपूर्ण पत्ता' },
+          age: { id: 'age', label: 'वय व व्यवसाय (Age & Occupation)', type: 'text', placeholder: 'उदा. 42 वर्षे, नोकरी / व्यवसाय' },
+          amount: { id: 'amount', label: 'शुल्क रक्कम (₹)', type: 'text', placeholder: 'उदा. 100 / 500' },
+          deedNo: { id: 'deedNo', label: 'नोंदणीकृत दस्त क्र. / दिनांक', type: 'text', placeholder: 'उदा. दस्त क्र. / दि.' },
+          subject: { id: 'subject', label: 'विषय / कामाचा प्रकार', type: 'text' },
+          period: { id: 'period', label: 'कालावधी (पासून – पर्यंत)', type: 'text', placeholder: 'उदा. 01/01/2027 ते 30/11/2027' },
+          details: { id: 'details', label: 'सविस्तर तपशील / कारण / मजकूर', type: 'textarea' },
+          witness1: { id: 'witness1', label: 'साक्षीदार १ चे नाव व पत्ता', type: 'text' },
+          witness2: { id: 'witness2', label: 'साक्षीदार २ चे नाव व पत्ता', type: 'text' },
+          extra1: { id: 'extra1', label: 'अतिरिक्त माहिती / कंत्राटदार / बँक नाव', type: 'text' }
+        };
+
+        const FORMS_LIBRARY = [
+          {
+            id: 'app-2',
+            appendix: 'परिशिष्ट २ (Appendix 2)',
+            byelaw: 'उपविधी क्र. १९(A)(iv)',
+            category: 'सभासदत्व',
+            title: 'मूळ सभासदत्वाचा अर्ज',
+            enTitle: 'Application for Membership by Flat Purchaser',
+            desc: 'नवीन फ्लॅट खरेदी केल्यानंतर सोसायटीचे मूळ सभासदत्व मिळवण्यासाठी अधिकृत अर्ज.',
+            subject: 'सोसायटीचे मूळ सभासदत्व मिळवण्याबाबत अर्ज (परिशिष्ट २).',
+            defaultFee: '100',
+            fields: [F.date, F.flat, F.applicantName, F.age, F.phone, F.email, F.deedNo, F.amount, F.details],
+            docs: ['नोंदणीकृत खरेदीखत (Sale Deed) व स्टॅम्प ड्युटी पावती.', 'प्रवेश शुल्क ₹१०० + ५/१० शेअर्सची रक्कम पावती.', 'पॅन कार्ड, आधार कार्ड व पासपोर्ट फोटो.', 'परिशिष्ट ३ नुसार प्रतिज्ञापत्र (Undertaking).'],
+            body: (v, b) => `मी खालील स्वाक्षरीकर्ता <strong>${b(v.applicantName)}</strong>, वय/व्यवसाय: ${b(v.age)}, पत्ता: ${b(v.email)}, या अर्जाद्वारे <strong>${SOCIETY_NAME}</strong> मधील फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> साठी उपविधी क्र. १९(A)(iv) अन्वये मूळ सभासदत्व मिळण्यास अर्ज करीत आहे. सदर फ्लॅटचा नोंदणीकृत दस्त क्र. ${b(v.deedNo)} असून मी प्रवेश फी ₹${b(v.amount || '100')} भरण्यास तयार आहे. ${v.details ? `<br/><strong>विशेष तपशील:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-3',
+            appendix: 'परिशिष्ट ३ (Appendix 3)',
+            byelaw: 'उपविधी क्र. १९(A)(iv)',
+            category: 'सभासदत्व',
+            title: 'सभासदत्व प्रतिज्ञापत्र / हमीपत्र',
+            enTitle: 'Undertaking for Society Membership',
+            desc: 'फ्लॅटचा वापर केवळ निवासी कामासाठी करण्याबाबत व उपविधी पाळण्याबाबत हमीपत्र.',
+            subject: 'सोसायटीचे उपविधी पाळण्याबाबत व फ्लॅट वापराबाबत हमीपत्र (परिशिष्ट ३).',
+            fields: [F.date, F.flat, F.memberName, F.phone, F.deedNo, F.details],
+            docs: ['परिशिष्ट २ सोबत जोडावे.', '₹१०० स्टॅम्प पेपरवर (आवश्यक असल्यास) स्वाक्षरीयुक्त प्रत.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong>, याद्वारे प्रतिज्ञापूर्वक हमी देतो/देते की:<br/>१) मी सोसायटीच्या नोंदणीकृत उपविधी, महाराष्ट्र सहकारी संस्था अधिनियम १९६० आणि सर्वसाधारण सभेने वेळोवेळी मंजूर केलेले सर्व नियम पाळेन.<br/>२) मी सदर फ्लॅटचा वापर केवळ निवासी उद्देशासाठीच करेन व कोणत्याही बेकायदेशीर/व्यावसायिक वापरास परवानगी देणार नाही.<br/>३) मासिक देखभाल शुल्क, कर व इतर देयके अंतिम तारखेपूर्वी नियमितपणे भरेन.<br/>४) सोसायटीच्या लेखी पूर्वपरवानगीशिवाय इमारतीच्या रचनेत कोणताही बदल करणार नाही. दस्त संदर्भ: ${b(v.deedNo)}.`
+          },
+          {
+            id: 'app-5',
+            appendix: 'परिशिष्ट ५ / १०A (Appendix 5 / 10A)',
+            byelaw: 'उपविधी क्र. २४ ते २६',
+            category: 'सभासदत्व',
+            title: 'सह-सभासद (Associate / Joint) जोडण्याचा अर्ज',
+            enTitle: 'Application for Associate / Joint Membership',
+            desc: 'शेअर सर्टिफिकेटवर पत्नी, पती, आई-वडील, मुलगा किंवा सह-मालकाचे नाव जोडण्यासाठी अर्ज.',
+            subject: 'शेअर सर्टिफिकेटवर सह-सभासद (Associate Member) म्हणून नाव नोंदवण्याबाबत अर्ज.',
+            defaultFee: '100',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.applicantName, F.relation, F.phone, F.amount, F.details],
+            docs: ['मूळ सभासद व सह-सभासद दोघांच्या स्वाक्षरीसह अर्ज.', 'प्रवेश शुल्क ₹१०० पावती.', 'नातेसंबंध / सह-मालकी पुरावा (आधार / पॅन / लग्न प्रमाणपत्र).', 'मूळ शेअर सर्टिफिकेट (नाव चढवण्यासाठी).'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}, शेअर्स ${b(v.shareRange)}) चे मूळ सभासद असून, <strong>${b(v.applicantName)}</strong> (नाते: ${b(v.relation)}) यांचे नाव सह-सभासद / जॉइंट होल्डर म्हणून उपविधी क्र. २४ अन्वये शेअर सर्टिफिकेटवर जोडण्याची विनंती करीत आहे. सोबत प्रवेश शुल्क ₹${b(v.amount || '100')} पावती व आवश्यक पुरावा जोडला आहे. ${v.details ? `<br/><strong>टीप:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-11',
+            appendix: 'परिशिष्ट ११ (Appendix 11)',
+            byelaw: 'उपविधी क्र. २०(b) व ४३',
+            category: 'भाडेकरू व दुरुस्ती',
+            title: 'नाममात्र सभासदत्व / भाडेकरू अर्ज',
+            enTitle: 'Application for Nominal Membership (Tenant / Licensee)',
+            desc: 'फ्लॅट भाड्याने देताना भाडेकरूस नाममात्र सभासद म्हणून नोंदवण्यासाठी अर्ज.',
+            subject: 'नाममात्र सभासदत्व (Nominal Membership) व भाडेकरू नोंदीसाठी अर्ज.',
+            defaultFee: '100',
+            fields: [F.date, F.flat, F.memberName, F.applicantName, F.phone, F.period, F.deedNo, F.amount, F.details],
+            docs: ['नोंदणीकृत Leave & License भाडेकरारनामा प्रत.', 'भाडेकरूची पोलीस पडताळणी (Police Verification) पावती.', 'भाडेकरू व मालक दोघांचे आधार / पॅन कार्ड.', 'प्रवेश शुल्क ₹१०० पावती.'],
+            body: (v, b) => `फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> चे मूळ सभासद <strong>${b(v.memberName)}</strong> यांच्या संमतीने, मी <strong>${b(v.applicantName)}</strong> (मो. ${b(v.phone)}) हा फ्लॅट कालावधी <strong>${b(v.period)}</strong> साठी नोंदणीकृत भाडेकराराने (दस्त क्र. ${b(v.deedNo)}) वापरत असून, उपविधी क्र. २०(b) व ४३ अन्वये नाममात्र सभासदत्वासाठी अर्ज करीत आहे. सोसायटीची शांतता, पार्किंग व स्वच्छता नियम पाळण्याची हमी देतो. ${v.details ? `<br/><strong>कुटुंब सदस्य / वाहने:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-14',
+            appendix: 'परिशिष्ट १४ (Form No. 14)',
+            byelaw: 'उपविधी क्र. ३२',
+            category: 'वारसदार व शेअर',
+            title: 'वारसदार नोंदणी फॉर्म (Nomination)',
+            enTitle: 'Nomination Form No. 14 (Marathi & English)',
+            desc: 'मृत्यूनंतर शेअर्स व फ्लॅटच्या हस्तांतरणासाठी अधिकृत वारसदार नोंदवण्याचा फॉर्म.',
+            shortcutTab: 'nomination',
+            shortcutLabel: '📝 पूर्ण नॉमिनेशन टॅब उघडा (मराठी / English)',
+            subject: 'महाराष्ट्र सहकारी संस्था अधिनियम कलम ३० व उपविधी क्र. ३२ अन्वये वारसदार नोंदणी (Form No. 14).',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.applicantName, F.relation, F.witness1, F.witness2],
+            docs: ['तीन प्रतींमध्ये (Triplicate) सादर करावे.', 'दोन साक्षीदारांच्या स्वाक्षऱ्या आवश्यक.', 'वारसदाराच्या नावाचा/आधारचा संदर्भ जोडावा.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong>, शेअर सर्टिफिकेट क्र. <strong>${b(v.certNo)}</strong> (शेअर्स ${b(v.shareRange)}) चे सभासद असून, माझ्या पश्चात सदर शेअर्स व फ्लॅटमधील सर्व हक्क <strong>${b(v.applicantName)}</strong> (नाते: ${b(v.relation)}) — १००% हिस्सा — यांच्या नावे हस्तांतरित करण्यासाठी उपविधी क्र. ३२ अन्वये वारसदार म्हणून नेमणूक करीत आहे.<br/><strong>साक्षीदार १:</strong> ${b(v.witness1)}<br/><strong>साक्षीदार २:</strong> ${b(v.witness2)}`
+          },
+          {
+            id: 'app-15',
+            appendix: 'परिशिष्ट १५ (Appendix 15)',
+            byelaw: 'उपविधी क्र. ३४',
+            category: 'वारसदार व शेअर',
+            title: 'मृत्यूनंतर वारसदाराचा सभासदत्व अर्ज',
+            enTitle: 'Application for Membership by Nominee (after Demise)',
+            desc: 'मूळ सभासदाच्या निधनानंतर नोंदणीकृत वारसदाराने शेअर्स नावावर करण्यासाठी अर्ज.',
+            subject: 'मूळ सभासदाच्या निधनानंतर उपविधी क्र. ३४ अन्वये सभासदत्व व शेअर हस्तांतरण अर्ज.',
+            defaultFee: '100',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.applicantName, F.relation, F.phone, F.deedNo, F.details],
+            docs: ['मूळ सभासदाचा प्रमाणित मृत्यू दाखला (Death Certificate).', 'नॉमिनेशन फॉर्म १४ ची नोंद प्रत.', 'परिशिष्ट १८ नुसार हमीपत्र (Indemnity Bond).', 'मूळ शेअर सर्टिफिकेट व ₹१०० प्रवेश फी पावती.'],
+            body: (v, b) => `कळविण्यात येते की, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}, शेअर्स ${b(v.shareRange)}) चे मूळ सभासद कै. <strong>${b(v.memberName)}</strong> यांचे दिनांक/दाखला क्र. ${b(v.deedNo)} अन्वये निधन झाले आहे. मी त्यांचा नोंदणीकृत वारसदार <strong>${b(v.applicantName)}</strong> (नाते: ${b(v.relation)}, मो. ${b(v.phone)}) म्हणून उपविधी क्र. ३४ अंतर्गत शेअर्स व सभासदत्व माझ्या नावे हस्तांतरित करण्याची विनंती करीत आहे. ${v.details ? `<br/><strong>टीप:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-18',
+            appendix: 'परिशिष्ट १८ (Appendix 18)',
+            byelaw: 'उपविधी क्र. ३४',
+            category: 'वारसदार व शेअर',
+            title: 'मृत्यूनंतर वारसदाराचे हमीपत्र',
+            enTitle: 'Indemnity Bond by Nominee / Legal Heir',
+            desc: 'इतर वारसांच्या कोणत्याही दाव्यांपासून सोसायटीस संरक्षण देणारे अधिकृत हमीपत्र.',
+            subject: 'मृत्यूनंतर शेअर हस्तांतरणासाठी हमीपत्र (Indemnity Bond — परिशिष्ट १८).',
+            fields: [F.date, F.flat, F.certNo, F.memberName, F.applicantName, F.relation, F.witness1, F.witness2],
+            docs: ['आवश्यक असल्यास ₹२००/₹५०० च्या स्टॅम्प पेपरवर नोटराइज्ड करून जमा करावे.', 'दोन साक्षीदारांच्या स्वाक्षऱ्या व मृत्यू दाखला प्रत जोडावी.'],
+            body: (v, b) => `मी <strong>${b(v.applicantName)}</strong> (नाते: ${b(v.relation)}), याद्वारे हमी देतो/देते की, कै. <strong>${b(v.memberName)}</strong> यांचे फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> मधील शेअर सर्टि. क्र. ${b(v.certNo)} चे शेअर्स माझ्या नावे हस्तांतरित केल्यास, भविष्यात इतर कोणत्याही कायदेशीर वारसांकडून अथवा तृतीय पक्षाकडून कोणताही दावा किंवा खर्च उद्भवल्यास त्याची संपूर्ण जबाबदारी माझी राहील आणि सोसायटीस त्यापासून कोणताही आर्थिक/कायदेशीर तोटा होऊ देणार नाही.<br/><strong>साक्षीदार १:</strong> ${b(v.witness1)}<br/><strong>साक्षीदार २:</strong> ${b(v.witness2)}`
+          },
+          {
+            id: 'app-20a',
+            appendix: 'परिशिष्ट २०(१) (Appendix 20A)',
+            byelaw: 'उपविधी क्र. ३८(a)',
+            category: 'विक्री व हस्तांतरण',
+            title: 'फ्लॅट विक्रीची पूर्वनोटीस (विक्रेता)',
+            enTitle: 'Notice of Intention to Transfer Shares (Transferor)',
+            desc: 'फ्लॅट विकण्यापूर्वी किंवा हस्तांतरण करण्यापूर्वी १५ दिवस आधी सोसायटीस देण्याची नोटीस.',
+            subject: 'फ्लॅट व शेअर्स हस्तांतरण करण्याच्या इराद्याची १५ दिवस आगाऊ नोटीस (परिशिष्ट २०A).',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.applicantName, F.phone, F.amount, F.details],
+            docs: ['परिशिष्ट २०(२) सह संलग्न करावे.', 'विद्यमान देखभाल थकबाकी नसल्याची खात्री (No Dues).'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}, शेअर्स ${b(v.shareRange)}) चा नोंदणीकृत सभासद असून, उपविधी क्र. ३८(a) अन्वये कळवतो की माझा फ्लॅट व शेअर्स <strong>${b(v.applicantName)}</strong> (मो. ${b(v.phone)}) यांना हस्तांतरित करण्याचा माझा मानस आहे. मी सोसायटीची सर्व देणी चुकती करण्याची हमी देतो. ${v.details ? `<br/><strong>तपशील:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-20b',
+            appendix: 'परिशिष्ट २०(२) (Appendix 20B)',
+            byelaw: 'उपविधी क्र. ३८(a)',
+            category: 'विक्री व हस्तांतरण',
+            title: 'फ्लॅट खरेदी संमतीपत्र (खरेदीदार)',
+            enTitle: 'Consent of Proposed Transferee (Buyer)',
+            desc: 'विक्रेत्याकडून शेअर्स व फ्लॅट घेण्यासाठी खरेदीदाराची लेखी संमती.',
+            subject: 'फ्लॅट क्र. B/' + '___ मधील शेअर्स हस्तांतरण स्वीकारण्याबाबत संमतीपत्र (परिशिष्ट २०B).',
+            fields: [F.date, F.flat, F.memberName, F.applicantName, F.age, F.phone, F.email, F.details],
+            docs: ['परिशिष्ट २०(१) सोबत जोडावे.', 'खरेदीदाराचे पॅन/आधार कार्ड.'],
+            body: (v, b) => `मी <strong>${b(v.applicantName)}</strong>, वय/व्यवसाय: ${b(v.age)}, पत्ता: ${b(v.email)}, मो. ${b(v.phone)}, यांद्वारे संमती देतो की <strong>${b(v.memberName)}</strong> यांच्याकडून फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> मधील शेअर्स व हक्क स्वीकारण्यास आणि सोसायटीचे उपविधी व नियम पाळण्यास मी तयार आहे.`
+          },
+          {
+            id: 'app-21',
+            appendix: 'परिशिष्ट २१ (Appendix 21)',
+            byelaw: 'उपविधी क्र. ३८(e)(i)',
+            category: 'विक्री व हस्तांतरण',
+            title: 'खरेदीदाराचा सभासदत्व अर्ज',
+            enTitle: 'Application for Membership by Transferee (Sale / Gift)',
+            desc: 'नोंदणीकृत खरेदीखत / बक्षीसपत्रानंतर नवीन मालकास सभासद करून घेण्यासाठी अर्ज.',
+            defaultFee: '600',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.applicantName, F.phone, F.deedNo, F.amount, F.details],
+            docs: ['नोंदणीकृत खरेदीखत / बक्षीसपत्र व स्टॅम्प ड्युटी पावती.', 'प्रवेश फी ₹१०० + हस्तांतरण फी ₹५०० + प्रीमियम पावती (कमाल ₹२५,०००).', 'मूळ शेअर सर्टिफिकेट व विक्री NOC प्रत.'],
+            body: (v, b) => `मी <strong>${b(v.applicantName)}</strong> (मो. ${b(v.phone)}), <strong>${b(v.memberName)}</strong> यांच्याकडून फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}) नोंदणीकृत दस्त क्र. ${b(v.deedNo)} अन्वये खरेदी केला आहे. कृपया उपविधी क्र. ३८ अन्वये शेअर सर्टिफिकेट माझ्या नावे हस्तांतरित करून मला मूळ सभासदत्व बहाल करावे. भरलेले शुल्क: ₹${b(v.amount || '600')}. ${v.details ? `<br/><strong>टीप:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'app-23',
+            appendix: 'परिशिष्ट २३ (Appendix 23)',
+            byelaw: 'उपविधी क्र. ३८(e)(xi)',
+            category: 'विक्री व हस्तांतरण',
+            title: 'फ्लॅट हस्तांतरण हमीपत्र (Indemnity Bond)',
+            enTitle: 'Indemnity Bond on Flat Transfer (Sale / Gift)',
+            desc: 'फ्लॅट विक्री किंवा बक्षीसपत्रावेळी मागील/भविष्यातील दाव्यांपासून सोसायटीस संरक्षण पत्र.',
+            fields: [F.date, F.flat, F.certNo, F.memberName, F.applicantName, F.deedNo, F.witness1, F.witness2],
+            docs: ['₹२००/₹५०० स्टॅम्प पेपरवर (लागू असल्यास) दोन्ही पक्षांच्या स्वाक्षरीसह.', 'मूळ खरेदीखत / बक्षीसपत्र प्रत.'],
+            body: (v, b) => `आम्ही हस्तांतरणकर्ता <strong>${b(v.memberName)}</strong> व खरेदीदार/नवीन मालक <strong>${b(v.applicantName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}, दस्त क्र. ${b(v.deedNo)}) बाबत हमी देतो की सदर व्यवहारातून कोणताही कर, थकबाकी, न्यायालयीन वाद किंवा दावे उद्भवल्यास त्याची संपूर्ण जबाबदारी आमची राहील आणि सोसायटी पूर्णतः सुरक्षित (Indemnified) राहील.<br/><strong>साक्षीदार १:</strong> ${b(v.witness1)}<br/><strong>साक्षीदार २:</strong> ${b(v.witness2)}`
+          },
+          {
+            id: 'dup-share',
+            appendix: 'विशेष अर्ज (Duplicate Share)',
+            byelaw: 'उपविधी क्र. २९ ते ३०',
+            category: 'वारसदार व शेअर',
+            title: 'डुप्लिकेट शेअर सर्टिफिकेट अर्ज व हमीपत्र',
+            enTitle: 'Application for Duplicate Share Certificate',
+            desc: 'मूळ शेअर सर्टिफिकेट हरवल्यास किंवा खराब झाल्यास डुप्लिकेट प्रत मिळवण्यासाठी अर्ज.',
+            subject: 'हरवलेल्या शेअर सर्टिफिकेटऐवजी डुप्लिकेट शेअर सर्टिफिकेट मिळवण्याबाबत अर्ज.',
+            fields: [F.date, F.flat, F.certNo, F.shareRange, F.memberName, F.phone, F.deedNo, F.details],
+            docs: ['पोलीस स्टेशन हरवल्याची तक्रार प्रत (NC / Lost Report).', 'वर्तमानपत्रातील जाहीर नोटीस (१४ दिवसांची मुदत).', '₹२०० स्टॅम्प पेपरवर प्रतिज्ञापत्र व Indemnity Bond.', 'विहित प्रक्रिया / छपाई शुल्क.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong> (मो. ${b(v.phone)}), फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> चे मूळ सभासद असून, माझे मूळ शेअर सर्टिफिकेट क्र. <strong>${b(v.certNo)}</strong> (शेअर्स ${b(v.shareRange)}) हरवले/खराब झाले आहे. पोलीस तक्रार / जाहीर नोटीस संदर्भ क्र.: ${b(v.deedNo)}. कृपया उपविधी क्र. २९–३० अन्वये डुप्लिकेट शेअर सर्टिफिकेट देऊन उपकृत करावे. मूळ सर्टिफिकेट सापडल्यास ते मी तात्काळ सोसायटीकडे जमा करेन. ${v.details ? `<br/><strong>सविस्तर कारण:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'leave-license',
+            appendix: 'पूर्वसूचना अर्ज (Intimation)',
+            byelaw: 'उपविधी क्र. ४३',
+            category: 'भाडेकरू व दुरुस्ती',
+            title: 'भाडेकरार पूर्वसूचना व संमती अर्ज',
+            enTitle: 'Leave & License / Tenant Intimation Form',
+            desc: 'फ्लॅट भाड्याने देण्यापूर्वी मालकाने सोसायटीस द्यावयाची पूर्वसूचना व माहिती.',
+            subject: 'फ्लॅट भाड्याने देण्याबाबत पूर्वसूचना (उपविधी क्र. ४३).',
+            fields: [F.date, F.flat, F.memberName, F.applicantName, F.phone, F.period, F.deedNo, F.extra1, F.details],
+            docs: ['नोंदणीकृत भाडेकरार प्रत.', 'पोलीस पडताळणी (Police NOC) पावती.', 'भाडेकरू व मालक दोघांचे ओळखपत्र.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> चा मालक असून, माझा फ्लॅट <strong>${b(v.applicantName)}</strong> यांना कालावधी <strong>${b(v.period)}</strong> साठी नोंदणीकृत भाडेकराराने (दस्त क्र. ${b(v.deedNo)}) देत आहे. भाडेकरूचा संपर्क: ${b(v.phone)}. वाहन/पोलीस पडताळणी: ${b(v.extra1)}. मी बिन-वस्ती शुल्क (Non-Occupancy Charges — सेवा शुल्काच्या कमाल १०%) नियमित भरण्यास व भाडेकरूकडून सर्व नियमांचे पालन करून घेण्यास बांधील आहे. ${v.details ? `<br/><strong>राहणाऱ्यांची माहिती:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'renovation',
+            appendix: 'परवानगी अर्ज (Renovation)',
+            byelaw: 'उपविधी क्र. १५८',
+            category: 'भाडेकरू व दुरुस्ती',
+            title: 'फ्लॅट दुरुस्ती / रिनोव्हेशन पूर्वपरवानगी अर्ज',
+            enTitle: 'Flat Repair / Renovation Permission Request',
+            desc: 'फ्लॅटमध्ये टाइल्स, प्लंबिंग, पेंटिंग किंवा अंतर्गत दुरुस्ती सुरू करण्यापूर्वी परवानगी अर्ज.',
+            subject: 'फ्लॅट अंतर्गत दुरुस्ती / रिनोव्हेशन कामासाठी पूर्वपरवानगी अर्ज (उपविधी क्र. १५८).',
+            fields: [F.date, F.flat, F.memberName, F.phone, F.period, F.extra1, F.details],
+            docs: ['कामाचे थोडक्यात वर्णन व अंदाजित कालावधी.', 'कंत्राटदाराचे नाव, मोबाइल क्र. व ओळखपत्र.', 'कॉलम/बीमला धक्का न लावण्याची हमी.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong> (मो. ${b(v.phone)}), फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> येथे दिनांक <strong>${b(v.period)}</strong> दरम्यान अंतर्गत दुरुस्ती / रिनोव्हेशन काम करू इच्छितो. कामाचे स्वरूप: ${b(v.details)}. कंत्राटदार / मिस्त्री तपशील: ${b(v.extra1)}.<br/><strong>मी हमी देतो की:</strong> कोणत्याही कॉलम/बीमला अथवा बाहेरील दर्शनी भागास धक्का लावणार नाही, ड्रिलिंगच्या ठरलेल्या वेळा पाळेन, राडारोडा (Debris) सोसायटीच्या बाहेर स्वतःच्या खर्चाने नेईन व लिफ्ट/पॅसेजची कोणतीही हानी झाल्यास त्याची भरपाई करेन.`
+          },
+          {
+            id: 'noc-req',
+            appendix: 'NOC अर्ज (No Objection)',
+            byelaw: 'उपविधी क्र. ३८ व ३९',
+            category: 'NOC व तक्रार',
+            title: 'बँक कर्ज / वीज बिल / घरपट्टी / विक्री NOC अर्ज',
+            enTitle: 'Application for Society NOC Certificate',
+            desc: 'बँक कर्ज, वीज बिल नाव बदल, घरपट्टी किंवा फ्लॅट विक्रीसाठी ना-हरकत प्रमाणपत्र मागणी अर्ज.',
+            shortcutTab: 'noc',
+            shortcutLabel: '📜 अधिकृत NOC प्रमाणपत्र टॅब उघडा',
+            subject: 'सोसायटीकडून ना-हरकत प्रमाणपत्र (NOC) मिळवण्याबाबत अर्ज.',
+            fields: [F.date, F.flat, F.certNo, F.memberName, F.phone, F.subject, F.extra1, F.details],
+            docs: ['थकबाकी नसल्याची पावती (No Dues).', 'कर्ज/बँकेचे पत्र किंवा वीज बिल प्रत (लागू असल्यास).'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong> (मो. ${b(v.phone)}), फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}) चा सभासद असून, मला <strong>${b(v.subject || 'बँक कर्ज / वीज बिल नाव बदल / विक्री')}</strong> या कारणासाठी ना-हरकत प्रमाणपत्र (NOC) आवश्यक आहे. संबंधित संस्था/बँक: ${b(v.extra1)}. माझे सर्व देखभाल शुल्क अद्ययावत आहे. ${v.details ? `<br/><strong>अतिरिक्त तपशील:</strong> ${b(v.details)}` : ''}`
+          },
+          {
+            id: 'complaint',
+            appendix: 'तक्रार अर्ज (Complaint)',
+            byelaw: 'उपविधी क्र. १७२–१७३',
+            category: 'NOC व तक्रार',
+            title: 'सोसायटीकडे लेखी तक्रार / सूचना अर्ज',
+            enTitle: 'Formal Written Complaint / Grievance Form',
+            desc: 'पाणी गळती, पार्किंग, स्वच्छता, वीज किंवा नियमभंगाबाबत अधिकृत लेखी तक्रार.',
+            subject: 'तक्रार निवारणासाठी अधिकृत लेखी अर्ज (उपविधी क्र. १७२).',
+            fields: [F.date, F.flat, F.memberName, F.phone, F.subject, F.details],
+            docs: ['लागू असल्यास फोटो किंवा पूर्वीच्या पत्रव्यवहाराची प्रत जोडावी.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong> (फ्लॅट क्र. <strong>B/${b(v.flat)}</strong>, मो. ${b(v.phone)}), खालील विषयावर आपले लक्ष वेधू इच्छितो:<br/><strong>विषय:</strong> ${b(v.subject)}<br/><strong>सविस्तर तक्रार / सूचना:</strong> ${b(v.details)}<br/>कृपया समितीच्या पातळीवर याबाबत लवकरात लवकर योग्य कार्यवाही करून लेखी कळवावे ही विनंती.`
+          },
+          {
+            id: 'records-copy',
+            appendix: 'माहिती अधिकार अर्ज (Inspection)',
+            byelaw: 'उपविधी क्र. २३ व १५५',
+            category: 'सभा व कागदपत्रे',
+            title: 'दस्तऐवज तपासणी व प्रमाणित प्रत मागणी अर्ज',
+            enTitle: 'Request for Inspection / Copies of Society Records',
+            desc: 'सभेचे इतिवृत्त (Minutes), हिशोब, ऑडिट रिपोर्ट किंवा रजिस्टरची प्रत मागण्यासाठी अर्ज.',
+            subject: 'सोसायटी कागदपत्रांची तपासणी / प्रमाणित प्रत मिळण्याबाबत अर्ज (उपविधी क्र. १५५).',
+            fields: [F.date, F.flat, F.memberName, F.phone, F.details],
+            docs: ['नियमानुसार आवश्यक प्रति-पान नक्कल शुल्क (झेरॉक्स खर्च).'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (मो. ${b(v.phone)}) चा नोंदणीकृत सभासद असून, महाराष्ट्र सहकारी संस्था अधिनियम कलम ३२ व उपविधी क्र. १५५ अन्वये खालील कागदपत्रांची पाहणी / प्रमाणित प्रत मिळण्यास अर्ज करीत आहे:<br/><strong>आवश्यक कागदपत्रे / कालावधी:</strong> ${b(v.details)}<br/>यासाठीचे विहित शासकीय / नक्कल शुल्क भरण्यास मी तयार आहे.`
+          },
+          {
+            id: 'proxy-authority',
+            appendix: 'प्राधिकारपत्र (Authority Letter)',
+            byelaw: 'उपविधी क्र. २४ व १०२',
+            category: 'सभा व कागदपत्रे',
+            title: 'सर्वसाधारण सभेसाठी प्राधिकारपत्र (AGM/SGM)',
+            enTitle: 'Letter of Authority for Associate Member Voting',
+            desc: 'मूळ सभासद गैरहजर असताना सह-सभासदास AGM/SGM मध्ये मतदानाचा अधिकार देण्याचे पत्र.',
+            subject: 'सर्वसाधारण सभेस (AGM/SGM) सह-सभासदास उपस्थित राहण्यासाठी व मतदानासाठी प्राधिकारपत्र.',
+            fields: [F.date, F.flat, F.certNo, F.memberName, F.applicantName, F.relation, F.period, F.details],
+            docs: ['मूळ सभासदाची स्वाक्षरी व सह-सभासद नोंदणी तपशील आवश्यक.'],
+            body: (v, b) => `मी <strong>${b(v.memberName)}</strong>, फ्लॅट क्र. <strong>B/${b(v.flat)}</strong> (शेअर सर्टि. क्र. ${b(v.certNo)}) चे मूळ सभासद असून, दिनांक <strong>${b(v.period)}</strong> रोजी होणाऱ्या सर्वसाधारण सभेस वैयक्तिक कारणामुळे उपस्थित राहू शकत नाही. म्हणून मी माझे सह-सभासद <strong>${b(v.applicantName)}</strong> (नाते: ${b(v.relation)}) यांना उपविधी क्र. २४ व १०२ अन्वये माझ्या वतीने सभेस उपस्थित राहण्याचा व मतदान करण्याचा पूर्ण अधिकार देत आहे. ${v.details ? `<br/><strong>टीप:</strong> ${b(v.details)}` : ''}`
+          }
+        ];
+
+        let curCategory = 'सर्व';
+        let curForm = null;
+        let curValues = {};
+
+        function loadDrafts() {
+          try {
+            const raw = localStorage.getItem(DRAFT_KEY);
+            return raw ? JSON.parse(raw) : {};
+          } catch (e) { return {}; }
+        }
+        function saveDrafts(map) {
+          try { localStorage.setItem(DRAFT_KEY, JSON.stringify(map)); } catch (e) {}
+        }
+        function getSortedMembers() {
+          return [...(state.members || [])].sort((a, b) =>
+            String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+          );
+        }
+
+        function getAutoFillValues(formDef, flatStr) {
+          const vals = { date: getTodayISO(), subject: formDef.subject || '', amount: formDef.defaultFee || '' };
+          if (!flatStr) return vals;
+          const m = (state.members || []).find(x => String(x.flat) === String(flatStr));
+          if (!m) return vals;
+          const certNo = m.certNo || String(parseInt(m.flat, 10) || m.flat).padStart(2, '0');
+          const sFrom = m.shareFrom || String(((parseInt(m.flat, 10) || 1) - 1) * 10 + 1).padStart(3, '0');
+          const sTo = m.shareTo || String((parseInt(m.flat, 10) || 1) * 10).padStart(3, '0');
+          vals.flat = String(m.flat || '');
+          vals.certNo = String(certNo);
+          vals.shareRange = `${sFrom} ते ${sTo}`;
+          vals.memberName = String(m.name || '');
+          vals.phone = String(m.phone || '');
+          if (formDef.id === 'app-14' || formDef.id === 'app-15' || formDef.id === 'app-18') {
+            if (m.nomineeName) vals.applicantName = m.nomineeName;
+            if (m.nomineeRelation) vals.relation = m.nomineeRelation;
+          } else if (formDef.id === 'proxy-authority' && m.coOwnerName) {
+            vals.applicantName = m.coOwnerName;
+            vals.relation = 'सह-सभासद';
+          }
+          return vals;
+        }
+
+        function buildFormDocumentHTML(formDef, values, isBlank) {
+          const H = escapeHtml;
+          const b = (val, minW = 90) => {
+            const s = isBlank ? '' : String(val || '').trim();
+            if (!s) return `<span style="display:inline-block;min-width:${minW}px;border-bottom:1px dotted #334155;">&nbsp;</span>`;
+            return `<strong style="color:#0f172a;border-bottom:1px solid #0f766e;padding:0 3px;">${H(s)}</strong>`;
+          };
+          const v = isBlank ? {} : (values || {});
+          const bodyHtml = formDef.body(v, b);
+
+          return `
+            <div style="font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif;max-width:740px;margin:0 auto;padding:20px 24px;color:#0f172a;line-height:1.8;font-size:12.5px;background:#fff;box-sizing:border-box;">
+              <div style="text-align:center;border-bottom:2.5px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
+                <div style="font-size:17.5px;font-weight:800;color:#0f766e;">${H(SOCIETY_NAME)}</div>
+                <div style="font-size:10.5px;color:#334155;margin-top:2px;">नोंदणी क्र.: ${H(SOCIETY_REG)} &nbsp;|&nbsp; ${H(SOCIETY_ADDR)}</div>
+                <div style="margin-top:8px;display:inline-block;padding:4px 14px;background:#f0fdfa;border:1.5px solid #0f766e;border-radius:6px;">
+                  <div style="font-size:13px;font-weight:800;color:#0f172a;">${H(formDef.appendix)} — ${H(formDef.title)}</div>
+                  <div style="font-size:10px;color:#0f766e;font-weight:700;">${H(formDef.enTitle)} (${H(formDef.byelaw)})</div>
+                </div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;font-size:12px;">
+                <div><strong>प्रति,</strong><br/>मा. अध्यक्ष / मा. सचिव,<br/>${H(SOCIETY_NAME)},<br/>विरार (पूर्व).</div>
+                <div style="text-align:right;">
+                  <div><strong>दिनांक:</strong> ${b(v.date, 95)}</div>
+                  <div><strong>फ्लॅट क्र.:</strong> B/${b(v.flat, 55)}</div>
+                  ${formDef.fields.some(x => x.id === 'certNo') ? `<div><strong>शेअर सर्टि. क्र.:</strong> ${b(v.certNo, 55)}</div>` : ''}
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;padding:7px 11px;background:#f8fafc;border-left:3.5px solid #0f766e;font-size:12px;">
+                <strong>विषय:</strong> ${H(v.subject || formDef.subject || formDef.title)}
+              </div>
+
+              <div style="font-size:12.5px;margin-bottom:14px;text-align:justify;">
+                महोदय / महोदया,<br/>
+                ${bodyHtml}
+              </div>
+
+              <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:6px;padding:9px 13px;margin:14px 0;font-size:11.5px;">
+                <div style="font-weight:800;color:#0f172a;margin-bottom:4px;">सोबत जोडायची आवश्यक कागदपत्रे (Enclosures):</div>
+                <ul style="margin:0;padding-left:18px;line-height:1.6;">
+                  ${(formDef.docs || []).map(d => `<li>${H(d)}</li>`).join('')}
+                </ul>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:34px;font-size:12px;text-align:center;">
+                <div>
+                  <div style="border-top:1px solid #475569;width:190px;padding-top:4px;"><strong>${formDef.id === 'app-5' || formDef.id === 'app-23' || formDef.id === 'proxy-authority' ? 'मूळ सभासदाची स्वाक्षरी' : 'अर्जदाराची स्वाक्षरी'}</strong></div>
+                  <div style="font-size:10.5px;color:#475569;">(${H(v.memberName || v.applicantName || 'नाव व दिनांक')})</div>
+                </div>
+                ${(formDef.id === 'app-5' || formDef.id === 'app-23' || formDef.id === 'app-11' || formDef.id === 'leave-license') ? `
+                  <div>
+                    <div style="border-top:1px solid #475569;width:190px;padding-top:4px;"><strong>नवीन / सह-सभासद / भाडेकरू स्वाक्षरी</strong></div>
+                    <div style="font-size:10.5px;color:#475569;">(${H(v.applicantName || 'नाव व दिनांक')})</div>
+                  </div>` : `<div><div style="font-size:11px;color:#475569;">ठिकाण: विरार (पूर्व)</div></div>`}
+              </div>
+
+              <div style="margin-top:26px;padding-top:10px;border-top:1.5px dashed #64748b;font-size:11px;color:#334155;">
+                <div style="font-weight:800;margin-bottom:6px;">फक्त सोसायटी कार्यालयाच्या वापरासाठी (For Office Use Only):</div>
+                <div>अर्ज प्राप्त दिनांक: _______________ &nbsp;&nbsp; समिती सभा / ठराव क्र.: _______________ &nbsp;&nbsp; पावती क्र.: _______________</div>
+                <div style="display:flex;justify-content:space-between;margin-top:28px;text-align:center;">
+                  <div style="border-top:1px solid #64748b;width:130px;padding-top:3px;">खजिनदार</div>
+                  <div style="border-top:1px solid #64748b;width:130px;padding-top:3px;">सचिव (Secretary)</div>
+                  <div style="border-top:1px solid #64748b;width:130px;padding-top:3px;">अध्यक्ष (Chairman)</div>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        function renderCategoryPills() {
+          const box = document.getElementById('forms-category-pills');
+          if (!box) return;
+          const cats = ['सर्व', ...new Set(FORMS_LIBRARY.map(x => x.category))];
+          box.innerHTML = cats.map(c => {
+            const active = curCategory === c;
+            return `<button type="button" data-form-cat="${escapeHtml(c)}" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition border ${active ? 'bg-teal-700 text-white border-teal-700 shadow-xs' : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200'}">${escapeHtml(c)}</button>`;
+          }).join('');
+        }
+
+        function renderByeLawForms() {
+          renderCategoryPills();
+          const grid = document.getElementById('forms-grid');
+          const countEl = document.getElementById('forms-count-text');
+          if (!grid) return;
+          const q = (document.getElementById('forms-search')?.value || '').trim().toLowerCase();
+          const drafts = loadDrafts();
+
+          const filtered = FORMS_LIBRARY.filter(f => {
+            if (curCategory !== 'सर्व' && f.category !== curCategory) return false;
+            if (!q) return true;
+            return (f.appendix + ' ' + f.byelaw + ' ' + f.title + ' ' + f.enTitle + ' ' + f.desc + ' ' + f.category).toLowerCase().includes(q);
+          });
+
+          if (countEl) {
+            countEl.textContent = filtered.length
+              ? `${filtered.length} अधिकृत उपविधी फॉर्म दाखवत आहोत`
+              : 'या शोधासाठी कोणताही फॉर्म आढळला नाही.';
+          }
+
+          if (!filtered.length) {
+            grid.innerHTML = `<div class="col-span-full p-8 text-center text-sm text-slate-500 rounded-2xl border border-dashed border-slate-300">कृपया दुसरा शब्द शोधा (उदा. 2, 14, 20, वारसदार, विक्री, भाडेकरू, दुरुस्ती, NOC).</div>`;
+            return;
+          }
+
+          grid.innerHTML = filtered.map(f => {
+            const draftKey = `${f.id}_${loggedInFlat || 'admin'}`;
+            const hasDraft = Boolean(drafts[draftKey]);
+            return `
+              <div class="rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:border-teal-300 hover:shadow-sm p-4 flex flex-col justify-between gap-3 transition">
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-teal-700 text-white text-[10px] font-extrabold">${escapeHtml(f.appendix)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-950 border border-amber-200 text-[10px] font-bold">${escapeHtml(f.byelaw)}</span>
+                  </div>
+                  <h3 class="text-sm sm:text-[15px] font-extrabold text-slate-900 leading-snug pt-0.5">${escapeHtml(f.title)}</h3>
+                  <div class="text-[11px] font-semibold text-teal-800">${escapeHtml(f.enTitle)}</div>
+                  <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(f.desc)}</p>
+                  <div class="flex flex-wrap gap-1 pt-0.5">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200/80 text-slate-700">${escapeHtml(f.category)}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">📎 ${f.docs.length} कागदपत्रे</span>
+                    ${hasDraft ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">💾 मसुदा सेव्ह</span>` : ''}
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-slate-200/70">
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <button type="button" data-bfe-open="${escapeHtml(f.id)}" class="px-2.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold transition">👁️ पहा / भरा</button>
+                    <button type="button" data-bfe-dl-blank="${escapeHtml(f.id)}" class="px-2.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 text-xs font-bold transition">⬇️ कोरा PDF</button>
+                  </div>
+                  ${f.shortcutTab ? `<button type="button" data-bfe-goto="${escapeHtml(f.shortcutTab)}" class="w-full py-1.5 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-950 border border-amber-200 text-[11px] font-bold transition">${escapeHtml(f.shortcutLabel)}</button>` : ''}
+                </div>
+              </div>`;
+          }).join('');
+        }
+        window.renderByeLawForms = renderByeLawForms;
+
+        function renderEditorPreview() {
+          if (!curForm) return;
+          const stage = document.getElementById('bfe-preview-stage');
+          const blankChk = document.getElementById('bfe-blank-mode');
+          if (!stage) return;
+          stage.innerHTML = buildFormDocumentHTML(curForm, curValues, Boolean(blankChk && blankChk.checked));
+        }
+
+        function renderEditorFields() {
+          const wrap = document.getElementById('bfe-fields-wrap');
+          if (!wrap || !curForm) return;
+          wrap.innerHTML = curForm.fields.map(fld => {
+            const val = curValues[fld.id] || '';
+            if (fld.type === 'textarea') {
+              return `<div><label class="block text-[11px] font-bold text-slate-700 mb-1">${escapeHtml(fld.label)}</label><textarea data-bfe-field="${escapeHtml(fld.id)}" rows="3" placeholder="${escapeHtml(fld.placeholder || '')}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-teal-500 outline-none">${escapeHtml(val)}</textarea></div>`;
+            }
+            return `<div><label class="block text-[11px] font-bold text-slate-700 mb-1">${escapeHtml(fld.label)}</label><input data-bfe-field="${escapeHtml(fld.id)}" type="${escapeHtml(fld.type || 'text')}" value="${escapeHtml(val)}" placeholder="${escapeHtml(fld.placeholder || '')}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-teal-500 outline-none" /></div>`;
+          }).join('');
+        }
+
+        function openFormEditor(formId) {
+          const def = FORMS_LIBRARY.find(x => x.id === formId);
+          if (!def) return;
+          curForm = def;
+
+          document.getElementById('bfe-appendix-badge').textContent = def.appendix;
+          document.getElementById('bfe-byelaw-badge').textContent = def.byelaw;
+          document.getElementById('bfe-title').textContent = def.title;
+          document.getElementById('bfe-subtitle').textContent = def.enTitle;
+          document.getElementById('bfe-docs-list').innerHTML = def.docs.map(d => `<li>${escapeHtml(d)}</li>`).join('');
+
+          const noteEl = document.getElementById('bfe-shortcut-note');
+          if (noteEl) {
+            if (def.shortcutTab) {
+              noteEl.innerHTML = `<div class="flex items-center justify-between gap-2"><span>या फॉर्मसाठी अ‍ॅपमध्ये स्वतंत्र पूर्ण विभाग उपलब्ध आहे:</span><button type="button" data-bfe-goto="${escapeHtml(def.shortcutTab)}" class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold shrink-0">विभाग उघडा →</button></div>`;
+              noteEl.classList.remove('hidden');
+            } else {
+              noteEl.classList.add('hidden');
+            }
+          }
+
+          const flatSel = document.getElementById('bfe-flat-select');
+          if (flatSel) {
+            const members = (!isAdmin() && loggedInFlat)
+              ? getSortedMembers().filter(x => String(x.flat) === String(loggedInFlat))
+              : getSortedMembers();
+            flatSel.innerHTML = (isAdmin() ? '<option value="">— कोरा / फ्लॅट निवडा —</option>' : '') +
+              members.map(m => `<option value="${escapeHtml(m.flat)}">फ्लॅट B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('');
+            const targetFlat = (!isAdmin() && loggedInFlat) ? String(loggedInFlat) : (members[0] ? String(members[0].flat) : '');
+            flatSel.value = targetFlat;
+            const drafts = loadDrafts();
+            const dKey = `${def.id}_${loggedInFlat || 'admin'}`;
+            curValues = drafts[dKey] ? { ...drafts[dKey] } : getAutoFillValues(def, targetFlat);
+          }
+
+          const blankChk = document.getElementById('bfe-blank-mode');
+          if (blankChk) blankChk.checked = false;
+
+          renderEditorFields();
+          renderEditorPreview();
+          openModal('modal-byelaw-form-editor');
+        }
+
+        function downloadFormPdf(formDef, values, isBlank) {
+          const html = buildFormDocumentHTML(formDef, values, isBlank);
+          const safeName = `${formDef.id}${isBlank ? '_Blank' : (values.flat ? '_Flat_' + values.flat : '')}.pdf`;
+          exportReliablePdf({
+            mode: 'multipage',
+            orientation: 'portrait',
+            widthPx: 760,
+            marginMm: 8,
+            filename: safeName,
+            html,
+            fallbackPrint: () => printHtmlInHiddenIframe(formDef.title, html, '', 'portrait')
+          });
+        }
+
+        function printFormsIndex() {
+          const H = escapeHtml;
+          const html = `
+            <div style="font-family:'Noto Sans Devanagari',Arial,sans-serif;max-width:760px;margin:0 auto;padding:18px 20px;color:#0f172a;font-size:12px;">
+              <div style="text-align:center;border-bottom:2.5px solid #0f766e;padding-bottom:10px;margin-bottom:14px;">
+                <div style="font-size:18px;font-weight:800;color:#0f766e;">${H(SOCIETY_NAME)}</div>
+                <div style="font-size:11px;color:#334155;">नोंदणी क्र.: ${H(SOCIETY_REG)}</div>
+                <div style="margin-top:6px;font-size:14px;font-weight:800;">उपविधीनुसार सर्व अधिकृत फॉर्म व परिशिष्टांची यादी (१८ नमुने)</div>
+              </div>
+              <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+                <thead><tr style="background:#0f766e;color:#fff;">
+                  <th style="border:1px solid #0f766e;padding:6px 8px;text-align:left;">परिशिष्ट</th>
+                  <th style="border:1px solid #0f766e;padding:6px 8px;text-align:left;">उपविधी</th>
+                  <th style="border:1px solid #0f766e;padding:6px 8px;text-align:left;">फॉर्मचे नाव</th>
+                  <th style="border:1px solid #0f766e;padding:6px 8px;text-align:left;">प्रमुख कागदपत्रे</th>
+                </tr></thead>
+                <tbody>${FORMS_LIBRARY.map(f => `<tr>
+                  <td style="border:1px solid #cbd5e1;padding:5px 7px;font-weight:700;">${H(f.appendix)}</td>
+                  <td style="border:1px solid #cbd5e1;padding:5px 7px;">${H(f.byelaw)}</td>
+                  <td style="border:1px solid #cbd5e1;padding:5px 7px;"><strong>${H(f.title)}</strong><br/><span style="font-size:10px;color:#475569;">${H(f.enTitle)}</span></td>
+                  <td style="border:1px solid #cbd5e1;padding:5px 7px;font-size:10.5px;">${H(f.docs[0] || '')}</td>
+                </tr>`).join('')}</tbody>
+              </table>
+            </div>`;
+          printHtmlInHiddenIframe('Bye-Law Forms Index - Shivsai Sankul B Wing', html, '', 'portrait');
+        }
+
+        // Navigation shortcuts
+        const b1 = document.getElementById('btn-dash-byelaw-forms');
+        if (b1) b1.addEventListener('click', () => switchTab('forms'));
+        const b2 = document.getElementById('btn-byelaws-open-forms');
+        if (b2) b2.addEventListener('click', () => switchTab('forms'));
+        const b3 = document.getElementById('btn-forms-open-byelaws');
+        if (b3) b3.addEventListener('click', () => switchTab('byelaws'));
+        const b4 = document.getElementById('btn-forms-print-index');
+        if (b4) b4.addEventListener('click', printFormsIndex);
+
+        const sInp = document.getElementById('forms-search');
+        if (sInp) sInp.addEventListener('input', renderByeLawForms);
+        const clrBtn = document.getElementById('btn-forms-clear-search');
+        if (clrBtn) clrBtn.addEventListener('click', () => {
+          if (sInp) sInp.value = '';
+          curCategory = 'सर्व';
+          renderByeLawForms();
+        });
+
+        const tabSec = document.getElementById('tab-forms');
+        if (tabSec) {
+          tabSec.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-form-cat]');
+            if (catBtn) {
+              curCategory = catBtn.dataset.formCat || 'सर्व';
+              renderByeLawForms();
+              return;
+            }
+            const openBtn = e.target.closest('[data-bfe-open]');
+            if (openBtn) { openFormEditor(openBtn.dataset.bfeOpen); return; }
+            const dlBtn = e.target.closest('[data-bfe-dl-blank]');
+            if (dlBtn) {
+              const def = FORMS_LIBRARY.find(x => x.id === dlBtn.dataset.bfeDlBlank);
+              if (def) downloadFormPdf(def, {}, true);
+              return;
+            }
+            const gotoBtn = e.target.closest('[data-bfe-goto]');
+            if (gotoBtn) switchTab(gotoBtn.dataset.bfeGoto);
+          });
+        }
+
+        // Editor modal controls
+        const edModal = document.getElementById('modal-byelaw-form-editor');
+        if (edModal) {
+          edModal.addEventListener('input', (e) => {
+            const fKey = e.target.dataset && e.target.dataset.bfeField;
+            if (fKey) {
+              curValues[fKey] = e.target.value;
+              renderEditorPreview();
+            }
+          });
+          edModal.addEventListener('click', (e) => {
+            const gotoBtn = e.target.closest('[data-bfe-goto]');
+            if (gotoBtn) {
+              closeModal('modal-byelaw-form-editor');
+              switchTab(gotoBtn.dataset.bfeGoto);
+            }
+          });
+        }
+
+        const flatSel = document.getElementById('bfe-flat-select');
+        if (flatSel) flatSel.addEventListener('change', () => {
+          if (!curForm) return;
+          curValues = getAutoFillValues(curForm, flatSel.value);
+          renderEditorFields();
+          renderEditorPreview();
+        });
+
+        const blankChk = document.getElementById('bfe-blank-mode');
+        if (blankChk) blankChk.addEventListener('change', renderEditorPreview);
+
+        const resetBtn = document.getElementById('bfe-btn-reset');
+        if (resetBtn) resetBtn.addEventListener('click', () => {
+          if (!curForm) return;
+          curValues = { date: getTodayISO(), subject: curForm.subject || '' };
+          const drafts = loadDrafts();
+          delete drafts[`${curForm.id}_${loggedInFlat || 'admin'}`];
+          saveDrafts(drafts);
+          renderEditorFields();
+          renderEditorPreview();
+          renderByeLawForms();
+          showToast('फॉर्म माहिती साफ केली आहे.');
+        });
+
+        const saveBtn = document.getElementById('bfe-btn-save-draft');
+        if (saveBtn) saveBtn.addEventListener('click', () => {
+          if (!curForm) return;
+          const drafts = loadDrafts();
+          drafts[`${curForm.id}_${loggedInFlat || 'admin'}`] = { ...curValues };
+          saveDrafts(drafts);
+          renderByeLawForms();
+          showToast('💾 मसुदा सुरक्षित जतन झाला! नंतर पुन्हा उघडून पूर्ण करता येईल.');
+        });
+
+        const pdfBtn = document.getElementById('bfe-btn-pdf');
+        if (pdfBtn) pdfBtn.addEventListener('click', () => {
+          if (!curForm) return;
+          const isBlank = Boolean(document.getElementById('bfe-blank-mode')?.checked);
+          downloadFormPdf(curForm, curValues, isBlank);
+        });
+
+        const prtBtn = document.getElementById('bfe-btn-print');
+        if (prtBtn) prtBtn.addEventListener('click', () => {
+          if (!curForm) return;
+          const isBlank = Boolean(document.getElementById('bfe-blank-mode')?.checked);
+          printHtmlInHiddenIframe(curForm.title, buildFormDocumentHTML(curForm, curValues, isBlank), '', 'portrait');
+        });
+
+        const waBtn = document.getElementById('bfe-btn-wa');
+        if (waBtn) waBtn.addEventListener('click', () => {
+          if (!curForm) return;
+          const txt = `📋 ${curForm.appendix} — ${curForm.title} (${curForm.byelaw})\n${curForm.desc}\n📎 आवश्यक कागदपत्रे:\n- ${curForm.docs.join('\n- ')}\n— ${SOCIETY_NAME}`;
+          const a = document.createElement('a');
+          a.href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        });
       })();
 
       renderAll();
