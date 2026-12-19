@@ -298,6 +298,10 @@
           उपविधी फॉर्म (Forms)
           <span id="forms-req-nav-badge" class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white leading-none">0</span>
         </button>
+        <button data-tab="registers" class="nav-tab px-4 py-2.5 text-sm font-medium rounded-t-xl whitespace-nowrap transition flex items-center gap-2 text-teal-100 hover:bg-white/10">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/></svg>
+          I / J / शेअर रजिस्टर
+        </button>
       </nav>
     </div>
   </header>
@@ -604,6 +608,9 @@
             </button>
             <button id="btn-dash-byelaw-forms" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
               📋 सर्व उपविधी फॉर्म (१८)
+            </button>
+            <button id="btn-dash-registers" type="button" class="px-3.5 py-2 rounded-xl bg-cyan-800 hover:bg-cyan-900 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+              📚 I, J व शेअर रजिस्टर
             </button>
           </div>
         </div>
@@ -1904,7 +1911,186 @@
       </div>
     </section>
 
+    <!-- TAB: STATUTORY REGISTERS (I-REGISTER, J-REGISTER & SHARE REGISTER) -->
+    <section id="tab-registers" class="tab-panel hidden space-y-5">
+      <!-- Header Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-cyan-950 to-teal-900 text-white p-5 sm:p-6 shadow-md border border-cyan-800/40">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-cyan-100">
+              <span>📚 महाराष्ट्र सहकारी संस्था अधिनियम १९६० / नियम १९६१</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">वैधानिक रजिस्टर्स — I, J व शेअर रजिस्टर</h2>
+            <p class="text-xs sm:text-sm text-cyan-100/90 max-w-3xl leading-relaxed">
+              सभासद नोंदवही (नमुना 'I'), सभासद यादी (नमुना 'J') आणि शेअर रजिस्टर हे तिन्ही अधिकृत रजिस्टर्स सध्याच्या सभासद माहितीतून आपोआप तयार होतात. ॲडमिन कोणत्याही नोंदीची वैधानिक माहिती अपडेट करू शकतात व सर्वजण A4 PDF / प्रिंट / Excel घेऊ शकतात.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btn-reg-dl-pdf" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition">⬇️ A4 PDF डाउनलोड</button>
+            <button id="btn-reg-print" type="button" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition">🖨️ प्रिंट करा</button>
+            <button id="btn-reg-export-csv" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-xs transition">📊 Excel (CSV)</button>
+          </div>
+        </div>
+        <div id="reg-kpi-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-cyan-100">एकूण नोंदणीकृत सभासद</div>
+            <div id="reg-kpi-total" class="text-base sm:text-lg font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-cyan-100">सह-सभासद / हस्तांतरणे</div>
+            <div id="reg-kpi-coowner" class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">0 / 0</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-cyan-100">वारसदार नोंद पूर्ण</div>
+            <div id="reg-kpi-nominee" class="text-base sm:text-lg font-extrabold text-emerald-300 mt-0.5">0 / 0</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+            <div class="text-[11px] text-cyan-100">एकूण शेअर भांडवल</div>
+            <div id="reg-kpi-capital" class="text-base sm:text-lg font-extrabold text-sky-300 mt-0.5">₹0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-tab Switcher + Controls -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+          <button type="button" data-reg-subtab="i" class="reg-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border">📘 आय रजिस्टर (Form 'I')</button>
+          <button type="button" data-reg-subtab="j" class="reg-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border">📗 जे रजिस्टर (Form 'J')</button>
+          <button type="button" data-reg-subtab="share" class="reg-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border">📙 शेअर रजिस्टर (Share)</button>
+        </div>
+
+        <div id="reg-active-meta" class="rounded-xl bg-cyan-50/70 border border-cyan-200 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-cyan-950"></div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="reg-search" type="text" placeholder="फ्लॅट क्र., सभासद नाव, सह-सभासद, सर्टि. क्र., शेअर क्र., वारसदार किंवा ठराव क्र. शोधा..." class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          <button id="btn-reg-clear-search" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0">साफ करा</button>
+        </div>
+
+        <div id="reg-filter-pills" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 tab-scroll"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span id="reg-count-text">नोंदी लोड होत आहेत...</span>
+          <span id="reg-role-note" class="text-[11px] font-semibold"></span>
+        </div>
+
+        <div id="reg-table-wrap" class="overflow-x-auto rounded-xl border border-slate-200"></div>
+      </div>
+
+      <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 leading-relaxed">
+        <strong>वैधानिक सूचना:</strong> नमुना 'I' रजिस्टर (नियम ३२ / उपविधी ३३ व ६८), नमुना 'J' यादी (नियम ३३ / उपविधी ६८) व शेअर रजिस्टर (उपविधी ९, १० व ३८) मध्ये सभासदांचे खाजगी मोबाईल क्रमांक/PIN दाखवलेले नाहीत. प्रत्येक नोंदीत <strong>'✏️ नोंद बदला'</strong> बटण फक्त ॲडमिनला दिसते; शेअर हस्तांतरण किंवा सह-सभासद नाव नोंद करण्यासाठी <strong>‘शेअर नाव नोंद’</strong> सुविधा वापरा — तिची नोंद आपोआप शेअर रजिस्टरमध्ये येते.
+      </div>
+    </section>
+
   </main>
+
+  <!-- MODAL: ADMIN EDIT STATUTORY REGISTER ENTRY (I / J / SHARE REGISTER) -->
+  <div id="modal-register-entry" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-3xl w-full p-4 sm:p-5 shadow-2xl my-auto max-h-[94vh] flex flex-col">
+      <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 shrink-0">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">✏️ वैधानिक रजिस्टर नोंद संपादन</h3>
+          <p id="re-modal-subtitle" class="text-xs text-slate-500 mt-0.5">फ्लॅट माहिती</p>
+        </div>
+        <button data-close="modal-register-entry" type="button" class="close-modal-btn text-slate-400 hover:text-slate-600 text-2xl font-bold leading-none px-1.5">&times;</button>
+      </div>
+      <form id="form-register-entry" class="overflow-y-auto flex-1 py-3 space-y-4">
+        <input id="re-flat" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">सदस्य नोंदणी क्र. (Reg. No.)</label>
+            <input id="re-regNo" type="text" placeholder="उदा. 01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">सभासद वर्ग (Class)</label>
+            <select id="re-memberClass" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+              <option value="सक्रिय सभासद">सक्रिय सभासद (Active / Ordinary)</option>
+              <option value="सह-सभासद">सह-सभासद (Associate)</option>
+              <option value="नाममात्र सभासद">नाममात्र सभासद (Nominal)</option>
+              <option value="सभासदत्व समाप्त">सभासदत्व समाप्त (Ceased)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रवेश दिनांक (Admission Date)</label>
+            <input id="re-admissionDate" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रवेश ठराव क्र. (Resolution No.)</label>
+            <input id="re-admissionResolution" type="text" placeholder="उदा. MC/2024/04" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रवेश शुल्क (₹ Entrance Fee)</label>
+            <input id="re-entranceFee" type="number" min="0" step="1" placeholder="100" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">प्रति शेअर मूल्य (₹ Face Value)</label>
+            <input id="re-shareFaceValue" type="number" min="1" step="1" placeholder="50" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-3">
+          <div class="text-xs font-extrabold text-slate-800">📙 शेअर तपशील (Share Register)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">सर्टि. क्र. (Cert No.)</label>
+              <input id="re-certNo" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">शेअर संख्या (उदा. 10 / TEN)</label>
+              <input id="re-shareCount" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">शेअर क्र. पासून (From)</label>
+              <input id="re-shareFrom" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">शेअर क्र. पर्यंत (To)</label>
+              <input id="re-shareTo" type="text" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">शेअर वाटप दिनांक (Allotment / Cert Date)</label>
+              <input id="re-certDate" type="text" placeholder="उदा. 2014-08-15 किंवा 15/08/2014" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+            <div class="col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">वाटप ठराव क्र. (Allotment Resolution)</label>
+              <input id="re-allotmentResolution" type="text" placeholder="उदा. AGM/01" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">पत्ता (Address — I & J Register)</label>
+            <input id="re-address" type="text" placeholder="शिवसाई संकुल बी विंग, विरार (पूर्व)" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">व्यवसाय / नोकरी (Occupation)</label>
+            <input id="re-occupation" type="text" placeholder="उदा. नोकरी / व्यवसाय" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">वय / जन्मदिनांक (Age / DOB)</label>
+            <input id="re-memberAge" type="text" placeholder="उदा. 42 वर्षे" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">सभासदत्व समाप्ती दिनांक (लागू असल्यास)</label>
+            <input id="re-cessationDate" type="date" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">समाप्ती कारण (Reason for Cessation)</label>
+            <input id="re-cessationReason" type="text" placeholder="उदा. फ्लॅट विक्री / हस्तांतरण / मृत्यू" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">वैधानिक शेरा (Remarks)</label>
+            <textarea id="re-registerRemark" rows="2" placeholder="इतर कोणतीही अधिकृत नोंद..." class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-200">
+          <button data-close="modal-register-entry" type="button" class="close-modal-btn px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">रद्द करा</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-extrabold shadow-xs">💾 क्लाउडवर सेव्ह करा</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL: INTERACTIVE BYE-LAW FORM VIEWER, AUTO-FILL EDITOR & PDF DOWNLOAD -->
   <div id="modal-byelaw-form-editor" class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-2 sm:p-4 z-50 overflow-y-auto">
@@ -3564,6 +3750,10 @@
             <span class="text-xl leading-none">📋</span>
             <span class="text-[11px] font-bold text-center leading-tight">उपविधी फॉर्म</span>
             <span id="sheet-forms-badge" class="hidden absolute top-2 right-2 px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold leading-none">0</span>
+          </button>
+          <button type="button" data-sheet-tab="registers" class="mob-sheet-tab flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-cyan-50/80 hover:bg-cyan-100 border border-cyan-200/80 text-cyan-950 active:scale-95 transition">
+            <span class="text-xl leading-none">📚</span>
+            <span class="text-[11px] font-bold text-center leading-tight">I / J / शेअर रजि.</span>
           </button>
           <button type="button" id="btn-sheet-share-transfer" class="mob-proxy-btn relative flex flex-col items-center justify-center gap-1.5 p-3 min-h-[76px] rounded-2xl bg-rose-50/80 hover:bg-rose-100 border border-rose-200 text-rose-950 active:scale-95 transition">
             <span class="text-xl leading-none">✍️</span>
@@ -17782,6 +17972,7 @@
       if (typeof window.updateShareTransferBadges === 'function') window.updateShareTransferBadges();
       if (typeof window.renderSocietyByeLaws === 'function') window.renderSocietyByeLaws();
       if (typeof window.renderByeLawForms === 'function') window.renderByeLawForms();
+      if (typeof window.renderStatutoryRegisters === 'function') window.renderStatutoryRegisters();
       if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
       if (typeof syncMobileNavUI === 'function') syncMobileNavUI();
     }
@@ -25879,6 +26070,597 @@
           document.body.appendChild(a);
           a.click();
           a.remove();
+        });
+      })();
+
+      // ================= STATUTORY REGISTERS: I-REGISTER, J-REGISTER & SHARE REGISTER =================
+      (function initStatutoryRegistersModule() {
+        const REG_SOC_NAME = 'शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड';
+        const REG_SOC_NO = 'TNA/VSI/HSG/(TC)/26019/2014';
+        const REG_SOC_ADDR = 'स.नं. 226, हि.नं. 4 (भाग), मनवेलपाडा रोड, संतनगर, विरार (पूर्व), जि. पालघर';
+        const SHARE_WORD_TO_NUM = {
+          ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5,
+          SIX: 6, SEVEN: 7, EIGHT: 8, NINE: 9, TEN: 10,
+          ELEVEN: 11, TWELVE: 12, FIFTEEN: 15, TWENTY: 20
+        };
+        const REGISTER_META = {
+          i: {
+            title: "आय रजिस्टर (नमुना 'I' — सभासद नोंदवही)",
+            enTitle: "REGISTER OF MEMBERS — FORM 'I' (Rule 32 / Bye-Laws 33 & 68)",
+            desc: 'सोसायटीतील प्रत्येक सभासदाचा संपूर्ण वैधानिक तपशील — पत्ता, व्यवसाय, प्रवेश दिनांक, ठराव क्र., प्रवेश शुल्क, शेअर रक्कम, वारसदार व समाप्ती नोंद.'
+          },
+          j: {
+            title: "जे रजिस्टर (नमुना 'J' — सभासद यादी)",
+            enTitle: "LIST OF MEMBERS — FORM 'J' (Rule 33 / Bye-Law 68)",
+            desc: 'सहकार विभाग व निवडणूक/वार्षिक सर्वसाधारण सभेसाठी आवश्यक संक्षिप्त अधिकृत सभासद यादी.'
+          },
+          share: {
+            title: 'शेअर रजिस्टर (Share Register)',
+            enTitle: 'REGISTER OF SHARES — (Bye-Laws 9, 10 & 38)',
+            desc: 'प्रत्येक फ्लॅटचे शेअर सर्टिफिकेट क्र., शेअर संख्या, अनुक्रमांक (From–To), दर्शनी मूल्य, वाटप तारीख व सर्व हस्तांतरण/सह-सभासद नाव नोंदीचा संपूर्ण इतिहास.'
+          }
+        };
+        const FILTERS = ['सर्व', 'सक्रिय', 'सह-सभासद', 'वारसदार नोंद', 'वारसदार बाकी', 'हस्तांतरित'];
+        let activeSub = 'i';
+        let activeFilter = 'सर्व';
+
+        function parseShareNum(raw) {
+          const s = String(raw || 'TEN').trim().toUpperCase();
+          if (/^\d+$/.test(s)) return Math.max(0, parseInt(s, 10));
+          if (SHARE_WORD_TO_NUM[s]) return SHARE_WORD_TO_NUM[s];
+          return 10;
+        }
+
+        function enrichMember(m, idx) {
+          const flatNum = parseInt(m.flat, 10) || (idx + 1);
+          const regNo = String(m.regNo || String(flatNum).padStart(2, '0'));
+          const certNo = String(m.certNo || String(flatNum).padStart(2, '0'));
+          const shareCountRaw = String(m.shareCount || 'TEN').trim();
+          const shareQty = parseShareNum(shareCountRaw);
+          const shareFrom = String(m.shareFrom || String((flatNum - 1) * 10 + 1).padStart(3, '0'));
+          const shareTo = String(m.shareTo || String(flatNum * 10).padStart(3, '0'));
+          const faceValue = Number(m.shareFaceValue) > 0 ? Number(m.shareFaceValue) : 50;
+          const shareTotal = shareQty * faceValue;
+          const entranceFee = (m.entranceFee !== undefined && m.entranceFee !== '' && m.entranceFee !== null) ? Number(m.entranceFee) : 100;
+          const memberClass = String(m.memberClass || (m.cessationDate ? 'सभासदत्व समाप्त' : 'सक्रिय सभासद'));
+          const nomInfo = (typeof getEffectiveNomineeInfo === 'function')
+            ? getEffectiveNomineeInfo(m)
+            : { hasNominee: Boolean(String(m.nomineeName || '').trim()), name: m.nomineeName || '', relation: m.nomineeRelation || '', sharePct: m.nomineeSharePct || '100%' };
+          const endorsements = Array.isArray(m.shareEndorsements) ? m.shareEndorsements : [];
+          const address = String(m.address || `फ्लॅट क्र. B/${m.flat}, ${REG_SOC_ADDR}`);
+          return {
+            raw: m,
+            srNo: idx + 1,
+            flat: String(m.flat || ''),
+            name: String(m.name || ''),
+            coOwnerName: String(m.coOwnerName || ''),
+            regNo,
+            certNo,
+            shareCountRaw,
+            shareQty,
+            shareFrom,
+            shareTo,
+            faceValue,
+            shareTotal,
+            entranceFee,
+            memberClass,
+            admissionDate: String(m.admissionDate || m.certDate || ''),
+            admissionResolution: String(m.admissionResolution || ''),
+            certDate: String(m.certDate || m.admissionDate || ''),
+            allotmentResolution: String(m.allotmentResolution || ''),
+            address,
+            occupation: String(m.occupation || ''),
+            memberAge: String(m.memberAge || ''),
+            billableArea: String(m.billableArea || ''),
+            nomInfo,
+            endorsements,
+            cessationDate: String(m.cessationDate || ''),
+            cessationReason: String(m.cessationReason || ''),
+            registerRemark: String(m.registerRemark || '')
+          };
+        }
+
+        function getEnrichedList() {
+          const base = typeof getSortedMembers === 'function' ? getSortedMembers() : (state.members || []);
+          return base.map((m, i) => enrichMember(m, i));
+        }
+
+        function getFilteredRows(allRows) {
+          const q = (document.getElementById('reg-search')?.value || '').trim().toLowerCase();
+          return allRows.filter(r => {
+            if (activeFilter === 'सक्रिय' && r.memberClass === 'सभासदत्व समाप्त') return false;
+            if (activeFilter === 'सह-सभासद' && !r.coOwnerName) return false;
+            if (activeFilter === 'वारसदार नोंद' && !r.nomInfo.hasNominee) return false;
+            if (activeFilter === 'वारसदार बाकी' && r.nomInfo.hasNominee) return false;
+            if (activeFilter === 'हस्तांतरित' && r.endorsements.length === 0) return false;
+            if (!q) return true;
+            const endTxt = r.endorsements.map(e => `${e.fromName || ''} ${e.toName || ''} ${e.typeLabel || ''} ${e.resolutionNo || ''} ${e.date || ''}`).join(' ');
+            const hay = `${r.flat} B/${r.flat} ${r.regNo} ${r.name} ${r.coOwnerName} ${r.certNo} ${r.shareFrom} ${r.shareTo} ${r.memberClass} ${r.nomInfo.name} ${r.admissionDate} ${r.admissionResolution} ${r.allotmentResolution} ${r.address} ${r.occupation} ${r.registerRemark} ${endTxt}`.toLowerCase();
+            return hay.includes(q);
+          });
+        }
+
+        function fmtDisplayDate(dStr) {
+          if (!dStr) return '—';
+          const s = String(dStr).trim();
+          const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+          if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+          return s;
+        }
+
+        function renderEndorsementsHtml(list, compact) {
+          if (!list.length) return `<span class="${compact ? 'text-slate-400' : 'text-[11px] text-slate-400'}">मूळ धारक (बदल नाही)</span>`;
+          return list.map(e => {
+            const line = `${fmtDisplayDate(e.date)} • ${e.typeLabel || 'नोंद'}: ${e.fromName || ''} → ${e.toName || ''}${e.resolutionNo ? ' (ठराव: ' + e.resolutionNo + ')' : ''}`;
+            return `<div class="${compact ? 'margin-bottom:2px;font-size:9px;' : 'text-[10.5px] bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 mb-1 text-amber-950'}">${escapeHtml(line)}</div>`;
+          }).join('');
+        }
+
+        function renderRegisterTable(rows) {
+          const wrap = document.getElementById('reg-table-wrap');
+          if (!wrap) return;
+          const H = escapeHtml;
+          const adminMode = isAdmin();
+
+          if (!rows.length) {
+            wrap.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">या फिल्टर/शोधासाठी कोणतीही नोंद आढळली नाही.</div>`;
+            return;
+          }
+
+          if (activeSub === 'i') {
+            wrap.innerHTML = `
+              <table class="w-full min-w-[1120px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="p-2.5 border-r border-slate-700 font-bold">क्र. / नोंद क्र.</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">फ्लॅट / वर्ग</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">सभासदाचे पूर्ण नाव व सह-सभासद</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">पत्ता / व्यवसाय / वय</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">प्रवेश दिनांक व ठराव</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">शुल्क / शेअर मूल्य</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">सर्टि. व शेअर क्र.</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">वारसदार (Nominee)</th>
+                    <th class="p-2.5 border-r border-slate-700 font-bold">समाप्ती / शेरा</th>
+                    ${adminMode ? `<th class="p-2.5 font-bold text-center">कृती</th>` : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-cyan-50/40 align-top">
+                      <td class="p-2.5 border-r border-slate-200 font-bold text-slate-700">${r.srNo}<div class="text-[10px] text-slate-500">नोंद: ${H(r.regNo)}</div></td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                        <div class="font-extrabold text-teal-800">B/${H(r.flat)}</div>
+                        <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded text-[10px] font-bold ${r.memberClass === 'सभासदत्व समाप्त' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-50 text-emerald-800'}">${H(r.memberClass)}</span>
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200">
+                        <div class="font-extrabold text-slate-900">${H(r.name)}</div>
+                        ${r.coOwnerName ? `<div class="text-[11px] font-semibold text-indigo-700 mt-0.5">सह-सभासद: ${H(r.coOwnerName)}</div>` : ''}
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200 max-w-[200px]">
+                        <div class="text-[11px] text-slate-700 leading-snug">${H(r.address)}</div>
+                        ${(r.occupation || r.memberAge) ? `<div class="text-[10px] text-slate-500 mt-0.5">${H(r.occupation || '—')} ${r.memberAge ? '• ' + H(r.memberAge) : ''}</div>` : ''}
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                        <div class="font-semibold">${H(fmtDisplayDate(r.admissionDate))}</div>
+                        ${r.admissionResolution ? `<div class="text-[10px] text-slate-500">ठराव: ${H(r.admissionResolution)}</div>` : ''}
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                        <div>प्रवेश: <strong>₹${r.entranceFee}</strong></div>
+                        <div class="text-[11px] text-teal-800">शेअर: <strong>₹${r.shareTotal}</strong> (${r.shareQty})</div>
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                        <div class="font-bold">क्र. ${H(r.certNo)}</div>
+                        <div class="text-[10.5px] text-slate-600">${H(r.shareFrom)} ते ${H(r.shareTo)}</div>
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200">
+                        ${r.nomInfo.hasNominee
+                          ? `<div class="font-bold text-emerald-800">${H(r.nomInfo.name)}</div><div class="text-[10px] text-slate-500">${H(r.nomInfo.relation || '—')} (${H(r.nomInfo.sharePct || '100%')})</div>`
+                          : `<span class="text-[10.5px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">नोंद बाकी</span>`}
+                      </td>
+                      <td class="p-2.5 border-r border-slate-200 max-w-[160px]">
+                        ${r.cessationDate ? `<div class="text-[10.5px] font-bold text-rose-700">समाप्त: ${H(fmtDisplayDate(r.cessationDate))}</div>` : ''}
+                        ${r.cessationReason ? `<div class="text-[10px] text-rose-600">${H(r.cessationReason)}</div>` : ''}
+                        <div class="text-[10.5px] text-slate-600">${H(r.registerRemark || (!r.cessationDate ? '—' : ''))}</div>
+                      </td>
+                      ${adminMode ? `<td class="p-2.5 text-center whitespace-nowrap"><button type="button" data-reg-edit="${H(r.flat)}" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold">✏️ नोंद बदला</button></td>` : ''}
+                    </tr>`).join('')}
+                </tbody>
+              </table>`;
+            return;
+          }
+
+          if (activeSub === 'j') {
+            wrap.innerHTML = `
+              <table class="w-full min-w-[920px] text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-teal-800 text-white">
+                    <th class="p-2.5 border-r border-teal-700 font-bold">अ.क्र.</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">फ्लॅट क्र.</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">सभासदाचे पूर्ण नाव</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">सह-सभासद नाव</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">वर्ग (Class)</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">पत्ता</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">सर्टि. व शेअर्स</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">प्रवेश दिनांक</th>
+                    <th class="p-2.5 border-r border-teal-700 font-bold">स्थिती / शेरा</th>
+                    ${adminMode ? `<th class="p-2.5 font-bold text-center">कृती</th>` : ''}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-teal-50/40 align-top">
+                      <td class="p-2.5 border-r border-slate-200 font-bold">${r.srNo}</td>
+                      <td class="p-2.5 border-r border-slate-200 font-extrabold text-teal-800 whitespace-nowrap">B/${H(r.flat)}</td>
+                      <td class="p-2.5 border-r border-slate-200 font-extrabold text-slate-900">${H(r.name)}</td>
+                      <td class="p-2.5 border-r border-slate-200 text-indigo-800 font-semibold">${H(r.coOwnerName || '—')}</td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">${H(r.memberClass)}</td>
+                      <td class="p-2.5 border-r border-slate-200 max-w-[210px] text-[11px] text-slate-700">${H(r.address)}</td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">क्र. ${H(r.certNo)} (${r.shareQty})<div class="text-[10px] text-slate-500">${H(r.shareFrom)}–${H(r.shareTo)}</div></td>
+                      <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">${H(fmtDisplayDate(r.admissionDate))}</td>
+                      <td class="p-2.5 border-r border-slate-200 max-w-[150px] text-[11px]">
+                        ${r.cessationDate ? `<span class="text-rose-700 font-bold">समाप्त (${H(fmtDisplayDate(r.cessationDate))})</span>` : `<span class="text-emerald-700 font-bold">सक्रिय</span>`}
+                        ${r.registerRemark ? `<div class="text-[10px] text-slate-500 mt-0.5">${H(r.registerRemark)}</div>` : ''}
+                      </td>
+                      ${adminMode ? `<td class="p-2.5 text-center whitespace-nowrap"><button type="button" data-reg-edit="${H(r.flat)}" class="px-2.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold">✏️ बदला</button></td>` : ''}
+                    </tr>`).join('')}
+                </tbody>
+              </table>`;
+            return;
+          }
+
+          // Share Register
+          wrap.innerHTML = `
+            <table class="w-full min-w-[1080px] text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-amber-900 text-white">
+                  <th class="p-2.5 border-r border-amber-800 font-bold">सर्टि. क्र.</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">फ्लॅट / क्षेत्रफळ</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">सध्याचे शेअर धारक</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">शेअर संख्या</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">अनुक्रमांक (From–To)</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">दर्शनी मूल्य (₹)</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">वाटप दिनांक व ठराव</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">हस्तांतरण / नाव नोंद इतिहास</th>
+                  <th class="p-2.5 border-r border-amber-800 font-bold">शेरा</th>
+                  ${adminMode ? `<th class="p-2.5 font-bold text-center">कृती</th>` : ''}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${rows.map(r => `
+                  <tr class="hover:bg-amber-50/40 align-top">
+                    <td class="p-2.5 border-r border-slate-200 font-extrabold text-amber-900 whitespace-nowrap">क्र. ${H(r.certNo)}<div class="text-[10px] text-slate-500">नोंद: ${H(r.regNo)}</div></td>
+                    <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                      <div class="font-extrabold text-teal-800">B/${H(r.flat)}</div>
+                      ${r.billableArea ? `<div class="text-[10px] text-slate-500">${H(r.billableArea)}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 border-r border-slate-200">
+                      <div class="font-extrabold text-slate-900">${H(r.name)}</div>
+                      ${r.coOwnerName ? `<div class="text-[11px] font-semibold text-indigo-700 mt-0.5">सह-धारक: ${H(r.coOwnerName)}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 border-r border-slate-200 font-bold text-center whitespace-nowrap">${r.shareQty}<div class="text-[10px] text-slate-500">${H(r.shareCountRaw)}</div></td>
+                    <td class="p-2.5 border-r border-slate-200 font-semibold whitespace-nowrap">${H(r.shareFrom)} ते ${H(r.shareTo)}</td>
+                    <td class="p-2.5 border-r border-slate-200 whitespace-nowrap"><strong>₹${r.shareTotal}</strong><div class="text-[10px] text-slate-500">(₹${r.faceValue} × ${r.shareQty})</div></td>
+                    <td class="p-2.5 border-r border-slate-200 whitespace-nowrap">
+                      <div>${H(fmtDisplayDate(r.certDate))}</div>
+                      ${r.allotmentResolution ? `<div class="text-[10px] text-slate-500">ठराव: ${H(r.allotmentResolution)}</div>` : ''}
+                    </td>
+                    <td class="p-2.5 border-r border-slate-200 max-w-[260px]">${renderEndorsementsHtml(r.endorsements, false)}</td>
+                    <td class="p-2.5 border-r border-slate-200 max-w-[130px] text-[10.5px] text-slate-600">${H(r.registerRemark || '—')}</td>
+                    ${adminMode ? `
+                      <td class="p-2.5 text-center whitespace-nowrap">
+                        <div class="flex flex-col gap-1">
+                          <button type="button" data-reg-edit="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[10.5px] font-bold">✏️ तपशील बदला</button>
+                          <button type="button" data-reg-transfer="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[10.5px] font-bold">✍️ नाव चढवा</button>
+                        </div>
+                      </td>` : ''}
+                  </tr>`).join('')}
+              </tbody>
+            </table>`;
+        }
+
+        function renderStatutoryRegisters() {
+          const sec = document.getElementById('tab-registers');
+          if (!sec) return;
+          const allRows = getEnrichedList();
+          const rows = getFilteredRows(allRows);
+
+          // KPIs
+          const coCount = allRows.filter(r => Boolean(r.coOwnerName)).length;
+          const trCount = allRows.reduce((s, r) => s + r.endorsements.length, 0);
+          const nomCount = allRows.filter(r => r.nomInfo.hasNominee).length;
+          const totalCap = allRows.reduce((s, r) => s + r.shareTotal, 0);
+
+          const kTot = document.getElementById('reg-kpi-total');
+          if (kTot) kTot.textContent = String(allRows.length);
+          const kCo = document.getElementById('reg-kpi-coowner');
+          if (kCo) kCo.textContent = `${coCount} / ${trCount}`;
+          const kNom = document.getElementById('reg-kpi-nominee');
+          if (kNom) kNom.textContent = `${nomCount} / ${allRows.length}`;
+          const kCap = document.getElementById('reg-kpi-capital');
+          if (kCap) kCap.textContent = '₹' + totalCap.toLocaleString('en-IN');
+
+          // Subtab styling
+          document.querySelectorAll('.reg-subtab-btn').forEach(btn => {
+            const active = btn.dataset.regSubtab === activeSub;
+            btn.className = 'reg-subtab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition border ' +
+              (active ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200');
+          });
+
+          const meta = REGISTER_META[activeSub] || REGISTER_META.i;
+          const metaEl = document.getElementById('reg-active-meta');
+          if (metaEl) {
+            metaEl.innerHTML = `
+              <div>
+                <div class="font-extrabold text-cyan-950">${escapeHtml(meta.title)}</div>
+                <div class="text-[11px] font-semibold text-teal-800">${escapeHtml(meta.enTitle)}</div>
+                <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(meta.desc)}</div>
+              </div>`;
+          }
+
+          const pillsEl = document.getElementById('reg-filter-pills');
+          if (pillsEl) {
+            pillsEl.innerHTML = FILTERS.map(f => {
+              const active = activeFilter === f;
+              return `<button type="button" data-reg-filter="${escapeHtml(f)}" class="px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 transition border ${active ? 'bg-teal-700 text-white border-teal-700' : 'bg-slate-50 hover:bg-teal-50 text-slate-700 border-slate-200'}">${escapeHtml(f)}</button>`;
+            }).join('');
+          }
+
+          const cntEl = document.getElementById('reg-count-text');
+          if (cntEl) cntEl.textContent = `एकूण ${allRows.length} पैकी ${rows.length} नोंदी दाखवत आहोत`;
+
+          const roleNote = document.getElementById('reg-role-note');
+          if (roleNote) {
+            roleNote.textContent = isAdmin()
+              ? 'ॲडमिन मोड: तुम्ही कोणतीही वैधानिक नोंद संपादित करू शकता'
+              : 'वाचन मोड (फक्त पाहणे / डाउनलोड — संपादन फक्त ॲडमिनसाठी)';
+          }
+
+          renderRegisterTable(rows);
+        }
+        window.renderStatutoryRegisters = renderStatutoryRegisters;
+
+        function openEditModal(flat) {
+          if (!isAdmin()) return;
+          const m = (state.members || []).find(x => String(x.flat) === String(flat));
+          if (!m) return;
+          const enr = enrichMember(m, 0);
+          document.getElementById('re-flat').value = m.flat;
+          document.getElementById('re-modal-subtitle').textContent = `फ्लॅट B/${m.flat} — ${m.name}${m.coOwnerName ? ' + ' + m.coOwnerName : ''}`;
+          document.getElementById('re-regNo').value = m.regNo || enr.regNo;
+          document.getElementById('re-memberClass').value = m.memberClass || (m.cessationDate ? 'सभासदत्व समाप्त' : 'सक्रिय सभासद');
+          document.getElementById('re-admissionDate').value = /^\d{4}-\d{2}-\d{2}$/.test(String(m.admissionDate || '')) ? m.admissionDate : '';
+          document.getElementById('re-admissionResolution').value = m.admissionResolution || '';
+          document.getElementById('re-entranceFee').value = (m.entranceFee !== undefined && m.entranceFee !== '') ? m.entranceFee : 100;
+          document.getElementById('re-shareFaceValue').value = Number(m.shareFaceValue) > 0 ? m.shareFaceValue : 50;
+          document.getElementById('re-certNo').value = m.certNo || enr.certNo;
+          document.getElementById('re-shareCount').value = m.shareCount || 'TEN';
+          document.getElementById('re-shareFrom').value = m.shareFrom || enr.shareFrom;
+          document.getElementById('re-shareTo').value = m.shareTo || enr.shareTo;
+          document.getElementById('re-certDate').value = m.certDate || '';
+          document.getElementById('re-allotmentResolution').value = m.allotmentResolution || '';
+          document.getElementById('re-address').value = m.address || '';
+          document.getElementById('re-occupation').value = m.occupation || '';
+          document.getElementById('re-memberAge').value = m.memberAge || '';
+          document.getElementById('re-cessationDate').value = /^\d{4}-\d{2}-\d{2}$/.test(String(m.cessationDate || '')) ? m.cessationDate : '';
+          document.getElementById('re-cessationReason').value = m.cessationReason || '';
+          document.getElementById('re-registerRemark').value = m.registerRemark || '';
+          openModal('modal-register-entry');
+        }
+
+        function buildRegisterDocumentHTML(subKey, rows) {
+          const H = escapeHtml;
+          const meta = REGISTER_META[subKey] || REGISTER_META.i;
+          const todayLbl = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+          const totalShares = rows.reduce((s, r) => s + r.shareQty, 0);
+          const totalCapital = rows.reduce((s, r) => s + r.shareTotal, 0);
+          let headHtml = '';
+          let bodyHtml = '';
+
+          if (subKey === 'i') {
+            headHtml = `<tr>
+              <th>क्र.</th><th>नोंद क्र.</th><th>फ्लॅट</th><th>सभासदाचे नाव व सह-सभासद</th><th>पत्ता / व्यवसाय</th>
+              <th>वर्ग</th><th>प्रवेश दि. / ठराव</th><th>प्रवेश शुल्क</th><th>सर्टि. व शेअर्स</th><th>शेअर रक्कम</th><th>वारसदार</th><th>समाप्ती / शेरा</th>
+            </tr>`;
+            bodyHtml = rows.map(r => `<tr>
+              <td>${r.srNo}</td><td>${H(r.regNo)}</td><td><strong>B/${H(r.flat)}</strong></td>
+              <td><strong>${H(r.name)}</strong>${r.coOwnerName ? `<br/>सह-सभासद: ${H(r.coOwnerName)}` : ''}</td>
+              <td>${H(r.address)}${r.occupation ? `<br/>व्यवसाय: ${H(r.occupation)}` : ''}${r.memberAge ? ` (${H(r.memberAge)})` : ''}</td>
+              <td>${H(r.memberClass)}</td>
+              <td>${H(fmtDisplayDate(r.admissionDate))}${r.admissionResolution ? `<br/>ठराव: ${H(r.admissionResolution)}` : ''}</td>
+              <td style="text-align:right;">₹${r.entranceFee}</td>
+              <td>क्र. ${H(r.certNo)}<br/>${H(r.shareFrom)}–${H(r.shareTo)} (${r.shareQty})</td>
+              <td style="text-align:right;">₹${r.shareTotal}</td>
+              <td>${r.nomInfo.hasNominee ? `${H(r.nomInfo.name)} (${H(r.nomInfo.relation || '')})` : '—'}</td>
+              <td>${r.cessationDate ? `समाप्त: ${H(fmtDisplayDate(r.cessationDate))}<br/>` : ''}${H(r.cessationReason || '')} ${H(r.registerRemark || '')}</td>
+            </tr>`).join('');
+          } else if (subKey === 'j') {
+            headHtml = `<tr>
+              <th>अ.क्र.</th><th>फ्लॅट क्र.</th><th>सभासदाचे पूर्ण नाव</th><th>सह-सभासद नाव</th>
+              <th>सभासद वर्ग</th><th>पत्ता</th><th>सर्टि. क्र. व शेअर्स</th><th>प्रवेश दिनांक</th><th>स्थिती / शेरा</th>
+            </tr>`;
+            bodyHtml = rows.map(r => `<tr>
+              <td>${r.srNo}</td><td><strong>B/${H(r.flat)}</strong></td><td><strong>${H(r.name)}</strong></td>
+              <td>${H(r.coOwnerName || '—')}</td><td>${H(r.memberClass)}</td><td>${H(r.address)}</td>
+              <td>क्र. ${H(r.certNo)} (${r.shareQty})<br/>${H(r.shareFrom)}–${H(r.shareTo)}</td>
+              <td>${H(fmtDisplayDate(r.admissionDate))}</td>
+              <td>${r.cessationDate ? `समाप्त (${H(fmtDisplayDate(r.cessationDate))})` : 'सक्रिय'}${r.registerRemark ? ` — ${H(r.registerRemark)}` : ''}</td>
+            </tr>`).join('');
+          } else {
+            headHtml = `<tr>
+              <th>सर्टि. क्र.</th><th>नोंद क्र.</th><th>फ्लॅट</th><th>सध्याचे शेअर धारक</th><th>शेअर संख्या</th>
+              <th>अनुक्रमांक (From–To)</th><th>दर्शनी मूल्य</th><th>वाटप दि. / ठराव</th><th>हस्तांतरण / नाव नोंद इतिहास</th><th>शेरा</th>
+            </tr>`;
+            bodyHtml = rows.map(r => `<tr>
+              <td><strong>${H(r.certNo)}</strong></td><td>${H(r.regNo)}</td><td><strong>B/${H(r.flat)}</strong></td>
+              <td><strong>${H(r.name)}</strong>${r.coOwnerName ? `<br/>सह-धारक: ${H(r.coOwnerName)}` : ''}</td>
+              <td style="text-align:center;">${r.shareQty}</td><td>${H(r.shareFrom)} ते ${H(r.shareTo)}</td>
+              <td style="text-align:right;">₹${r.shareTotal}<br/><span style="font-size:8px;">(₹${r.faceValue}×${r.shareQty})</span></td>
+              <td>${H(fmtDisplayDate(r.certDate))}${r.allotmentResolution ? `<br/>ठराव: ${H(r.allotmentResolution)}` : ''}</td>
+              <td>${r.endorsements.length ? r.endorsements.map(e => `${H(fmtDisplayDate(e.date))} ${H(e.typeLabel || '')}: ${H(e.fromName || '')} → ${H(e.toName || '')}`).join('<br/>') : 'मूळ धारक'}</td>
+              <td>${H(r.registerRemark || '—')}</td>
+            </tr>`).join('');
+          }
+
+          return `
+            <div style="font-family:'Noto Sans Devanagari',Arial,sans-serif;color:#0f172a;padding:12px 14px;font-size:9.5px;line-height:1.35;">
+              <style>
+                .reg-prt-tbl{width:100%;border-collapse:collapse;margin-top:8px;}
+                .reg-prt-tbl th{background:#0f766e;color:#fff;border:1px solid #0f766e;padding:5px 4px;font-size:8.8px;text-align:left;}
+                .reg-prt-tbl td{border:1px solid #94a3b8;padding:4px 4px;font-size:8.6px;vertical-align:top;}
+                .reg-prt-tbl tr:nth-child(even) td{background:#f8fafc;}
+              </style>
+              <div style="text-align:center;border-bottom:2px solid #0f766e;padding-bottom:6px;margin-bottom:6px;">
+                <div style="font-size:15px;font-weight:800;color:#0f766e;">${H(REG_SOC_NAME)}</div>
+                <div style="font-size:9.5px;color:#334155;">नोंदणी क्र.: ${H(REG_SOC_NO)} &nbsp;|&nbsp; ${H(REG_SOC_ADDR)}</div>
+                <div style="margin-top:4px;font-size:12px;font-weight:800;color:#0f172a;">${H(meta.title)}</div>
+                <div style="font-size:9px;color:#475569;">${H(meta.enTitle)} &nbsp;|&nbsp; दिनांक: ${H(todayLbl)}</div>
+              </div>
+              <table class="reg-prt-tbl"><thead>${headHtml}</thead><tbody>${bodyHtml}</tbody></table>
+              <div style="margin-top:8px;display:flex;justify-content:space-between;font-size:9.5px;font-weight:700;">
+                <span>एकूण नोंदी: ${rows.length}</span>
+                <span>एकूण शेअर्स: ${totalShares} &nbsp;|&nbsp; एकूण शेअर भांडवल: ₹${totalCapital.toLocaleString('en-IN')}</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:28px;text-align:center;font-size:9.5px;">
+                <div style="border-top:1px solid #475569;width:150px;padding-top:3px;">खजिनदार (Treasurer)</div>
+                <div style="border-top:1px solid #475569;width:150px;padding-top:3px;">सचिव (Hon. Secretary)</div>
+                <div style="border-top:1px solid #475569;width:150px;padding-top:3px;">अध्यक्ष (Chairman)</div>
+              </div>
+            </div>`;
+        }
+
+        function csvSafeCell(v) {
+          let s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+          if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+          return '"' + s.replace(/"/g, '""') + '"';
+        }
+
+        function exportRegisterCSV(subKey, rows) {
+          let headers = [];
+          let dataRows = [];
+          if (subKey === 'i') {
+            headers = ['अ.क्र.', 'नोंदणी क्र.', 'फ्लॅट', 'सभासदाचे नाव', 'सह-सभासद', 'वर्ग', 'पत्ता', 'व्यवसाय', 'वय', 'प्रवेश दिनांक', 'प्रवेश ठराव', 'प्रवेश शुल्क', 'सर्टि. क्र.', 'शेअर संख्या', 'शेअर पासून', 'शेअर पर्यंत', 'शेअर मूल्य', 'वारसदार नाव', 'नाते', 'समाप्ती दिनांक', 'समाप्ती कारण', 'शेरा'];
+            dataRows = rows.map(r => [r.srNo, r.regNo, 'B/' + r.flat, r.name, r.coOwnerName, r.memberClass, r.address, r.occupation, r.memberAge, fmtDisplayDate(r.admissionDate), r.admissionResolution, r.entranceFee, r.certNo, r.shareQty, r.shareFrom, r.shareTo, r.shareTotal, r.nomInfo.name, r.nomInfo.relation, fmtDisplayDate(r.cessationDate), r.cessationReason, r.registerRemark]);
+          } else if (subKey === 'j') {
+            headers = ['अ.क्र.', 'फ्लॅट', 'सभासदाचे नाव', 'सह-सभासद', 'वर्ग', 'पत्ता', 'सर्टि. क्र.', 'शेअर संख्या', 'शेअर अनुक्रमांक', 'प्रवेश दिनांक', 'स्थिती', 'शेरा'];
+            dataRows = rows.map(r => [r.srNo, 'B/' + r.flat, r.name, r.coOwnerName, r.memberClass, r.address, r.certNo, r.shareQty, `${r.shareFrom}-${r.shareTo}`, fmtDisplayDate(r.admissionDate), r.cessationDate ? 'समाप्त' : 'सक्रिय', r.registerRemark]);
+          } else {
+            headers = ['सर्टि. क्र.', 'नोंदणी क्र.', 'फ्लॅट', 'क्षेत्रफळ', 'धारकाचे नाव', 'सह-धारक', 'शेअर संख्या', 'शेअर पासून', 'शेअर पर्यंत', 'प्रति शेअर मूल्य', 'एकूण मूल्य', 'वाटप दिनांक', 'वाटप ठराव', 'हस्तांतरण इतिहास', 'शेरा'];
+            dataRows = rows.map(r => [r.certNo, r.regNo, 'B/' + r.flat, r.billableArea, r.name, r.coOwnerName, r.shareQty, r.shareFrom, r.shareTo, r.faceValue, r.shareTotal, fmtDisplayDate(r.certDate), r.allotmentResolution, r.endorsements.map(e => `${fmtDisplayDate(e.date)} ${e.typeLabel || ''}: ${e.fromName || ''} -> ${e.toName || ''}`).join(' | '), r.registerRemark]);
+          }
+          const csv = '\uFEFF' + [headers.map(csvSafeCell).join(','), ...dataRows.map(arr => arr.map(csvSafeCell).join(','))].join('\n');
+          const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `Shivsai_${subKey.toUpperCase()}_Register.csv`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('📊 Excel (CSV) फाईल डाउनलोड झाली!');
+        }
+
+        // Wire buttons & events
+        const dashBtn = document.getElementById('btn-dash-registers');
+        if (dashBtn) dashBtn.addEventListener('click', () => switchTab('registers'));
+
+        const searchInp = document.getElementById('reg-search');
+        if (searchInp) searchInp.addEventListener('input', renderStatutoryRegisters);
+        const clearBtn = document.getElementById('btn-reg-clear-search');
+        if (clearBtn) clearBtn.addEventListener('click', () => {
+          if (searchInp) searchInp.value = '';
+          activeFilter = 'सर्व';
+          renderStatutoryRegisters();
+        });
+
+        const pdfBtn = document.getElementById('btn-reg-dl-pdf');
+        if (pdfBtn) pdfBtn.addEventListener('click', () => {
+          const rows = getFilteredRows(getEnrichedList());
+          const html = buildRegisterDocumentHTML(activeSub, rows);
+          exportReliablePdf({
+            mode: 'multipage',
+            orientation: 'landscape',
+            widthPx: 1080,
+            marginMm: 6,
+            filename: `Shivsai_${activeSub.toUpperCase()}_Register.pdf`,
+            html,
+            fallbackPrint: () => printHtmlInHiddenIframe((REGISTER_META[activeSub] || REGISTER_META.i).title, html, '', 'landscape')
+          });
+        });
+
+        const prtBtn = document.getElementById('btn-reg-print');
+        if (prtBtn) prtBtn.addEventListener('click', () => {
+          const rows = getFilteredRows(getEnrichedList());
+          const html = buildRegisterDocumentHTML(activeSub, rows);
+          printHtmlInHiddenIframe((REGISTER_META[activeSub] || REGISTER_META.i).title, html, '', 'landscape');
+        });
+
+        const csvBtn = document.getElementById('btn-reg-export-csv');
+        if (csvBtn) csvBtn.addEventListener('click', () => {
+          const rows = getFilteredRows(getEnrichedList());
+          exportRegisterCSV(activeSub, rows);
+        });
+
+        const tabSec = document.getElementById('tab-registers');
+        if (tabSec) {
+          tabSec.addEventListener('click', (e) => {
+            const subBtn = e.target.closest('[data-reg-subtab]');
+            if (subBtn) {
+              activeSub = subBtn.dataset.regSubtab || 'i';
+              renderStatutoryRegisters();
+              return;
+            }
+            const fltBtn = e.target.closest('[data-reg-filter]');
+            if (fltBtn) {
+              activeFilter = fltBtn.dataset.regFilter || 'सर्व';
+              renderStatutoryRegisters();
+              return;
+            }
+            const edBtn = e.target.closest('[data-reg-edit]');
+            if (edBtn) { openEditModal(edBtn.dataset.regEdit); return; }
+            const trBtn = e.target.closest('[data-reg-transfer]');
+            if (trBtn && typeof window.openShareTransferModal === 'function') {
+              window.openShareTransferModal(trBtn.dataset.regTransfer);
+            }
+          });
+        }
+
+        const editForm = document.getElementById('form-register-entry');
+        if (editForm) editForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          if (!isAdmin()) { showToast('फक्त ॲडमिन वैधानिक नोंद बदलू शकतात.'); return; }
+          const flat = document.getElementById('re-flat').value;
+          const idx = (state.members || []).findIndex(x => String(x.flat) === String(flat));
+          if (idx === -1) return;
+          const updated = {
+            ...state.members[idx],
+            regNo: document.getElementById('re-regNo').value.trim(),
+            memberClass: document.getElementById('re-memberClass').value,
+            admissionDate: document.getElementById('re-admissionDate').value,
+            admissionResolution: document.getElementById('re-admissionResolution').value.trim(),
+            entranceFee: document.getElementById('re-entranceFee').value === '' ? 100 : Number(document.getElementById('re-entranceFee').value),
+            shareFaceValue: Math.max(1, Number(document.getElementById('re-shareFaceValue').value) || 50),
+            certNo: document.getElementById('re-certNo').value.trim(),
+            shareCount: document.getElementById('re-shareCount').value.trim() || 'TEN',
+            shareFrom: document.getElementById('re-shareFrom').value.trim(),
+            shareTo: document.getElementById('re-shareTo').value.trim(),
+            certDate: document.getElementById('re-certDate').value.trim(),
+            allotmentResolution: document.getElementById('re-allotmentResolution').value.trim(),
+            address: document.getElementById('re-address').value.trim(),
+            occupation: document.getElementById('re-occupation').value.trim(),
+            memberAge: document.getElementById('re-memberAge').value.trim(),
+            cessationDate: document.getElementById('re-cessationDate').value,
+            cessationReason: document.getElementById('re-cessationReason').value.trim(),
+            registerRemark: document.getElementById('re-registerRemark').value.trim()
+          };
+          state.members[idx] = updated;
+          saveState();
+          if (typeof recordAuditEvent === 'function') {
+            recordAuditEvent('वैधानिक रजिस्टर अपडेट', `B/${flat} — ${updated.name} (I / J / Share Register)`);
+          }
+          closeModal('modal-register-entry');
+          renderAll();
+          showToast(`✅ फ्लॅट B/${flat} ची वैधानिक रजिस्टर नोंद सेव्ह झाली!`);
         });
       })();
 
