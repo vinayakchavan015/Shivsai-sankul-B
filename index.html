@@ -1459,6 +1459,9 @@
           </div>
         </div>
 
+        <!-- Live Cloud Sync Status Banner for Selected Flat Nomination -->
+        <div id="nom-cloud-status" class="hidden rounded-xl border border-emerald-200 bg-emerald-50/80 px-3.5 py-2 text-xs text-emerald-950 flex flex-wrap items-center justify-between gap-2"></div>
+
         <!-- Collapsible Interactive Form Editor -->
         <div id="nom-editor-panel" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
@@ -10266,6 +10269,9 @@
     let activeTab = 'dashboard';
     let confirmCallback = null;
     let lastLocalSaveAt = 0;
+    let cloudSyncPendingWrites = 0;
+    let lastRemoteAccountingAccess = JSON.parse(JSON.stringify((state && state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {}));
+    let hasReceivedRemoteSnapshot = false;
 
     function updateSyncBadge(connected, label) {
       const badge = document.getElementById('cloud-sync-badge');
@@ -10276,43 +10282,198 @@
         : 'inline-flex items-center gap-1 bg-amber-400/25 text-amber-100 border border-amber-300/40 px-2.5 py-0.5 rounded-full font-medium';
     }
 
-    function saveState(memberAllowedKeys) {
+    function isSafeDotKey(k) {
+      return typeof k === 'string' && k.length > 0 && !/[.\[\]*`~\/]/.test(k);
+    }
+
+    function getFirestoreFieldDelete() {
+      try {
+        if (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore.FieldValue && typeof firebase.firestore.FieldValue.delete === 'function') {
+          return firebase.firestore.FieldValue.delete();
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function applyAccountingAccessDiff(targetPatch, nextMap, prevMap, allowFallbackWholeMap) {
+      const safeNext = (nextMap && typeof nextMap === 'object') ? nextMap : {};
+      const safePrev = (prevMap && typeof prevMap === 'object') ? prevMap : {};
+      const delSentinel = getFirestoreFieldDelete();
+      const allKeys = new Set([...Object.keys(safeNext), ...Object.keys(safePrev)]);
+      let canUseDot = hasReceivedRemoteSnapshot;
+      let changedCount = 0;
+
+      for (const k of allKeys) {
+        const inNext = Object.prototype.hasOwnProperty.call(safeNext, k);
+        const inPrev = Object.prototype.hasOwnProperty.call(safePrev, k);
+        if (inNext && (!inPrev || JSON.stringify(safeNext[k]) !== JSON.stringify(safePrev[k]))) {
+          if (!isSafeDotKey(k)) { canUseDot = false; break; }
+          changedCount++;
+        } else if (!inNext && inPrev) {
+          if (!isSafeDotKey(k) || !delSentinel) { canUseDot = false; break; }
+          changedCount++;
+        }
+      }
+
+      if (!canUseDot) {
+        if (allowFallbackWholeMap) {
+          targetPatch.accountingAccess = safeNext;
+          return true;
+        }
+        return false;
+      }
+
+      if (changedCount === 0) return false;
+      for (const k of allKeys) {
+        const inNext = Object.prototype.hasOwnProperty.call(safeNext, k);
+        const inPrev = Object.prototype.hasOwnProperty.call(safePrev, k);
+        if (inNext && (!inPrev || JSON.stringify(safeNext[k]) !== JSON.stringify(safePrev[k]))) {
+          targetPatch['accountingAccess.' + k] = safeNext[k];
+        } else if (!inNext && inPrev) {
+          targetPatch['accountingAccess.' + k] = delSentinel;
+        }
+      }
+      return true;
+    }
+
+    function normalizeRemoteState(remote) {
+      const fallback = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      const merged = Object.assign({}, fallback, remote);
+      delete merged.adminPin;
+      if (!Array.isArray(merged.polls)) merged.polls = fallback.polls;
+      if (!Array.isArray(merged.complaints)) merged.complaints = fallback.complaints;
+      if (!Array.isArray(merged.committee)) merged.committee = fallback.committee;
+      if (!Array.isArray(merged.tenants)) merged.tenants = fallback.tenants;
+      if (!Array.isArray(merged.maintenance)) merged.maintenance = fallback.maintenance;
+      if (!Array.isArray(merged.notices)) merged.notices = fallback.notices;
+      if (!Array.isArray(merged.transactions)) merged.transactions = fallback.transactions;
+      if (!Array.isArray(merged.authorizedAdminEmails)) merged.authorizedAdminEmails = fallback.authorizedAdminEmails;
+      if (!Array.isArray(merged.auditLog)) merged.auditLog = [];
+      if (!Array.isArray(merged.customRules)) merged.customRules = [];
+      if (!merged.loan || typeof merged.loan !== 'object') merged.loan = fallback.loan;
+      if (!merged.bankDetails || typeof merged.bankDetails !== 'object') merged.bankDetails = fallback.bankDetails;
+      if (!merged.accountingAccess || typeof merged.accountingAccess !== 'object') merged.accountingAccess = {};
+      return merged;
+    }
+
+    function saveState(memberAllowedKeys, opts) {
+      const silentErr = Boolean(opts && opts.silent);
       lastLocalSaveAt = Date.now();
       const cleanState = JSON.parse(JSON.stringify(state));
       delete cleanState.adminPin; // never persist legacy plaintext adminPin
+      if (!cleanState.accountingAccess || typeof cleanState.accountingAccess !== 'object') {
+        cleanState.accountingAccess = {};
+      }
       state = cleanState;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanState));
         if (cleanState.waterTax) localStorage.setItem(WATER_BACKUP_KEY, JSON.stringify(cleanState.waterTax));
       } catch (e) {}
-      if (firestoreDocRef) {
-        try {
-          if (isAdmin()) {
-            firestoreDocRef.set(cleanState, { merge: false })
-              .then(() => updateSyncBadge(true, 'क्लाउड सिंक सक्रिय'))
-              .catch(() => updateSyncBadge(false, 'लोकल मोड (Firestore नियम तपासा)'));
-          } else if (Array.isArray(memberAllowedKeys) && memberAllowedKeys.length > 0) {
-            const SAFE_MEMBER_KEYS = new Set(['polls', 'complaints', 'accountingAccess', 'auditLog']);
-            if (typeof canManageTenants === 'function' && canManageTenants()) {
-              SAFE_MEMBER_KEYS.add('tenants');
-            }
-            const patch = {};
-            memberAllowedKeys.forEach(k => {
-              if (SAFE_MEMBER_KEYS.has(k) && cleanState[k] !== undefined) patch[k] = cleanState[k];
+      if (!firestoreDocRef) return Promise.resolve({ ok: false, offline: true });
+
+      try {
+        if (isAdmin()) {
+          cloudSyncPendingWrites++;
+          const prevAccSnapshot = lastRemoteAccountingAccess;
+          const nextAccSnapshot = cleanState.accountingAccess;
+          let writePromise;
+          if (hasReceivedRemoteSnapshot && typeof firestoreDocRef.update === 'function') {
+            const adminPatch = {};
+            Object.keys(cleanState).forEach(k => {
+              if (k !== 'accountingAccess' && cleanState[k] !== undefined) {
+                adminPatch[k] = cleanState[k];
+              }
             });
-            if (Object.keys(patch).length > 0) {
-              firestoreDocRef.update(patch)
-                .then(() => updateSyncBadge(true, 'क्लाउड सिंक सक्रिय'))
-                .catch(() => {
-                  updateSyncBadge(false, 'लोकल मोड (Firestore नियम तपासा)');
+            applyAccountingAccessDiff(adminPatch, nextAccSnapshot, prevAccSnapshot, true);
+            writePromise = firestoreDocRef.update(adminPatch).catch((err) => {
+              if (err && (err.code === 'not-found' || String(err.message || '').includes('No document'))) {
+                return firestoreDocRef.set(cleanState, { merge: false });
+              }
+              throw err;
+            });
+          } else {
+            writePromise = firestoreDocRef.set(cleanState, { merge: true });
+          }
+          return writePromise
+            .then(() => {
+              cloudSyncPendingWrites = Math.max(0, cloudSyncPendingWrites - 1);
+              lastRemoteAccountingAccess = JSON.parse(JSON.stringify(nextAccSnapshot));
+              hasReceivedRemoteSnapshot = true;
+              updateSyncBadge(true, 'क्लाउड सिंक सक्रिय');
+              return { ok: true };
+            })
+            .catch((err) => {
+              cloudSyncPendingWrites = Math.max(0, cloudSyncPendingWrites - 1);
+              try { console.warn('Admin Firestore sync failed:', err); } catch (e) {}
+              updateSyncBadge(false, 'सिंक अयशस्वी (इंटरनेट/नियम तपासा)');
+              if (!silentErr) {
+                showToast('⚠️ क्लाउडवर सेव्ह झाले नाही — कृपया इंटरनेट कनेक्शन किंवा Firestore नियम तपासा.');
+              }
+              return { ok: false, error: err };
+            });
+        } else if (Array.isArray(memberAllowedKeys) && memberAllowedKeys.length > 0) {
+          const SAFE_MEMBER_KEYS = new Set(['polls', 'complaints', 'accountingAccess', 'auditLog']);
+          if (typeof canManageTenants === 'function' && canManageTenants()) {
+            SAFE_MEMBER_KEYS.add('tenants');
+          }
+          const patch = {};
+          let wantsAcc = false;
+          memberAllowedKeys.forEach(k => {
+            if (!SAFE_MEMBER_KEYS.has(k) || cleanState[k] === undefined) return;
+            if (k === 'accountingAccess') {
+              wantsAcc = true;
+            } else {
+              patch[k] = cleanState[k];
+            }
+          });
+          if (wantsAcc) {
+            applyAccountingAccessDiff(patch, cleanState.accountingAccess, lastRemoteAccountingAccess, true);
+          }
+          if (Object.keys(patch).length > 0) {
+            cloudSyncPendingWrites++;
+            const nextAccCopy = JSON.parse(JSON.stringify(cleanState.accountingAccess));
+            return firestoreDocRef.update(patch)
+              .then(() => {
+                cloudSyncPendingWrites = Math.max(0, cloudSyncPendingWrites - 1);
+                if (wantsAcc) lastRemoteAccountingAccess = nextAccCopy;
+                updateSyncBadge(true, 'क्लाउड सिंक सक्रिय');
+                return { ok: true };
+              })
+              .catch((err) => {
+                cloudSyncPendingWrites = Math.max(0, cloudSyncPendingWrites - 1);
+                try { console.warn('Member Firestore sync failed:', err); } catch (e) {}
+                updateSyncBadge(false, 'सिंक अयशस्वी (इंटरनेट/नियम तपासा)');
+                if (!silentErr) {
                   if (patch.tenants !== undefined) {
                     showToast('⚠️ भाडेकरू बदल लोकल सेव्ह झाले — क्लाउड सिंकसाठी ॲडमिनने सुरक्षा केंद्रातून अपडेटेड Firestore Rules लावावेत.');
+                  } else {
+                    showToast('⚠️ डेटा फक्त या डिव्हाइसवर सेव्ह झाला आहे — इंटरनेट तपासा किंवा पुन्हा सेव्ह करा.');
                   }
-                });
-            }
+                }
+                return { ok: false, error: err };
+              });
           }
-        } catch (e) {}
+        }
+      } catch (e) {
+        try { console.warn('saveState error:', e); } catch (err2) {}
+        return Promise.resolve({ ok: false, error: e });
       }
+      return Promise.resolve({ ok: true, localOnly: true });
+    }
+
+    function applyRemoteSnapshotData(remote, fromServer) {
+      if (!remote || !Array.isArray(remote.members)) return;
+      const mergedRemote = normalizeRemoteState(remote);
+      hasReceivedRemoteSnapshot = true;
+      lastRemoteAccountingAccess = JSON.parse(JSON.stringify(mergedRemote.accountingAccess));
+      state = mergedRemote;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (state.waterTax) localStorage.setItem(WATER_BACKUP_KEY, JSON.stringify(state.waterTax));
+      } catch (e) {}
+      populateMemberLoginDropdown();
+      renderAll();
+      if (fromServer) updateSyncBadge(true, 'क्लाउड सिंक सक्रिय');
     }
 
     function initFirestoreSync() {
@@ -10323,24 +10484,38 @@
       try {
         firestoreDocRef.onSnapshot((doc) => {
           if (doc.exists) {
-            if (Date.now() - lastLocalSaveAt < 4000) return;
-            const remote = doc.data();
-            if (remote && Array.isArray(remote.members)) {
-              if (!Array.isArray(remote.polls)) remote.polls = DEFAULT_DATA.polls;
-              if (!Array.isArray(remote.complaints)) remote.complaints = DEFAULT_DATA.complaints;
-              state = remote;
-              try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-              populateMemberLoginDropdown();
-              renderAll();
-            }
-            updateSyncBadge(true, 'क्लाउड सिंक सक्रिय');
-          } else {
+            // Skip only our own unconfirmed local echo; NEVER drop real remote updates for 4s
+            if (doc.metadata && doc.metadata.hasPendingWrites) return;
+            if (cloudSyncPendingWrites > 0 && (Date.now() - lastLocalSaveAt < 1200)) return;
+            applyRemoteSnapshotData(doc.data(), !(doc.metadata && doc.metadata.fromCache));
+            updateSyncBadge(true, (doc.metadata && doc.metadata.fromCache) ? 'ऑफलाइन कॅश सक्रिय' : 'क्लाउड सिंक सक्रिय');
+          } else if (isAdmin()) {
             firestoreDocRef.set(state)
-              .then(() => updateSyncBadge(true, 'क्लाउड सिंक सक्रिय'))
+              .then(() => {
+                hasReceivedRemoteSnapshot = true;
+                updateSyncBadge(true, 'क्लाउड सिंक सक्रिय');
+              })
               .catch(() => updateSyncBadge(false, 'लोकल मोड'));
+          } else {
+            updateSyncBadge(true, 'क्लाउड कनेक्टेड');
           }
-        }, () => {
+        }, (err) => {
+          try { console.warn('onSnapshot error:', err); } catch (e) {}
           updateSyncBadge(false, 'लोकल मोड (ऑफलाइन)');
+        });
+
+        window.addEventListener('online', () => {
+          try {
+            if (firestoreDocRef && typeof firestoreDocRef.get === 'function') {
+              firestoreDocRef.get({ source: 'server' })
+                .then((snap) => {
+                  if (snap && snap.exists && cloudSyncPendingWrites === 0) {
+                    applyRemoteSnapshotData(snap.data(), true);
+                  }
+                })
+                .catch(() => {});
+            }
+          } catch (e) {}
         });
       } catch (e) {
         updateSyncBadge(false, 'लोकल मोड');
@@ -13246,7 +13421,7 @@
               requestedAt: Date.now()
             };
             state.accountingAccess = map;
-            saveState();
+            saveState(['accountingAccess']);
             renderBlueprints();
             showToast('ब्ल्यूप्रिंट पाहण्यासाठी ॲडमिनकडे परवानगी विनंती पाठवली आहे!');
             return;
@@ -14447,6 +14622,7 @@
     let nomMode = 'member';   // 'member' | 'sample' | 'blank'
     let nomSelectedFlat = '';
     let nomLastFlatKey = '';
+    let nomLastRemoteTs = 0;
     let nomCurrentData = null;
 
     function loadNomDrafts() {
@@ -14461,7 +14637,7 @@
       const map = (typeof getAccAccessMap === 'function') ? getAccAccessMap() : ((state && state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {});
       const out = {};
       Object.keys(map).forEach(k => {
-        if (k.startsWith('__nom_') && map[k] && map[k].type === 'nomination_submitted' && String(map[k].nomineeName || '').trim()) {
+        if (k.startsWith('__nom_') && map[k] && map[k].type === 'nomination_submitted' && (String(map[k].nomineeName || '').trim() || map[k].formData || map[k].formDataByLang)) {
           out[k.slice(6)] = map[k];
         }
       });
@@ -14490,7 +14666,8 @@
           relation: String(sub.nomineeRelation || '').trim(),
           sharePct: String(sub.nomineeSharePct || '100%').trim(),
           lang: sub.lang || 'mr',
-          submittedAt: sub.submittedAt || 0
+          submittedAt: sub.submittedAt || 0,
+          updatedBy: sub.updatedBy || ''
         };
       }
       const drafts = loadNomDrafts();
@@ -14516,45 +14693,70 @@
       if (nomMode !== 'member' || !m || !data) return false;
       const flat = String(m.flat || '');
       if (!flat) return false;
+      const useLang = lang || nomLang || 'mr';
       const firstNom = Array.isArray(data.nominees)
         ? data.nominees.find(n => n && String(n.name || '').trim())
         : null;
-      if (!firstNom) return false;
 
-      const nomName = String(firstNom.name || '').trim();
-      const nomRel = String(firstNom.relation || '').trim();
-      const nomShare = String(firstNom.share || '100%').trim() || '100%';
+      // Save full form snapshot to cloud whenever ANY meaningful data is filled
+      const hasAnyData = Boolean(
+        firstNom ||
+        String(data.w1Name || '').trim() ||
+        String(data.w2Name || '').trim() ||
+        String(data.guardian || '').trim() ||
+        String(data.certDate || '').trim() ||
+        String(data.memberAddress || '').trim()
+      );
+      if (!hasAnyData) return false;
+
+      const cleanForm = JSON.parse(JSON.stringify(data));
+      const nowTs = Date.now();
+      cleanForm._savedAt = nowTs;
 
       const drafts = loadNomDrafts();
-      drafts[flat + '__' + (lang || nomLang || 'mr')] = data;
+      drafts[flat + '__' + useLang] = cleanForm;
       saveNomDrafts(drafts);
 
       const map = getAccAccessMap();
+      const prev = (map['__nom_' + flat] && typeof map['__nom_' + flat] === 'object') ? map['__nom_' + flat] : {};
+      const formDataByLang = (prev.formDataByLang && typeof prev.formDataByLang === 'object') ? { ...prev.formDataByLang } : {};
+      formDataByLang[useLang] = cleanForm;
+
+      const nomName = firstNom ? String(firstNom.name || '').trim() : String(prev.nomineeName || '').trim();
+      const nomRel = firstNom ? String(firstNom.relation || '').trim() : String(prev.nomineeRelation || '').trim();
+      const nomShare = firstNom ? (String(firstNom.share || '100%').trim() || '100%') : String(prev.nomineeSharePct || '').trim();
+
       map['__nom_' + flat] = {
         type: 'nomination_submitted',
         flat,
         nomineeName: nomName,
         nomineeRelation: nomRel,
         nomineeSharePct: nomShare,
-        lang: lang || nomLang || 'mr',
-        submittedAt: Date.now()
+        lang: useLang,
+        formData: cleanForm,
+        formDataByLang,
+        updatedBy: isAdmin() ? 'Admin' : ('B/' + flat),
+        submittedAt: nowTs
       };
+      nomLastRemoteTs = nowTs;
 
-      if (isAdmin() && !String(m.nomineeName || '').trim()) {
+      if (isAdmin() && nomName && !String(m.nomineeName || '').trim()) {
         m.nomineeName = nomName;
         m.nomineeRelation = nomRel;
         m.nomineeSharePct = nomShare;
       }
 
-      saveState(isAdmin() ? undefined : ['accountingAccess']);
+      const writeRes = saveState(isAdmin() ? undefined : ['accountingAccess'], { silent: Boolean(silent) });
       if (!silent) {
         renderAll();
       } else {
         renderAutoReminders();
         renderMembers();
+        if (typeof window.renderStatutoryRegisters === 'function') window.renderStatutoryRegisters();
+        if (typeof window.renderByeLawForms === 'function') window.renderByeLawForms();
         if (typeof syncSmartAgentUI === 'function') syncSmartAgentUI();
       }
-      return true;
+      return writeRes || true;
     }
 
     function getTodayDDMMYYYY(lang) {
@@ -14763,14 +14965,32 @@
       const m = getActiveNomMember();
       const base = buildDefaultNomDataFromMember(m, nomLang);
       if (!ignoreDraft && m) {
+        const flatStr = String(m.flat);
+        const key = flatStr + '__' + nomLang;
         const drafts = loadNomDrafts();
-        const key = String(m.flat) + '__' + nomLang;
-        if (drafts[key]) {
-          const d = drafts[key];
+        const localDraft = drafts[key] || null;
+        const sub = getNomSubmissionMap()[flatStr] || null;
+        let cloudDraft = null;
+        if (sub) {
+          if (sub.formDataByLang && sub.formDataByLang[nomLang]) {
+            cloudDraft = sub.formDataByLang[nomLang];
+          } else if (sub.formData && (!sub.lang || sub.lang === nomLang)) {
+            cloudDraft = sub.formData;
+          }
+        }
+        let picked = null;
+        const localTs = Number((localDraft && localDraft._savedAt) || 0);
+        const cloudTs = Number((cloudDraft && cloudDraft._savedAt) || (sub && sub.submittedAt) || 0);
+        if (cloudDraft && localDraft) {
+          picked = cloudTs >= localTs ? cloudDraft : localDraft;
+        } else {
+          picked = cloudDraft || localDraft;
+        }
+        if (picked) {
           return {
             ...base,
-            ...d,
-            nominees: Array.isArray(d.nominees) && d.nominees.length === 5 ? d.nominees : base.nominees
+            ...picked,
+            nominees: Array.isArray(picked.nominees) && picked.nominees.length === 5 ? picked.nominees : base.nominees
           };
         }
       }
@@ -15146,11 +15366,41 @@
           : 'nom-mode-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       });
 
-      const curFlatKey = nomMode + '__' + nomLang + '__' + ((!isAdmin() && loggedInFlat) ? loggedInFlat : nomSelectedFlat);
-      if (forceReloadData || !nomCurrentData || nomLastFlatKey !== curFlatKey) {
+      const activeFlatStr = (!isAdmin() && loggedInFlat) ? loggedInFlat : nomSelectedFlat;
+      const curFlatKey = nomMode + '__' + nomLang + '__' + activeFlatStr;
+      const subForFlat = (nomMode === 'member' && activeFlatStr) ? (getNomSubmissionMap()[String(activeFlatStr)] || null) : null;
+      const remoteTs = Number((subForFlat && subForFlat.submittedAt) || 0);
+      const edPanel = document.getElementById('nom-editor-panel');
+      const isTypingInNomEditor = Boolean(edPanel && document.activeElement && edPanel.contains(document.activeElement) && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName || ''));
+      const remoteUpdated = Boolean(remoteTs > 0 && remoteTs > nomLastRemoteTs && !isTypingInNomEditor);
+
+      if (forceReloadData || !nomCurrentData || nomLastFlatKey !== curFlatKey || remoteUpdated) {
         nomLastFlatKey = curFlatKey;
+        nomLastRemoteTs = remoteTs;
         nomCurrentData = resolveNomData(false);
         populateNomEditor(nomCurrentData);
+      }
+
+      const nomStatusEl = document.getElementById('nom-cloud-status');
+      if (nomStatusEl) {
+        if (nomMode === 'member' && subForFlat && (subForFlat.submittedAt || subForFlat.nomineeName || subForFlat.formData)) {
+          let dtTxt = '';
+          try {
+            if (subForFlat.submittedAt) {
+              dtTxt = new Date(subForFlat.submittedAt).toLocaleString('en-IN', {
+                day: '2-digit', month: 'short', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', hour12: true
+              });
+            }
+          } catch (e) {}
+          const who = subForFlat.updatedBy || ('B/' + activeFlatStr);
+          const nomLabel = subForFlat.nomineeName ? `मुख्य वारसदार: <strong>${escapeHtml(subForFlat.nomineeName)}</strong>` : 'मसुदा / अपूर्ण फॉर्म सेव्ह';
+          nomStatusEl.innerHTML = `<span>☁️ <strong>फ्लॅट B/${escapeHtml(activeFlatStr)}</strong> — पूर्ण नॉमिनेशन फॉर्म क्लाउडवर सेव्ह आहे (${nomLabel})</span><span class="text-[11px] text-emerald-800 font-semibold">${dtTxt ? escapeHtml(dtTxt) + ' • ' : ''}द्वारा: ${escapeHtml(who)}</span>`;
+          nomStatusEl.classList.remove('hidden');
+        } else {
+          nomStatusEl.classList.add('hidden');
+          nomStatusEl.innerHTML = '';
+        }
       }
       updateNomPreviewOnly();
     }
@@ -16304,7 +16554,7 @@
               requestedAt: Date.now()
             };
             state.accountingAccess = map;
-            saveState();
+            saveState(['accountingAccess']);
             renderNoc(true);
             showToast('NOC प्रमाणपत्रासाठी ॲडमिनकडे परवानगी विनंती पाठवली आहे!');
             return;
@@ -22258,17 +22508,13 @@
             nomAutoSaveTimer = setTimeout(() => {
               const m = getActiveNomMember();
               if (m && nomCurrentData) {
+                nomCurrentData._savedAt = Date.now();
                 const drafts = loadNomDrafts();
                 drafts[String(m.flat) + '__' + nomLang] = nomCurrentData;
                 saveNomDrafts(drafts);
-                const firstNom = Array.isArray(nomCurrentData.nominees)
-                  ? nomCurrentData.nominees.find(n => n && String(n.name || '').trim())
-                  : null;
-                if (firstNom) {
-                  syncNominationSubmission(m, nomCurrentData, nomLang, true);
-                }
+                syncNominationSubmission(m, nomCurrentData, nomLang, true);
               }
-            }, 600);
+            }, 900);
           }
         };
         nomEdPanel.addEventListener('input', handleNomEdit);
@@ -22288,7 +22534,9 @@
       const btnNomSaveDraft = document.getElementById('btn-nom-save-draft');
       if (btnNomSaveDraft) {
         btnNomSaveDraft.addEventListener('click', () => {
+          clearTimeout(nomAutoSaveTimer);
           nomCurrentData = readNomEditorData();
+          nomCurrentData._savedAt = Date.now();
           const m = getActiveNomMember();
           const flatKey = (m ? String(m.flat) : (nomSelectedFlat || 'custom')) + '__' + nomLang;
           const drafts = loadNomDrafts();
@@ -22296,7 +22544,15 @@
           saveNomDrafts(drafts);
           updateNomPreviewOnly();
           const synced = (nomMode === 'member' && m) ? syncNominationSubmission(m, nomCurrentData, nomLang, false) : false;
-          showToast(synced ? '✅ तुमचा नॉमिनेशन फॉर्म जतन झाला व डॅशबोर्डवर अपडेट झाले!' : 'तुमचा नॉमिनेशन फॉर्म ड्राफ्ट जतन झाला!');
+          if (synced && typeof synced.then === 'function') {
+            synced.then((res) => {
+              if (res && res.ok) {
+                showToast('✅ पूर्ण नॉमिनेशन फॉर्म क्लाउडवर सेव्ह झाला — ॲडमिन व सभासद दोघांनाही लगेच दिसेल!');
+              }
+            });
+          } else {
+            showToast(synced ? '✅ तुमचा नॉमिनेशन फॉर्म जतन झाला व डॅशबोर्डवर अपडेट झाले!' : 'तुमचा नॉमिनेशन फॉर्म ड्राफ्ट जतन झाला!');
+          }
         });
       }
 
@@ -22304,16 +22560,37 @@
       if (btnNomSyncMember) {
         btnNomSyncMember.addEventListener('click', () => {
           if (!isAdmin()) return;
+          clearTimeout(nomAutoSaveTimer);
           nomCurrentData = readNomEditorData();
+          nomCurrentData._savedAt = Date.now();
           const m = getActiveNomMember();
           if (!m) { showToast('सभासद नोंद आढळली नाही.'); return; }
-          const firstNom = (nomCurrentData.nominees && nomCurrentData.nominees[0]) || {};
+          const firstNom = (nomCurrentData.nominees && nomCurrentData.nominees.find(n => n && String(n.name || '').trim())) || (nomCurrentData.nominees && nomCurrentData.nominees[0]) || {};
           m.nomineeName = (firstNom.name || '').trim();
           m.nomineeRelation = (firstNom.relation || '').trim();
           m.nomineeSharePct = (firstNom.share || '100%').trim();
+          // Also save full Nomination Form data to cloud so member & all devices stay synced
+          const map = getAccAccessMap();
+          const fl = String(m.flat);
+          const prev = (map['__nom_' + fl] && typeof map['__nom_' + fl] === 'object') ? map['__nom_' + fl] : {};
+          const formDataByLang = (prev.formDataByLang && typeof prev.formDataByLang === 'object') ? { ...prev.formDataByLang } : {};
+          formDataByLang[nomLang] = JSON.parse(JSON.stringify(nomCurrentData));
+          map['__nom_' + fl] = {
+            type: 'nomination_submitted',
+            flat: fl,
+            nomineeName: m.nomineeName,
+            nomineeRelation: m.nomineeRelation,
+            nomineeSharePct: m.nomineeSharePct,
+            lang: nomLang,
+            formData: JSON.parse(JSON.stringify(nomCurrentData)),
+            formDataByLang,
+            updatedBy: 'Admin',
+            submittedAt: Date.now()
+          };
+          nomLastRemoteTs = map['__nom_' + fl].submittedAt;
           saveState();
           renderAll();
-          showToast(`फ्लॅट ${m.flat} चा मुख्य वारसदार सोसायटी नोंदीत अद्ययावत झाला!`);
+          showToast(`✅ फ्लॅट ${m.flat} चा संपूर्ण नॉमिनेशन फॉर्म व मुख्य वारसदार क्लाउडवर सेव्ह झाला!`);
         });
       }
 
@@ -25270,15 +25547,18 @@
 
           Object.entries(map).forEach(([k, v]) => {
             if (!v || typeof v !== 'object') return;
-            if (k.startsWith('__nom_') && v.type === 'nomination_submitted' && String(v.nomineeName || '').trim()) {
+            if (k.startsWith('__nom_') && v.type === 'nomination_submitted' && (String(v.nomineeName || '').trim() || v.formData || v.formDataByLang)) {
               const fl = String(v.flat || k.slice('__nom_'.length));
               if (allowedFlat && fl !== allowedFlat) return;
+              const sumText = String(v.nomineeName || '').trim()
+                ? `वारसदार: ${v.nomineeName} (${v.nomineeRelation || '—'}, ${v.nomineeSharePct || '100%'})`
+                : 'अपूर्ण / मसुदा फॉर्म क्लाउडवर सेव्ह आहे';
               items.push({
                 kind: 'nom',
                 flat: fl,
                 title: 'वारसदार नोंदणी (Form 14)',
-                summary: `वारसदार: ${v.nomineeName} (${v.nomineeRelation || '—'}, ${v.nomineeSharePct || '100%'})`,
-                status: 'सादर',
+                summary: sumText,
+                status: String(v.nomineeName || '').trim() ? 'सादर' : 'मसुदा',
                 at: v.submittedAt ? new Date(v.submittedAt).toISOString() : ''
               });
             } else if (k.startsWith('__share_tr_') && v.type === 'share_transfer' && String(v.newName || '').trim()) {
@@ -25763,7 +26043,7 @@
           delete drafts[`${curForm.id}_${loggedInFlat || 'admin'}`];
           saveDrafts(drafts);
 
-          saveState(isAdmin() ? undefined : ['accountingAccess']);
+          const saveRes = saveState(isAdmin() ? undefined : ['accountingAccess']);
           if (isAdmin() && typeof recordAuditEvent === 'function') {
             recordAuditEvent(isUpdate ? 'फॉर्म रेकॉर्ड अपडेट' : 'फॉर्म रेकॉर्ड सेव्ह', `${curForm.appendix} — ${curForm.title} (${targetFlat === 'OFFICE' ? 'कार्यालय' : 'B/' + targetFlat})`);
           }
@@ -25771,9 +26051,16 @@
           syncEditBanner(savedRec);
           renderByeLawForms();
           if (typeof syncMobileNavUI === 'function') syncMobileNavUI();
-          showToast(isUpdate
-            ? '✅ सेव्ह केलेला फॉर्म रेकॉर्ड अपडेट झाला!'
-            : '✅ फॉर्म कायमस्वरूपी सेव्ह झाला! हा रेकॉर्ड तुम्ही व ॲडमिन भविष्यात कधीही पाहू शकता.');
+          const okMsg = isUpdate
+            ? '✅ सेव्ह केलेला फॉर्म रेकॉर्ड क्लाउडवर अपडेट झाला!'
+            : '✅ फॉर्म क्लाउडवर कायमस्वरूपी सेव्ह झाला! हा रेकॉर्ड तुम्ही व ॲडमिन भविष्यात कधीही पाहू शकता.';
+          if (saveRes && typeof saveRes.then === 'function') {
+            saveRes.then((r) => {
+              if (r && r.ok) showToast(okMsg);
+            });
+          } else {
+            showToast(okMsg);
+          }
         }
 
         function updateSavedRecordStatus(flat, recId, status, remark) {
