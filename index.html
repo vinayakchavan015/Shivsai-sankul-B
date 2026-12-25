@@ -1954,6 +1954,10 @@
         </div>
       </div>
 
+      <!-- Admin Delegation Panel + Delegated Member Active Banner (I / J / Share Register & Share Name Endorsement) -->
+      <div id="reg-mgr-admin-panel" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/80 p-4 space-y-2.5"></div>
+      <div id="reg-mgr-member-banner" class="hidden rounded-2xl border border-emerald-300 bg-emerald-50 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-950"></div>
+
       <!-- Sub-tab Switcher + Controls -->
       <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 space-y-4">
         <div class="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
@@ -1980,7 +1984,7 @@
       </div>
 
       <div class="bg-amber-50/80 rounded-2xl p-4 border border-amber-200 text-xs text-amber-950 leading-relaxed">
-        <strong>वैधानिक सूचना:</strong> नमुना 'I' रजिस्टर (नियम ३२ / उपविधी ३३ व ६८), नमुना 'J' यादी (नियम ३३ / उपविधी ६८) व शेअर रजिस्टर (उपविधी ९, १० व ३८) मध्ये सभासदांचे खाजगी मोबाईल क्रमांक/PIN दाखवलेले नाहीत. प्रत्येक नोंदीत <strong>'✏️ नोंद बदला'</strong> बटण फक्त ॲडमिनला दिसते; शेअर हस्तांतरण किंवा सह-सभासद नाव नोंद करण्यासाठी <strong>‘शेअर नाव नोंद’</strong> सुविधा वापरा — तिची नोंद आपोआप शेअर रजिस्टरमध्ये येते.
+        <strong>वैधानिक सूचना:</strong> नमुना 'I' रजिस्टर (नियम ३२ / उपविधी ३३ व ६८), नमुना 'J' यादी (नियम ३३ / उपविधी ६८) व शेअर रजिस्टर (उपविधी ९, १० व ३८) मध्ये सभासदांचे खाजगी मोबाईल क्रमांक/PIN दाखवलेले नाहीत. प्रत्येक नोंदीत <strong>'✏️ नोंद बदला'</strong> बटण ॲडमिनला व ॲडमिनने परवानगी दिलेल्या सभासदाला दिसते; शेअर हस्तांतरण किंवा सह-सभासद नाव नोंद करण्यासाठी <strong>‘शेअर नाव नोंद’</strong> सुविधा वापरा — तिची नोंद आपोआप शेअर रजिस्टरमध्ये येते.
       </div>
     </section>
 
@@ -2634,7 +2638,11 @@
       </div>
 
       <div class="overflow-y-auto space-y-4 py-3 flex-1">
-        <!-- Admin Pending Requests Queue -->
+        <!-- Admin Delegation Panel & Delegated Member Banner for Share Name Endorsement -->
+        <div id="share-mgr-admin-panel" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/80 p-3.5 space-y-2.5"></div>
+        <div id="share-mgr-member-banner" class="hidden rounded-2xl border border-emerald-300 bg-emerald-50 p-3 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-950"></div>
+
+        <!-- Admin / Delegated Pending Requests Queue -->
         <div id="share-tr-pending-box" class="hidden rounded-2xl border-2 border-amber-300 bg-amber-50/80 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">📩 सभासदांकडून आलेल्या नाव चढवण्याच्या प्रलंबित विनंत्या</h4>
@@ -4067,7 +4075,7 @@
       </div>
 
       <div id="intimation-letter-preview-wrap" class="flex-1 overflow-y-auto mt-3 bg-slate-100/80 p-3 sm:p-4 rounded-xl border border-slate-200">
-        <div id="intimation-letter-print-area" class="bg-white text-slate-900 p-6 sm:p-8 rounded-lg shadow-xs border border-slate-300 max-w-2xl mx-auto text-sm leading-relaxed"></div>
+        <div id="intimation-letter-print-area" class="w-full max-w-[740px] mx-auto"></div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-3 mt-3 border-t border-slate-200 no-print">
@@ -10416,6 +10424,10 @@
           if (typeof canManageTenants === 'function' && canManageTenants()) {
             SAFE_MEMBER_KEYS.add('tenants');
           }
+          if ((typeof canManageRegisters === 'function' && canManageRegisters()) ||
+              (typeof canManageShareTransfer === 'function' && canManageShareTransfer())) {
+            SAFE_MEMBER_KEYS.add('members');
+          }
           const patch = {};
           let wantsAcc = false;
           memberAllowedKeys.forEach(k => {
@@ -10446,6 +10458,8 @@
                 if (!silentErr) {
                   if (patch.tenants !== undefined) {
                     showToast('⚠️ भाडेकरू बदल लोकल सेव्ह झाले — क्लाउड सिंकसाठी ॲडमिनने सुरक्षा केंद्रातून अपडेटेड Firestore Rules लावावेत.');
+                  } else if (patch.members !== undefined) {
+                    showToast('⚠️ रजिस्टर / शेअर नाव बदल लोकल सेव्ह झाले — क्लाउड सिंकसाठी ॲडमिनने सुरक्षा केंद्रातून अपडेटेड Firestore Rules लावावेत.');
                   } else {
                     showToast('⚠️ डेटा फक्त या डिव्हाइसवर सेव्ह झाला आहे — इंटरनेट तपासा किंवा पुन्हा सेव्ह करा.');
                   }
@@ -10677,7 +10691,7 @@
         "      allow create, delete: if isVerifiedAdmin();",
         "      allow update: if isVerifiedAdmin()",
         "        || request.resource.data.diff(resource.data).affectedKeys()",
-        "             .hasOnly(['polls', 'complaints', 'accountingAccess', 'auditLog', 'tenants']);",
+        "             .hasOnly(['polls', 'complaints', 'accountingAccess', 'auditLog', 'tenants', 'members']);",
         "    }",
         "",
         "    // इतर सर्व पथ डीफॉल्टनुसार बंद (Deny All)",
@@ -10832,9 +10846,59 @@
       return !isAdmin() && canManageTenants();
     }
 
+    function getRegMgrAccessMap() {
+      const map = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
+      const out = {};
+      Object.keys(map).forEach(k => {
+        if (k.startsWith('__rmgr_') && map[k] && typeof map[k] === 'object') {
+          out[k.slice(7)] = map[k];
+        }
+      });
+      return out;
+    }
+
+    function canManageRegisters() {
+      if (isAdmin()) return true;
+      if (!loggedInFlat) return false;
+      const entry = getRegMgrAccessMap()[String(loggedInFlat)];
+      if (!entry || entry.rmgrStatus !== 'approved') return false;
+      if (entry.permanent) return true;
+      return Number(entry.expiresAt || 0) > Date.now();
+    }
+
+    function isDelegatedRegisterManager() {
+      return !isAdmin() && canManageRegisters();
+    }
+
+    function getShareMgrAccessMap() {
+      const map = (state.accountingAccess && typeof state.accountingAccess === 'object') ? state.accountingAccess : {};
+      const out = {};
+      Object.keys(map).forEach(k => {
+        if (k.startsWith('__smgr_') && map[k] && typeof map[k] === 'object') {
+          out[k.slice(7)] = map[k];
+        }
+      });
+      return out;
+    }
+
+    function canManageShareTransfer() {
+      if (isAdmin()) return true;
+      if (!loggedInFlat) return false;
+      const entry = getShareMgrAccessMap()[String(loggedInFlat)];
+      if (!entry || entry.smgrStatus !== 'approved') return false;
+      if (entry.permanent) return true;
+      return Number(entry.expiresAt || 0) > Date.now();
+    }
+
+    function isDelegatedShareManager() {
+      return !isAdmin() && canManageShareTransfer();
+    }
+
     function applyRoleUI() {
       const admin = isAdmin();
       const tenantMgr = canManageTenants();
+      const regMgr = canManageRegisters();
+      const shareMgr = canManageShareTransfer();
       const badge = document.getElementById('role-badge');
       const banner = document.getElementById('member-readonly-banner');
 
@@ -10842,8 +10906,12 @@
         badge.textContent = 'ॲडमिन मोड (पूर्ण अधिकार)';
         badge.className = 'inline-flex items-center gap-1 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full font-bold';
         banner.classList.add('hidden');
-      } else if (tenantMgr) {
-        badge.textContent = `सभासद: B/${loggedInFlat} (भाडेकरू संपादक)`;
+      } else if (tenantMgr || regMgr || shareMgr) {
+        const roles = [];
+        if (tenantMgr) roles.push('भाडेकरू');
+        if (regMgr) roles.push('रजिस्टर');
+        if (shareMgr) roles.push('शेअर नाव');
+        badge.textContent = `सभासद: B/${loggedInFlat} (${roles.join(' / ')} संपादक)`;
         badge.className = 'inline-flex items-center gap-1 bg-emerald-400 text-slate-950 px-2.5 py-0.5 rounded-full font-bold';
         banner.classList.remove('hidden');
       } else {
@@ -15686,9 +15754,11 @@
             if (prop === 'width' && tag === 'img') { out.style.width = val; }
             return;
           }
-          if (prop === 'overflow' && opts && opts.expandScrollable) {
-            out.style.overflow = 'visible';
-            return;
+          if (prop === 'overflow' && tag !== 'img' && tag !== 'svg') {
+            if ((opts && opts.expandScrollable) || val === 'hidden' || val === 'clip' || val === 'auto' || val === 'scroll') {
+              out.style.overflow = 'visible';
+              return;
+            }
           }
           if (prop === 'position' && (val === 'sticky' || val === 'fixed')) {
             out.style.position = 'static';
@@ -15813,11 +15883,12 @@
       }
     }
 
-    // Mount standalone HTML inside a clean isolated iframe (no app DOM, no Tailwind v4 oklch styles, no scroll offset!)
+    // Mount standalone HTML inside a clean isolated iframe (no app DOM, no Tailwind v4 oklch styles, no offscreen culling!)
     function createIsolatedPdfFrame(widthPx, bodyHtml) {
       const iframe = document.createElement('iframe');
       iframe.setAttribute('aria-hidden', 'true');
-      iframe.style.cssText = `position:fixed;left:-14000px;top:0;width:${widthPx + 40}px;height:1400px;border:0;margin:0;padding:0;background:#ffffff;pointer-events:none;z-index:-1;`;
+      // Keep at viewport (0,0) directly behind the opaque z-index:100000 loading curtain so mobile/desktop browsers never cull offscreen tiles or throttle font decoding
+      iframe.style.cssText = `position:fixed;left:0;top:0;width:${widthPx + 40}px;height:1200px;border:0;margin:0;padding:0;background:#ffffff;pointer-events:none;z-index:99990;visibility:visible;opacity:1;`;
       document.body.appendChild(iframe);
       const win = iframe.contentWindow;
       const doc = iframe.contentDocument || win.document;
@@ -15829,8 +15900,9 @@
         'html,body{margin:0;padding:0;background:#ffffff;color:#0f172a;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;overflow:visible;-webkit-text-size-adjust:100%;}' +
         '*{box-sizing:border-box;}' +
         '#pdf-clip-viewport{position:relative;margin:0;padding:0;background:#ffffff;overflow:visible;}' +
-        '#pdf-reliable-stage{display:flow-root;position:relative;left:0;top:0;width:' + widthPx + 'px;margin:0;padding:0;background:#ffffff;color:#0f172a;overflow:visible;}' +
+        '#pdf-reliable-stage{display:flow-root;position:relative;left:0;top:0;width:' + widthPx + 'px;margin:0;padding:0 0 16px 0;background:#ffffff;color:#0f172a;overflow:visible;word-wrap:break-word;overflow-wrap:break-word;}' +
         'img{max-width:100%;}' +
+        'table{border-collapse:collapse;}' +
         '</style><' + '/head><' + 'body>' +
         '<div id="pdf-clip-viewport" style="width:' + widthPx + 'px;">' +
         '<div id="pdf-reliable-stage">' + (bodyHtml || '') + '</div>' +
@@ -15844,8 +15916,10 @@
     }
 
     async function captureIframeNodeSafe(doc, targetEl, widthPx, heightPx) {
-      const w = Math.max(200, Math.ceil(widthPx));
-      const h = Math.max(60, Math.ceil(heightPx));
+      const measuredW = Math.ceil(Math.max(widthPx || 0, targetEl.scrollWidth || 0, targetEl.offsetWidth || 0));
+      const measuredH = Math.ceil(Math.max(heightPx || 0, targetEl.scrollHeight || 0, targetEl.offsetHeight || 0));
+      const w = Math.max(200, measuredW);
+      const h = Math.max(60, measuredH);
       const safeScale = getSafeCanvasScale(w, h);
       const h2cOpts = {
         scale: safeScale,
@@ -15859,8 +15933,8 @@
         y: 0,
         width: w,
         height: h,
-        windowWidth: w + 20,
-        windowHeight: h + 20,
+        windowWidth: w + 40,
+        windowHeight: h + 48,
         imageTimeout: 3500,
         foreignObjectRendering: false
       };
@@ -15881,8 +15955,10 @@
       };
 
       let canvas = await run(h2cOpts);
-      if (isPdfCanvasBlank(canvas)) {
-        canvas = await run({ ...h2cOpts, scale: 1.15 });
+      const truncated = canvas && canvas.height > 0 && canvas.height < Math.floor(h * safeScale * 0.85);
+      if (isPdfCanvasBlank(canvas) || truncated) {
+        try { canvas.width = 0; canvas.height = 0; } catch {}
+        canvas = await run({ ...h2cOpts, scale: 1.0, windowWidth: w + 60, windowHeight: h + 80 });
       }
       return canvas;
     }
@@ -15960,10 +16036,10 @@
       const filename = opts.filename || 'Shivsai_Document.pdf';
       let cancelled = false;
 
-      // Fullscreen loading curtain with live progress and escape-hatch cancel button
+      // Fullscreen opaque loading curtain hides the viewport render iframe while giving the browser full compositing priority
       const curtain = document.createElement('div');
       curtain.setAttribute('data-html2canvas-ignore', 'true');
-      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
+      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.96);display:flex;align-items:center;justify-content:center;padding:16px;';
       curtain.innerHTML = '<div style="background:#ffffff;color:#0f172a;padding:18px 24px;border-radius:16px;font-family:Noto Sans Devanagari,sans-serif;font-weight:700;font-size:14px;box-shadow:0 20px 45px rgba(0,0,0,0.35);text-align:center;min-width:240px;">' +
         '<div>📄 पूर्ण PDF तयार होत आहे...</div>' +
         '<div id="pdf-curtain-sub" style="font-size:11.5px;font-weight:500;color:#475569;margin-top:5px;">कृपया काही सेकंद थांबा</div>' +
@@ -16023,8 +16099,20 @@
 
         const measureH = (el) => {
           const r = el.getBoundingClientRect();
-          return Math.max(80, Math.ceil(Math.max(el.scrollHeight || 0, el.offsetHeight || 0, r.height || 0) + 6));
+          const baseH = Math.max(el.scrollHeight || 0, el.offsetHeight || 0, r.height || 0);
+          return Math.max(80, Math.ceil(baseH + 28));
         };
+        const measureStageFullH = () => {
+          const docH = (doc && doc.documentElement) ? doc.documentElement.scrollHeight || 0 : 0;
+          const bodyH = (doc && doc.body) ? doc.body.scrollHeight || 0 : 0;
+          const stageH = measureH(stageEl);
+          return Math.max(stageH, docH + 16, bodyH + 16);
+        };
+        const usableW = pageW - marginMm * 2;
+        const usableH = pageH - marginMm * 2 - 5; // reserve 5mm footer space
+        const pxPerMm = widthPx / usableW;
+        const sliceMaxH = Math.max(240, Math.floor(usableH * pxPerMm));
+        const shouldAutoMultipage = mode === 'fit-single' && opts.allowAutoMultipage && measureStageFullH() > Math.floor(sliceMaxH * 1.35);
 
         if (mode === 'per-element' && opts.pageSelector) {
           const pages = Array.from(stageEl.querySelectorAll(opts.pageSelector));
@@ -16037,9 +16125,11 @@
             }
             const pgEl = list[i];
             const pgH = measureH(pgEl);
-            iframe.style.height = (pgH + 40) + 'px';
-            await new Promise(r => setTimeout(r, 25));
-            const canvas = await captureIframeNodeSafe(doc, pgEl, widthPx, pgH);
+            const pgW = Math.max(widthPx, Math.ceil(pgEl.scrollWidth || 0));
+            iframe.style.width = (pgW + 40) + 'px';
+            iframe.style.height = (pgH + 48) + 'px';
+            await new Promise(r => setTimeout(r, 45));
+            const canvas = await captureIframeNodeSafe(doc, pgEl, pgW, Math.max(pgH, measureH(pgEl)));
             if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF page captured');
             if (i > 0) pdf.addPage('a4', orientation);
             pdf.setFillColor(255, 255, 255);
@@ -16054,12 +16144,16 @@
             pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', dx, dy, dw, dh);
             canvas.width = 0; canvas.height = 0;
           }
-        } else if (mode === 'fit-single') {
+        } else if (mode === 'fit-single' && !shouldAutoMultipage) {
           setStatus('पूर्ण पान तयार होत आहे...');
-          const targetH = measureH(stageEl);
-          iframe.style.height = (targetH + 40) + 'px';
-          await new Promise(r => setTimeout(r, 25));
-          const canvas = await captureIframeNodeSafe(doc, stageEl, widthPx, targetH);
+          const targetW = Math.max(widthPx, Math.ceil(stageEl.scrollWidth || 0));
+          let targetH = measureStageFullH();
+          iframe.style.width = (targetW + 40) + 'px';
+          iframe.style.height = (targetH + 48) + 'px';
+          await new Promise(r => setTimeout(r, 80));
+          targetH = Math.max(targetH, measureStageFullH());
+          iframe.style.height = (targetH + 48) + 'px';
+          const canvas = await captureIframeNodeSafe(doc, stageEl, targetW, targetH);
           if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF canvas captured');
           pdf.setFillColor(255, 255, 255);
           pdf.rect(0, 0, pageW, pageH, 'F');
@@ -16074,15 +16168,13 @@
           canvas.width = 0; canvas.height = 0;
         } else {
           // 'multipage' — smart row-aware chunked viewport capture (NEVER exceeds mobile GPU limits, works for 1 to 100+ pages!)
-          const totalH = measureH(stageEl);
-          const usableW = pageW - marginMm * 2;
-          const usableH = pageH - marginMm * 2 - 5; // reserve 5mm footer space
-          const pxPerMm = widthPx / usableW;
-          const sliceMaxH = Math.max(240, Math.floor(usableH * pxPerMm));
+          const totalH = measureStageFullH();
+          const totalW = Math.max(widthPx, Math.ceil(stageEl.scrollWidth || 0));
+          iframe.style.width = (totalW + 40) + 'px';
           const slices = computeSmartPageSlices(stageEl, totalH, sliceMaxH);
 
           viewportEl.style.overflow = 'hidden';
-          viewportEl.style.width = widthPx + 'px';
+          viewportEl.style.width = totalW + 'px';
           stageEl.style.position = 'relative';
 
           let addedPages = 0;
@@ -16151,7 +16243,7 @@
       const filename = opts.filename || 'Shivsai_Image.png';
       const curtain = document.createElement('div');
       curtain.setAttribute('data-html2canvas-ignore', 'true');
-      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;';
+      curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.96);display:flex;align-items:center;justify-content:center;';
       curtain.innerHTML = '<div style="background:#fff;color:#0f172a;padding:16px 24px;border-radius:14px;font-weight:700;font-size:14px;">🖼️ HD इमेज तयार होत आहे...</div>';
       document.body.appendChild(curtain);
       let iso = null;
@@ -16162,10 +16254,12 @@
         const { doc, stageEl, iframe } = iso;
         await waitForDocAssetsSafe(doc, 1800, 2500);
         sanitizeColorsForPdfStage(stageEl);
-        const h = Math.max(100, Math.ceil(Math.max(stageEl.scrollHeight || 0, stageEl.offsetHeight || 0, stageEl.getBoundingClientRect().height || 0) + 6));
-        iframe.style.height = (h + 40) + 'px';
-        await new Promise(r => setTimeout(r, 25));
-        const canvas = await captureIframeNodeSafe(doc, stageEl, widthPx, h);
+        const w = Math.max(widthPx, Math.ceil(stageEl.scrollWidth || 0));
+        const h = Math.max(100, Math.ceil(Math.max(stageEl.scrollHeight || 0, stageEl.offsetHeight || 0, stageEl.getBoundingClientRect().height || 0) + 28));
+        iframe.style.width = (w + 40) + 'px';
+        iframe.style.height = (h + 48) + 'px';
+        await new Promise(r => setTimeout(r, 60));
+        const canvas = await captureIframeNodeSafe(doc, stageEl, w, h);
         const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
         if (blob && blob.size > 500) {
           downloadBlobSafely(blob, filename);
@@ -17710,6 +17804,337 @@
       ].join('\n');
     }
 
+    // Self-contained inline-styled A4 Intimation Letter builders (zero Tailwind/DOM-clone dependency — identical on preview, print & PDF on all devices!)
+    function buildMaintDuesIntimationHTML(d, lang) {
+      if (!d) return '';
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const fy = getFinancialYearTag(todayISO);
+      const refNo = `SSB/MAINT-INT/${fy}/${String(d.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
+      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const b = state.bankDetails || (typeof DEFAULT_DATA !== 'undefined' && DEFAULT_DATA.bankDetails) || {};
+      const H = escapeHtml;
+      const cellBase = 'border:1px solid #64748b;padding:8px 10px;font-size:12.5px;line-height:1.55;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere;';
+      const lblCell = cellBase + 'background:#f8fafc;font-weight:700;color:#1e293b;width:40%;';
+      const valCell = cellBase + 'color:#0f172a;width:60%;';
+      const listRow = (num, textHtml) =>
+        `<tr><td style="width:28px;vertical-align:top;padding:3px 4px 5px 0;font-size:13px;font-weight:700;line-height:1.65;color:#0f172a;">${num}</td><td style="vertical-align:top;padding:3px 0 5px 0;font-size:13px;line-height:1.65;color:#1e293b;word-wrap:break-word;overflow-wrap:anywhere;">${textHtml}</td></tr>`;
+      const bankHtml = b.accountNumber ? `
+        <div style="margin:0 0 16px 0;padding:12px 14px;background:#f8fafc;border:1px solid #94a3b8;border-radius:6px;font-size:12.5px;line-height:1.6;color:#0f172a;">
+          <div style="font-weight:800;margin-bottom:4px;color:#0f172a;">${lang === 'en' ? 'Society Bank Details for Online Payment (NEFT / IMPS / UPI):' : 'ऑनलाइन भरणा करण्यासाठी सोसायटी बँक खाते तपशील (NEFT / IMPS / UPI):'}</div>
+          <div><strong>${lang === 'en' ? 'Bank:' : 'बँक:'}</strong> ${H(b.bankName || '')}${b.branch ? ' (' + H(b.branch) + ')' : ''}</div>
+          <div><strong>${lang === 'en' ? 'Account Name:' : 'खाते नाव:'}</strong> ${H(b.accountName || '')}</div>
+          <div><strong>${lang === 'en' ? 'A/C No.:' : 'खाते क्र.:'}</strong> <span style="font-family:monospace;font-weight:800;">${H(b.accountNumber)}</span> &nbsp;|&nbsp; <strong>IFSC:</strong> <span style="font-family:monospace;font-weight:800;">${H(b.ifscCode || '')}</span></div>
+        </div>` : '';
+
+      if (lang === 'en') {
+        return `
+        <div class="intimation-a4-doc" style="width:100%;max-width:740px;margin:0 auto;padding:28px 34px 32px;background:#ffffff;color:#0f172a;font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif;font-size:13px;line-height:1.65;border:1.5px solid #94a3b8;box-sizing:border-box;">
+          <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;">
+            <div style="font-size:17px;font-weight:800;letter-spacing:0.3px;line-height:1.4;color:#0f172a;">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</div>
+            <div style="font-size:12px;font-weight:600;color:#334155;margin-top:3px;">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px;">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+            <tr>
+              <td style="text-align:left;font-size:12px;font-weight:700;color:#0f172a;padding:0;">Ref. No.: ${H(refNo)}</td>
+              <td style="text-align:right;font-size:12px;font-weight:700;color:#0f172a;padding:0;">Date: ${H(todayDispEn)}</td>
+            </tr>
+          </table>
+          <div style="text-align:center;margin-bottom:18px;">
+            <div style="display:inline-block;padding:6px 16px;border:2px solid #9f1239;color:#881337;font-size:12.5px;font-weight:800;letter-spacing:0.4px;line-height:1.45;background:#fff1f2;">
+              INTIMATION NOTICE — PENDING MAINTENANCE DUES (ABOVE ₹3,000)
+            </div>
+          </div>
+          <div style="margin-bottom:14px;font-size:13px;line-height:1.6;">
+            <div style="font-weight:800;">To,</div>
+            <div style="font-weight:800;">Shri / Smt. ${H(d.name || 'Flat Owner')}</div>
+            <div>Flat No. <strong>B/${H(d.flat)}</strong>, Shiv Sai Sankul 'B' Wing</div>
+          </div>
+          <div style="font-weight:800;text-decoration:underline;margin-bottom:12px;font-size:13px;line-height:1.6;">
+            Subject: Official Intimation for Payment of Overdue Society Maintenance Dues Exceeding ₹3,000 (Flat B/${H(d.flat)})
+          </div>
+          <p style="margin:0 0 10px 0;font-size:13px;line-height:1.65;">Dear Member,</p>
+          <p style="margin:0 0 16px 0;font-size:13px;line-height:1.65;">
+            As per Society accounts up to <strong>${H(d.month || 'current billing month')}</strong>, the outstanding maintenance dues against your flat <strong>B/${H(d.flat)}</strong> have crossed the ₹3,000 threshold and currently stand at <strong style="color:#be123c;">${H(formatINR(d.currentBalance))}</strong>.
+          </p>
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;">
+            <tbody>
+              <tr><td style="${lblCell}">Flat No. / Member Name</td><td style="${valCell}font-weight:700;">B/${H(d.flat)} — ${H(d.name || '—')}</td></tr>
+              <tr><td style="${lblCell}">Latest Bill Month</td><td style="${valCell}">${H(d.month || '—')}</td></tr>
+              <tr><td style="${lblCell}">Current Month Maintenance</td><td style="${valCell}">${H(formatINR(d.amount || 0))}</td></tr>
+              <tr><td style="${lblCell}">Previous Arrears</td><td style="${valCell}font-weight:700;color:#be123c;">${H(formatINR(d.prevBalance || 0))}</td></tr>
+              ${Number(d.paidAmt || 0) > 0 ? `<tr><td style="${lblCell}">Amount Already Paid</td><td style="${valCell}font-weight:700;color:#047857;">- ${H(formatINR(d.paidAmt))}</td></tr>` : ''}
+              <tr style="background:#fff1f2;"><td style="${cellBase}font-weight:800;color:#881337;width:40%;">Total Pending Maintenance Dues</td><td style="${cellBase}font-weight:800;font-size:14px;color:#9f1239;width:60%;">${H(formatINR(d.currentBalance))}</td></tr>
+            </tbody>
+          </table>
+          ${bankHtml}
+          <div style="margin:0 0 6px 0;font-size:13px;font-weight:800;color:#0f172a;">Kindly note the following:</div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+            <tbody>
+              ${listRow('1.', `Please clear the total pending dues of <strong>${H(formatINR(d.currentBalance))}</strong> within <strong>7 days</strong> from receipt of this intimation.`)}
+              ${listRow('2.', 'Kindly share the online transaction screenshot / UTR number with the Society Office for immediate Auto Receipt generation.')}
+              ${listRow('3.', 'Timely payment avoids late interest / recovery action under Maharashtra Co-operative Societies Bye-laws and ensures smooth society operations (water, security &amp; cleaning).')}
+            </tbody>
+          </table>
+          <p style="margin:0 0 22px 0;font-size:13px;line-height:1.65;">If you have already paid, please ignore this notice and share your receipt details for reconciliation.</p>
+          <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+            <tr>
+              <td style="width:45%;vertical-align:bottom;text-align:left;padding:0;">
+                <div style="font-size:11.5px;color:#475569;">Issued via Society Portal</div>
+                ${d.duesIntimationSentDate ? `<div style="font-size:11.5px;font-weight:700;color:#047857;margin-top:3px;">Intimation Logged: ${H(d.duesIntimationSentDate)}</div>` : ''}
+              </td>
+              <td style="width:55%;vertical-align:bottom;text-align:right;padding:0;">
+                <div style="font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.5;">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</div>
+                <div style="height:40px;"></div>
+                <div style="font-size:13px;font-weight:800;color:#0f172a;">Hon. Secretary / Treasurer</div>
+                <div style="font-size:11.5px;color:#475569;">(Managing Committee)</div>
+              </td>
+            </tr>
+          </table>
+        </div>`;
+      }
+
+      return `
+      <div class="intimation-a4-doc" style="width:100%;max-width:740px;margin:0 auto;padding:28px 34px 32px;background:#ffffff;color:#0f172a;font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif;font-size:13px;line-height:1.7;border:1.5px solid #94a3b8;box-sizing:border-box;">
+        <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;">
+          <div style="font-size:18px;font-weight:800;line-height:1.45;color:#0f172a;">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</div>
+          <div style="font-size:12px;font-weight:600;color:#334155;margin-top:3px;">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:2px;">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <tr>
+            <td style="text-align:left;font-size:12px;font-weight:700;color:#0f172a;padding:0;">संदर्भ क्र.: ${H(refNo)}</td>
+            <td style="text-align:right;font-size:12px;font-weight:700;color:#0f172a;padding:0;">दिनांक: ${H(todayDispMr)}</td>
+          </tr>
+        </table>
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="display:inline-block;padding:6px 16px;border:2px solid #9f1239;color:#881337;font-size:12.5px;font-weight:800;line-height:1.5;background:#fff1f2;">
+            देखभाल शुल्क थकबाकी पूर्वसूचना पत्र (MAINTENANCE DUES INTIMATION LETTER)
+          </div>
+        </div>
+        <div style="margin-bottom:14px;font-size:13px;line-height:1.65;">
+          <div style="font-weight:800;">प्रति,</div>
+          <div style="font-weight:800;">श्री. / सौ. ${H(d.name || 'सभासद')}</div>
+          <div>फ्लॅट क्र. <strong>B/${H(d.flat)}</strong>, शिवसाई संकुल बी विंग</div>
+        </div>
+        <div style="font-weight:800;text-decoration:underline;margin-bottom:12px;font-size:13px;line-height:1.65;">
+          विषय: फ्लॅट क्र. B/${H(d.flat)} चे ₹३,००० पेक्षा जास्त थकीत देखभाल शुल्क भरण्याबाबत पूर्वसूचना पत्र.
+        </div>
+        <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;">महोदय / महोदया,</p>
+        <p style="margin:0 0 16px 0;font-size:13px;line-height:1.7;">
+          सोसायटीच्या दप्तरी नोंदीनुसार (<strong>${H(d.month || 'चालू महिना')}</strong> अखेर) आपल्या फ्लॅट क्र. <strong>B/${H(d.flat)}</strong> चे देखभाल शुल्क ₹३,००० मर्यादेपेक्षा जास्त थकीत असून आज रोजी एकूण <strong style="color:#be123c;">${H(formatINR(d.currentBalance))}</strong> भरणे बाकी आहे.
+        </p>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;">
+          <tbody>
+            <tr><td style="${lblCell}">फ्लॅट क्र. व सभासदाचे नाव</td><td style="${valCell}font-weight:700;">B/${H(d.flat)} — ${H(d.name || '—')}</td></tr>
+            <tr><td style="${lblCell}">अद्ययावत बिल महिना</td><td style="${valCell}">${H(d.month || '—')}</td></tr>
+            <tr><td style="${lblCell}">चालू महिन्याचे देखभाल शुल्क</td><td style="${valCell}">${H(formatINR(d.amount || 0))}</td></tr>
+            <tr><td style="${lblCell}">मागील थकबाकी</td><td style="${valCell}font-weight:700;color:#be123c;">${H(formatINR(d.prevBalance || 0))}</td></tr>
+            ${Number(d.paidAmt || 0) > 0 ? `<tr><td style="${lblCell}">जमा केलेली रक्कम</td><td style="${valCell}font-weight:700;color:#047857;">- ${H(formatINR(d.paidAmt))}</td></tr>` : ''}
+            <tr style="background:#fff1f2;"><td style="${cellBase}font-weight:800;color:#881337;width:40%;">एकूण थकीत देखभाल शुल्क</td><td style="${cellBase}font-weight:800;font-size:14px;color:#9f1239;width:60%;">${H(formatINR(d.currentBalance))}</td></tr>
+          </tbody>
+        </table>
+        ${bankHtml}
+        <div style="margin:0 0 6px 0;font-size:13px;font-weight:800;color:#0f172a;">तरी कृपया खालील बाबींची नोंद घेऊन सहकार्य करावे:</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+          <tbody>
+            ${listRow('१.', `सदर पत्र मिळाल्यापासून <strong>७ दिवसांच्या आत</strong> एकूण थकीत रक्कम <strong>${H(formatINR(d.currentBalance))}</strong> सोसायटीकडे जमा करावी.`)}
+            ${listRow('२.', 'ऑनलाइन पेमेंट केल्यास त्याचा स्क्रीनशॉट व UTR क्रमांक सोसायटीकडे पाठवावा, जेणेकरून तात्काळ ऑटो पावती दिली जाईल.')}
+            ${listRow('३.', 'सोसायटीचे दैनंदिन कामकाज (पाणी, स्वच्छता व सुरक्षा) सुरळीत चालण्यासाठी व महाराष्ट्र सहकारी संस्था उपविधीनुसार विलंब व्याज/कारवाई टाळण्यासाठी वेळेवर भरणा आवश्यक आहे.')}
+          </tbody>
+        </table>
+        <p style="margin:0 0 22px 0;font-size:13px;line-height:1.7;">आपण सदर रक्कम यापूर्वीच भरली असल्यास कृपया ही सूचना दुर्लक्षित करून पावतीची प्रत सोसायटी कार्यालयात दाखवावी.</p>
+        <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+          <tr>
+            <td style="width:45%;vertical-align:bottom;text-align:left;padding:0;">
+              <div style="font-size:11.5px;color:#475569;">सोसायटी डिजिटल पोर्टलद्वारे जारी</div>
+              ${d.duesIntimationSentDate ? `<div style="font-size:11.5px;font-weight:700;color:#047857;margin-top:3px;">✅ इंटिमेशन नोंद: ${H(d.duesIntimationSentDate)}</div>` : ''}
+            </td>
+            <td style="width:55%;vertical-align:bottom;text-align:right;padding:0;">
+              <div style="font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.5;">शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</div>
+              <div style="height:40px;"></div>
+              <div style="font-size:13px;font-weight:800;color:#0f172a;">मानद सचिव / खजिनदार</div>
+              <div style="font-size:11.5px;color:#475569;">(कार्यकारिणी समिती)</div>
+            </td>
+          </tr>
+        </table>
+      </div>`;
+    }
+
+    function buildTenantIntimationHTML(t, lang) {
+      if (!t) return '';
+      const st = getAgreementStatus(t.toDate);
+      const isExp = st.diffDays !== null && st.diffDays < 0;
+      const todayISO = new Date().toISOString().slice(0, 10);
+      const fy = getFinancialYearTag(todayISO);
+      const refNo = `SSB/INT/${fy}/${String(t.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
+      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
+      const H = escapeHtml;
+      const cellBase = 'border:1px solid #64748b;padding:8px 10px;font-size:12.5px;line-height:1.55;vertical-align:top;word-wrap:break-word;overflow-wrap:anywhere;';
+      const lblCell = cellBase + 'background:#f8fafc;font-weight:700;color:#1e293b;width:38%;';
+      const valCell = cellBase + 'color:#0f172a;width:62%;';
+      const listRow = (num, textHtml) =>
+        `<tr><td style="width:28px;vertical-align:top;padding:3px 4px 5px 0;font-size:13px;font-weight:700;line-height:1.65;color:#0f172a;">${num}</td><td style="vertical-align:top;padding:3px 0 5px 0;font-size:13px;line-height:1.65;color:#1e293b;word-wrap:break-word;overflow-wrap:anywhere;">${textHtml}</td></tr>`;
+
+      if (lang === 'en') {
+        const statusLine = isExp
+          ? `has EXPIRED ${Math.abs(st.diffDays)} day(s) ago on ${t.toDate}`
+          : (st.diffDays === 0 ? `is expiring TODAY (${t.toDate})` : `is scheduled to expire in ${st.diffDays} day(s) on ${t.toDate}`);
+        return `
+        <div class="intimation-a4-doc" style="width:100%;max-width:740px;margin:0 auto;padding:28px 34px 32px;background:#ffffff;color:#0f172a;font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif;font-size:13px;line-height:1.65;border:1.5px solid #94a3b8;box-sizing:border-box;">
+          <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;">
+            <div style="font-size:17px;font-weight:800;letter-spacing:0.3px;line-height:1.4;color:#0f172a;">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</div>
+            <div style="font-size:12px;font-weight:600;color:#334155;margin-top:3px;">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</div>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px;">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+            <tr>
+              <td style="text-align:left;font-size:12px;font-weight:700;color:#0f172a;padding:0;">Ref. No.: ${H(refNo)}</td>
+              <td style="text-align:right;font-size:12px;font-weight:700;color:#0f172a;padding:0;">Date: ${H(todayDispEn)}</td>
+            </tr>
+          </table>
+          <div style="text-align:center;margin-bottom:18px;">
+            <div style="display:inline-block;padding:6px 16px;border:2px solid #0f172a;color:#0f172a;font-size:12.5px;font-weight:800;letter-spacing:0.4px;line-height:1.45;background:#f8fafc;">
+              INTIMATION NOTICE — LEAVE &amp; LICENSE AGREEMENT EXPIRY
+            </div>
+          </div>
+          <div style="margin-bottom:14px;font-size:13px;line-height:1.6;">
+            <div style="font-weight:800;">To,</div>
+            <div style="font-weight:800;">Shri / Smt. ${H(t.owner || 'Flat Owner')}</div>
+            <div>Flat No. <strong>B/${H(t.flat)}</strong>, Shiv Sai Sankul 'B' Wing</div>
+          </div>
+          <div style="font-weight:800;text-decoration:underline;margin-bottom:12px;font-size:13px;line-height:1.6;">
+            Subject: 15-Day Prior Intimation for Renewal / Completion of Leave &amp; License Agreement (Flat B/${H(t.flat)})
+          </div>
+          <p style="margin:0 0 10px 0;font-size:13px;line-height:1.65;">Dear Member,</p>
+          <p style="margin:0 0 16px 0;font-size:13px;line-height:1.65;">
+            As per Society records, your flat <strong>B/${H(t.flat)}</strong> has been given on Leave &amp; License basis to <strong>${H(t.name)}</strong> for the period from <strong>${H(t.fromDate || '—')}</strong> to <strong>${H(t.toDate || '—')}</strong>. Please note that this agreement <strong>${H(statusLine)}</strong>.
+          </p>
+          <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;">
+            <tbody>
+              <tr><td style="${lblCell}">Flat No. / Owner</td><td style="${valCell}font-weight:700;">B/${H(t.flat)} — ${H(t.owner || '—')}</td></tr>
+              <tr><td style="${lblCell}">Tenant Name &amp; Contact</td><td style="${valCell}">${H(t.name)} (${H(t.phone || '—')})</td></tr>
+              <tr><td style="${lblCell}">Agreement Period</td><td style="${valCell}">${H(t.fromDate || '—')} to <strong>${H(t.toDate || '—')}</strong></td></tr>
+              <tr><td style="${lblCell}">Society NOC Status</td><td style="${valCell}font-weight:700;">${t.nocStatus === 'मिळाले' ? 'Received / Clear' : 'Pending'}</td></tr>
+            </tbody>
+          </table>
+          <div style="margin:0 0 6px 0;font-size:13px;font-weight:800;color:#0f172a;">You are requested to submit the following documents to the Society Office before expiry / within 15 days:</div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+            <tbody>
+              ${listRow('1.', 'Copy of renewed Registered Leave &amp; License Agreement (or written vacating intimation).')}
+              ${listRow('2.', 'Updated Police Verification Certificate of the tenant(s).')}
+              ${listRow('3.', 'Society NOC Application &amp; clearance of applicable Non-Occupancy / Maintenance dues.')}
+              ${listRow('4.', 'Copy of KYC / Photo ID proof of tenant &amp; family members.')}
+            </tbody>
+          </table>
+          <p style="margin:0 0 22px 0;font-size:13px;line-height:1.65;">Cooperation from all members helps maintain complete society safety and statutory compliance under MCS Bye-laws.</p>
+          <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+            <tr>
+              <td style="width:45%;vertical-align:bottom;text-align:left;padding:0;">
+                <div style="font-size:11.5px;color:#475569;">Issued via Society Portal</div>
+                ${t.intimationSentDate ? `<div style="font-size:11.5px;font-weight:700;color:#047857;margin-top:3px;">Intimation Logged: ${H(t.intimationSentDate)}</div>` : ''}
+              </td>
+              <td style="width:55%;vertical-align:bottom;text-align:right;padding:0;">
+                <div style="font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.5;">For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</div>
+                <div style="height:40px;"></div>
+                <div style="font-size:13px;font-weight:800;color:#0f172a;">Hon. Secretary / Chairman</div>
+                <div style="font-size:11.5px;color:#475569;">(Managing Committee)</div>
+              </td>
+            </tr>
+          </table>
+        </div>`;
+      }
+
+      const statusLineMr = isExp
+        ? `मुदत ${Math.abs(st.diffDays)} दिवसांपूर्वी (दिनांक ${t.toDate} रोजी) संपलेली आहे`
+        : (st.diffDays === 0 ? `मुदत आज (दिनांक ${t.toDate} रोजी) संपत आहे` : `मुदत पुढील ${st.diffDays} दिवसांत (दिनांक ${t.toDate} रोजी) संपणार आहे`);
+      return `
+      <div class="intimation-a4-doc" style="width:100%;max-width:740px;margin:0 auto;padding:28px 34px 32px;background:#ffffff;color:#0f172a;font-family:'Noto Sans Devanagari','Inter',Arial,sans-serif;font-size:13px;line-height:1.7;border:1.5px solid #94a3b8;box-sizing:border-box;">
+        <div style="text-align:center;border-bottom:2px solid #0f172a;padding-bottom:12px;margin-bottom:16px;">
+          <div style="font-size:18px;font-weight:800;line-height:1.45;color:#0f172a;">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</div>
+          <div style="font-size:12px;font-weight:600;color:#334155;margin-top:3px;">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</div>
+          <div style="font-size:11.5px;color:#475569;margin-top:2px;">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:16px;">
+          <tr>
+            <td style="text-align:left;font-size:12px;font-weight:700;color:#0f172a;padding:0;">संदर्भ क्र.: ${H(refNo)}</td>
+            <td style="text-align:right;font-size:12px;font-weight:700;color:#0f172a;padding:0;">दिनांक: ${H(todayDispMr)}</td>
+          </tr>
+        </table>
+        <div style="text-align:center;margin-bottom:18px;">
+          <div style="display:inline-block;padding:6px 16px;border:2px solid #0f172a;color:#0f172a;font-size:12.5px;font-weight:800;line-height:1.5;background:#f8fafc;">
+            भाडेकरार मुदत समाप्ती पूर्वसूचना पत्र (INTIMATION LETTER)
+          </div>
+        </div>
+        <div style="margin-bottom:14px;font-size:13px;line-height:1.65;">
+          <div style="font-weight:800;">प्रति,</div>
+          <div style="font-weight:800;">श्री. / सौ. ${H(t.owner || 'फ्लॅट मालक')}</div>
+          <div>फ्लॅट क्र. <strong>B/${H(t.flat)}</strong>, शिवसाई संकुल बी विंग</div>
+        </div>
+        <div style="font-weight:800;text-decoration:underline;margin-bottom:12px;font-size:13px;line-height:1.65;">
+          विषय: फ्लॅट क्र. B/${H(t.flat)} च्या भाडेकराराची मुदत संपण्याबाबत १५ दिवस पूर्वसूचना.
+        </div>
+        <p style="margin:0 0 10px 0;font-size:13px;line-height:1.7;">महोदय / महोदया,</p>
+        <p style="margin:0 0 16px 0;font-size:13px;line-height:1.7;">
+          सोसायटीच्या दप्तरी नोंदीनुसार आपला फ्लॅट क्र. <strong>B/${H(t.flat)}</strong> हा श्री./सौ. <strong>${H(t.name)}</strong> यांना दिनांक <strong>${H(t.fromDate || '—')}</strong> ते दिनांक <strong>${H(t.toDate || '—')}</strong> या कालावधीसाठी भाडेतत्त्वावर दिलेला आहे. सदर भाडेकराराची <strong>${H(statusLineMr)}</strong>.
+        </p>
+        <table style="width:100%;border-collapse:collapse;table-layout:fixed;margin-bottom:16px;">
+          <tbody>
+            <tr><td style="${lblCell}">फ्लॅट क्र. व मालकाचे नाव</td><td style="${valCell}font-weight:700;">B/${H(t.flat)} — ${H(t.owner || '—')}</td></tr>
+            <tr><td style="${lblCell}">भाडेकरूचे नाव व संपर्क</td><td style="${valCell}">${H(t.name)} (${H(t.phone || '—')})</td></tr>
+            <tr><td style="${lblCell}">कराराचा कालावधी</td><td style="${valCell}">${H(t.fromDate || '—')} ते <strong>${H(t.toDate || '—')}</strong></td></tr>
+            <tr><td style="${lblCell}">सोसायटी NOC स्थिती</td><td style="${valCell}font-weight:700;">${H(t.nocStatus || 'बाकी')}</td></tr>
+          </tbody>
+        </table>
+        <div style="margin:0 0 6px 0;font-size:13px;font-weight:800;color:#0f172a;">तरी कृपया मुदत संपण्यापूर्वी (१५ दिवसांच्या आत) खालील कागदपत्रे सोसायटी कार्यालयात जमा करून सहकार्य करावे:</div>
+        <table style="width:100%;border-collapse:collapse;margin-bottom:14px;">
+          <tbody>
+            ${listRow('१.', 'नवीन नोंदणीकृत भाडेकरारनामा प्रत (Registered Leave &amp; License Agreement) किंवा फ्लॅट रिकामा करण्याची लेखी पूर्वसूचना.')}
+            ${listRow('२.', 'भाडेकरूंचे अद्ययावत पोलीस पडताळणी प्रमाणपत्र (Police Verification Certificate).')}
+            ${listRow('३.', 'सोसायटी NOC अर्ज व थकीत देखभाल / नॉन-ऑक्युपन्सी शुल्काची पूर्तता.')}
+            ${listRow('४.', 'भाडेकरू व कुटुंबीयांचे आधार/ओळखपत्र प्रत.')}
+          </tbody>
+        </table>
+        <p style="margin:0 0 22px 0;font-size:13px;line-height:1.7;">सोसायटीची सुरक्षितता व महाराष्ट्र सहकारी संस्था उपविधींच्या पालनासाठी आपले सहकार्य अपेक्षित आहे.</p>
+        <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+          <tr>
+            <td style="width:45%;vertical-align:bottom;text-align:left;padding:0;">
+              <div style="font-size:11.5px;color:#475569;">सोसायटी डिजिटल पोर्टलद्वारे जारी</div>
+              ${t.intimationSentDate ? `<div style="font-size:11.5px;font-weight:700;color:#047857;margin-top:3px;">✅ इंटिमेशन नोंद: ${H(t.intimationSentDate)}</div>` : ''}
+            </td>
+            <td style="width:55%;vertical-align:bottom;text-align:right;padding:0;">
+              <div style="font-size:12.5px;font-weight:800;color:#0f172a;line-height:1.5;">शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</div>
+              <div style="height:40px;"></div>
+              <div style="font-size:13px;font-weight:800;color:#0f172a;">मानद सचिव / अध्यक्ष</div>
+              <div style="font-size:11.5px;color:#475569;">(कार्यकारिणी समिती)</div>
+            </td>
+          </tr>
+        </table>
+      </div>`;
+    }
+
+    function buildActiveIntimationLetterHTML() {
+      const lang = activeIntimationLang === 'en' ? 'en' : 'mr';
+      if (activeIntimationMode === 'dues') {
+        const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
+        if (!d) return null;
+        return {
+          html: buildMaintDuesIntimationHTML(d, lang),
+          filename: `Maintenance_Dues_Intimation_Flat_${String(d.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '')}_${lang === 'en' ? 'English' : 'Marathi'}.pdf`,
+          title: `Maintenance Dues Intimation - Flat B/${d.flat}`
+        };
+      }
+      const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
+      if (!t) return null;
+      return {
+        html: buildTenantIntimationHTML(t, lang),
+        filename: `Intimation_Letter_Flat_${String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '')}_${lang === 'en' ? 'English' : 'Marathi'}.pdf`,
+        title: `Intimation Letter - Flat B/${t.flat}`
+      };
+    }
+
     function renderMaintDuesIntimationLetterContent() {
       const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
       const area = document.getElementById('intimation-letter-print-area');
@@ -17718,14 +18143,7 @@
       const titleEl = document.getElementById('intimation-modal-title');
       const subEl = document.getElementById('intimation-modal-subtitle');
       if (titleEl) titleEl.textContent = '📄 देखभाल शुल्क थकबाकी इंटिमेशन लेटर (>₹३,००० थकबाकी नोटीस)';
-      if (subEl) subEl.textContent = 'मराठी किंवा इंग्लिश भाषेत अधिकृत थकबाकी पत्र PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा';
-
-      const todayISO = new Date().toISOString().slice(0, 10);
-      const fy = getFinancialYearTag(todayISO);
-      const refNo = `SSB/MAINT-INT/${fy}/${String(d.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
-      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-      const b = state.bankDetails || (typeof DEFAULT_DATA !== 'undefined' && DEFAULT_DATA.bankDetails) || {};
+      if (subEl) subEl.textContent = 'मराठी किंवा इंग्लिश भाषेत अधिकृत PDF डाउनलोड करा व पर्सनल / WhatsApp ग्रुपवर पाठवा';
 
       const btnMr = document.getElementById('btn-int-lang-mr');
       const btnEn = document.getElementById('btn-int-lang-en');
@@ -17738,129 +18156,7 @@
           : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       }
 
-      if (activeIntimationLang === 'en') {
-        area.innerHTML = `
-          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
-            <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h2>
-            <p class="text-xs font-medium text-slate-700">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</p>
-            <p class="text-xs text-slate-600">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</p>
-          </div>
-          <div class="flex justify-between text-xs font-semibold mb-4">
-            <span>Ref. No.: ${escapeHtml(refNo)}</span>
-            <span>Date: ${escapeHtml(todayDispEn)}</span>
-          </div>
-          <div class="text-center mb-4">
-            <span class="inline-block px-4 py-1 border-2 border-rose-800 text-rose-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-              INTIMATION NOTICE — PENDING MAINTENANCE DUES (ABOVE ₹3,000)
-            </span>
-          </div>
-          <div class="mb-4 text-xs sm:text-sm">
-            <p class="font-bold">To,</p>
-            <p class="font-bold">Shri / Smt. ${escapeHtml(d.name || 'Flat Owner')}</p>
-            <p>Flat No. <strong>B/${escapeHtml(d.flat)}</strong>, Shiv Sai Sankul 'B' Wing</p>
-          </div>
-          <p class="font-bold underline mb-3 text-xs sm:text-sm">Subject: Official Intimation for Payment of Overdue Society Maintenance Dues Exceeding ₹3,000 (Flat B/${escapeHtml(d.flat)})</p>
-          <p class="mb-3 text-xs sm:text-sm">Dear Member,</p>
-          <p class="mb-3 text-xs sm:text-sm">
-            As per Society accounts up to <strong>${escapeHtml(d.month || 'current billing month')}</strong>, the outstanding maintenance dues against your flat <strong>B/${escapeHtml(d.flat)}</strong> have crossed the ₹3,000 threshold and currently stand at <strong class="text-rose-700">${escapeHtml(formatINR(d.currentBalance))}</strong>.
-          </p>
-          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
-            <tbody>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-48">Flat No. / Member Name</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(d.flat)} — ${escapeHtml(d.name || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Latest Bill Month</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(d.month || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Current Month Maintenance</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(formatINR(d.amount || 0))}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Previous Arrears</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-rose-700">${escapeHtml(formatINR(d.prevBalance || 0))}</td></tr>
-              ${Number(d.paidAmt || 0) > 0 ? `<tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Amount Already Paid</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-emerald-700">- ${escapeHtml(formatINR(d.paidAmt))}</td></tr>` : ''}
-              <tr class="bg-rose-50"><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-rose-900">Total Pending Maintenance Dues</td><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-sm text-rose-800">${escapeHtml(formatINR(d.currentBalance))}</td></tr>
-            </tbody>
-          </table>
-          ${b.accountNumber ? `
-          <div class="p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs mb-4">
-            <p class="font-bold text-slate-900 mb-1">Society Bank Details for Online Payment (NEFT / IMPS / UPI):</p>
-            <p><strong>Bank:</strong> ${escapeHtml(b.bankName || '')} ${b.branch ? '(' + escapeHtml(b.branch) + ')' : ''}</p>
-            <p><strong>Account Name:</strong> ${escapeHtml(b.accountName || '')}</p>
-            <p><strong>A/C No.:</strong> <span class="font-mono font-bold">${escapeHtml(b.accountNumber)}</span> &nbsp;|&nbsp; <strong>IFSC:</strong> <span class="font-mono font-bold">${escapeHtml(b.ifscCode || '')}</span></p>
-          </div>` : ''}
-          <p class="mb-2 text-xs sm:text-sm font-semibold">Kindly note the following:</p>
-          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
-            <li>Please clear the total pending dues of <strong>${escapeHtml(formatINR(d.currentBalance))}</strong> within <strong>7 days</strong> from receipt of this intimation.</li>
-            <li>Kindly share the online transaction screenshot / UTR number with the Society Office for immediate Auto Receipt generation.</li>
-            <li>Timely payment avoids late interest / recovery action under Maharashtra Co-operative Societies Bye-laws and ensures smooth society operations (water, security &amp; cleaning).</li>
-          </ol>
-          <p class="text-xs sm:text-sm mb-6">If you have already paid, please ignore this notice and share your receipt details for reconciliation.</p>
-          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
-            <div>
-              <p class="text-[11px] text-slate-500">Issued via Society Portal</p>
-              ${d.duesIntimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">Intimation Logged: ${escapeHtml(d.duesIntimationSentDate)}</p>` : ''}
-            </div>
-            <div class="text-right font-bold">
-              <p>For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</p>
-              <p class="mt-8">Hon. Secretary / Treasurer</p>
-              <p class="text-xs font-normal text-slate-600">(Managing Committee)</p>
-            </div>
-          </div>`;
-      } else {
-        area.innerHTML = `
-          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
-            <h2 class="text-base sm:text-lg font-extrabold">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</h2>
-            <p class="text-xs font-medium text-slate-700">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</p>
-            <p class="text-xs text-slate-600">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</p>
-          </div>
-          <div class="flex justify-between text-xs font-semibold mb-4">
-            <span>संदर्भ क्र.: ${escapeHtml(refNo)}</span>
-            <span>दिनांक: ${escapeHtml(todayDispMr)}</span>
-          </div>
-          <div class="text-center mb-4">
-            <span class="inline-block px-4 py-1 border-2 border-rose-800 text-rose-900 font-extrabold text-xs sm:text-sm">
-              देखभाल शुल्क थकबाकी पूर्वसूचना पत्र (MAINTENANCE DUES INTIMATION LETTER)
-            </span>
-          </div>
-          <div class="mb-4 text-xs sm:text-sm">
-            <p class="font-bold">प्रति,</p>
-            <p class="font-bold">श्री. / सौ. ${escapeHtml(d.name || 'सभासद')}</p>
-            <p>फ्लॅट क्र. <strong>B/${escapeHtml(d.flat)}</strong>, शिवसाई संकुल बी विंग</p>
-          </div>
-          <p class="font-bold underline mb-3 text-xs sm:text-sm">विषय: फ्लॅट क्र. B/${escapeHtml(d.flat)} चे ₹३,००० पेक्षा जास्त थकीत देखभाल शुल्क भरण्याबाबत पूर्वसूचना पत्र.</p>
-          <p class="mb-3 text-xs sm:text-sm">महोदय / महोदया,</p>
-          <p class="mb-3 text-xs sm:text-sm">
-            सोसायटीच्या दप्तरी नोंदीनुसार (<strong>${escapeHtml(d.month || 'चालू महिना')}</strong> अखेर) आपल्या फ्लॅट क्र. <strong>B/${escapeHtml(d.flat)}</strong> चे देखभाल शुल्क ₹३,००० मर्यादेपेक्षा जास्त थकीत असून आज रोजी एकूण <strong class="text-rose-700">${escapeHtml(formatINR(d.currentBalance))}</strong> भरणे बाकी आहे.
-          </p>
-          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
-            <tbody>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-48">फ्लॅट क्र. व सभासदाचे नाव</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(d.flat)} — ${escapeHtml(d.name || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">अद्ययावत बिल महिना</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(d.month || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">चालू महिन्याचे देखभाल शुल्क</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(formatINR(d.amount || 0))}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">मागील थकबाकी</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-rose-700">${escapeHtml(formatINR(d.prevBalance || 0))}</td></tr>
-              ${Number(d.paidAmt || 0) > 0 ? `<tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">जमा केलेली रक्कम</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold text-emerald-700">- ${escapeHtml(formatINR(d.paidAmt))}</td></tr>` : ''}
-              <tr class="bg-rose-50"><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-rose-900">एकूण थकीत देखभाल शुल्क</td><td class="border border-slate-400 px-2.5 py-2 font-extrabold text-sm text-rose-800">${escapeHtml(formatINR(d.currentBalance))}</td></tr>
-            </tbody>
-          </table>
-          ${b.accountNumber ? `
-          <div class="p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs mb-4">
-            <p class="font-bold text-slate-900 mb-1">ऑनलाइन भरणा करण्यासाठी सोसायटी बँक खाते तपशील (NEFT / IMPS / UPI):</p>
-            <p><strong>बँक:</strong> ${escapeHtml(b.bankName || '')} ${b.branch ? '(' + escapeHtml(b.branch) + ')' : ''}</p>
-            <p><strong>खाते नाव:</strong> ${escapeHtml(b.accountName || '')}</p>
-            <p><strong>खाते क्र.:</strong> <span class="font-mono font-bold">${escapeHtml(b.accountNumber)}</span> &nbsp;|&nbsp; <strong>IFSC:</strong> <span class="font-mono font-bold">${escapeHtml(b.ifscCode || '')}</span></p>
-          </div>` : ''}
-          <p class="mb-2 text-xs sm:text-sm font-semibold">तरी कृपया खालील बाबींची नोंद घेऊन सहकार्य करावे:</p>
-          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
-            <li>सदर पत्र मिळाल्यापासून <strong>७ दिवसांच्या आत</strong> एकूण थकीत रक्कम <strong>${escapeHtml(formatINR(d.currentBalance))}</strong> सोसायटीकडे जमा करावी.</li>
-            <li>ऑनलाइन पेमेंट केल्यास त्याचा स्क्रीनशॉट व UTR क्रमांक सोसायटीकडे पाठवावा, जेणेकरून तात्काळ ऑटो पावती दिली जाईल.</li>
-            <li>सोसायटीचे दैनंदिन कामकाज (पाणी, स्वच्छता व सुरक्षा) सुरळीत चालण्यासाठी व महाराष्ट्र सहकारी संस्था उपविधीनुसार विलंब व्याज/कारवाई टाळण्यासाठी वेळेवर भरणा आवश्यक आहे.</li>
-          </ol>
-          <p class="text-xs sm:text-sm mb-6">आपण सदर रक्कम यापूर्वीच भरली असल्यास कृपया ही सूचना दुर्लक्षित करून पावतीची प्रत सोसायटी कार्यालयात दाखवावी.</p>
-          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
-            <div>
-              <p class="text-[11px] text-slate-500">सोसायटी डिजिटल पोर्टलद्वारे जारी</p>
-              ${d.duesIntimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">✅ इंटिमेशन नोंद: ${escapeHtml(d.duesIntimationSentDate)}</p>` : ''}
-            </div>
-            <div class="text-right font-bold">
-              <p>शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</p>
-              <p class="mt-8">मानद सचिव / खजिनदार</p>
-              <p class="text-xs font-normal text-slate-600">(कार्यकारिणी समिती)</p>
-            </div>
-          </div>`;
-      }
+      area.innerHTML = buildMaintDuesIntimationHTML(d, activeIntimationLang === 'en' ? 'en' : 'mr');
 
       const personalMsg = buildMaintDuesIntimationMessage(d, activeIntimationLang, false);
       const groupMsg = buildMaintDuesIntimationMessage(d, activeIntimationLang, true);
@@ -17898,15 +18194,7 @@
 
       const mem = (state.members || []).find(m => String(m.flat) === String(t.flat));
       const ownerPhone = (mem && mem.phone) || t.phone || '';
-      const st = getAgreementStatus(t.toDate);
-      const isExp = st.diffDays !== null && st.diffDays < 0;
-      const todayISO = new Date().toISOString().slice(0, 10);
-      const fy = getFinancialYearTag(todayISO);
-      const refNo = `SSB/INT/${fy}/${String(t.flat || '').replace(/[^a-zA-Z0-9]/g, '')}`;
-      const todayDispMr = new Date().toLocaleDateString('mr-IN', { day: '2-digit', month: 'long', year: 'numeric' });
-      const todayDispEn = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' });
 
-      // Update language toggle buttons
       const btnMr = document.getElementById('btn-int-lang-mr');
       const btnEn = document.getElementById('btn-int-lang-en');
       if (btnMr && btnEn) {
@@ -17918,119 +18206,7 @@
           : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
       }
 
-      if (activeIntimationLang === 'en') {
-        const statusLine = isExp
-          ? `has EXPIRED ${Math.abs(st.diffDays)} day(s) ago on ${t.toDate}`
-          : (st.diffDays === 0 ? `is expiring TODAY (${t.toDate})` : `is scheduled to expire in ${st.diffDays} day(s) on ${t.toDate}`);
-        area.innerHTML = `
-          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
-            <h2 class="text-base sm:text-lg font-extrabold tracking-wide uppercase">SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOCIETY LTD.</h2>
-            <p class="text-xs font-medium text-slate-700">Regd. No. TNA/VSI/HSG/(TC)/26019/2014</p>
-            <p class="text-xs text-slate-600">Sant Nagar, Manvelpada Road, Virar (East), Dist. Palghar - 401305</p>
-          </div>
-          <div class="flex justify-between text-xs font-semibold mb-4">
-            <span>Ref. No.: ${escapeHtml(refNo)}</span>
-            <span>Date: ${escapeHtml(todayDispEn)}</span>
-          </div>
-          <div class="text-center mb-4">
-            <span class="inline-block px-4 py-1 border-2 border-slate-900 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-              INTIMATION NOTICE — LEAVE &amp; LICENSE AGREEMENT EXPIRY
-            </span>
-          </div>
-          <div class="mb-4 text-xs sm:text-sm">
-            <p class="font-bold">To,</p>
-            <p class="font-bold">Shri / Smt. ${escapeHtml(t.owner || 'Flat Owner')}</p>
-            <p>Flat No. <strong>B/${escapeHtml(t.flat)}</strong>, Shiv Sai Sankul 'B' Wing</p>
-          </div>
-          <p class="font-bold underline mb-3 text-xs sm:text-sm">Subject: 15-Day Prior Intimation for Renewal / Completion of Leave &amp; License Agreement (Flat B/${escapeHtml(t.flat)})</p>
-          <p class="mb-3 text-xs sm:text-sm">Dear Member,</p>
-          <p class="mb-3 text-xs sm:text-sm">
-            As per Society records, your flat <strong>B/${escapeHtml(t.flat)}</strong> has been given on Leave &amp; License basis to <strong>${escapeHtml(t.name)}</strong> for the period from <strong>${escapeHtml(t.fromDate || '—')}</strong> to <strong>${escapeHtml(t.toDate || '—')}</strong>. Please note that this agreement <strong>${escapeHtml(statusLine)}</strong>.
-          </p>
-          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
-            <tbody>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-44">Flat No. / Owner</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(t.flat)} — ${escapeHtml(t.owner || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Tenant Name &amp; Contact</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.name)} (${escapeHtml(t.phone || '—')})</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Agreement Period</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.fromDate || '—')} to <strong>${escapeHtml(t.toDate || '—')}</strong></td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">Society NOC Status</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold">${t.nocStatus === 'मिळाले' ? 'Received / Clear' : 'Pending'}</td></tr>
-            </tbody>
-          </table>
-          <p class="mb-2 text-xs sm:text-sm font-semibold">You are requested to submit the following documents to the Society Office before expiry / within 15 days:</p>
-          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
-            <li>Copy of renewed Registered Leave &amp; License Agreement (or written vacating intimation).</li>
-            <li>Updated Police Verification Certificate of the tenant(s).</li>
-            <li>Society NOC Application &amp; clearance of applicable Non-Occupancy / Maintenance dues.</li>
-            <li>Copy of KYC / Photo ID proof of tenant &amp; family members.</li>
-          </ol>
-          <p class="text-xs sm:text-sm mb-6">Cooperation from all members helps maintain complete society safety and statutory compliance under MCS Bye-laws.</p>
-          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
-            <div>
-              <p class="text-[11px] text-slate-500">Issued via Society Portal</p>
-              ${t.intimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">Intimation Logged: ${escapeHtml(t.intimationSentDate)}</p>` : ''}
-            </div>
-            <div class="text-right font-bold">
-              <p>For SHIV SAI SANKUL 'B' WING CO-OP. HSG. SOC. LTD.</p>
-              <p class="mt-8">Hon. Secretary / Chairman</p>
-              <p class="text-xs font-normal text-slate-600">(Managing Committee)</p>
-            </div>
-          </div>`;
-      } else {
-        const statusLineMr = isExp
-          ? `मुदत ${Math.abs(st.diffDays)} दिवसांपूर्वी (दिनांक ${t.toDate} रोजी) संपलेली आहे`
-          : (st.diffDays === 0 ? `मुदत आज (दिनांक ${t.toDate} रोजी) संपत आहे` : `मुदत पुढील ${st.diffDays} दिवसांत (दिनांक ${t.toDate} रोजी) संपणार आहे`);
-        area.innerHTML = `
-          <div class="text-center border-b-2 border-slate-900 pb-3 mb-4">
-            <h2 class="text-base sm:text-lg font-extrabold">शिवसाई संकुल बी विंग को-ऑपरेटिव्ह सोसायटी लिमिटेड</h2>
-            <p class="text-xs font-medium text-slate-700">नोंदणी क्र.: TNS/VSI/HSG/(TC)/26019/2014</p>
-            <p class="text-xs text-slate-600">संत नगर, मनवेलपाडा रोड, विरार (पूर्व), जि. पालघर - ४०१३०५</p>
-          </div>
-          <div class="flex justify-between text-xs font-semibold mb-4">
-            <span>संदर्भ क्र.: ${escapeHtml(refNo)}</span>
-            <span>दिनांक: ${escapeHtml(todayDispMr)}</span>
-          </div>
-          <div class="text-center mb-4">
-            <span class="inline-block px-4 py-1 border-2 border-slate-900 font-extrabold text-xs sm:text-sm">
-              भाडेकरार मुदत समाप्ती पूर्वसूचना पत्र (INTIMATION LETTER)
-            </span>
-          </div>
-          <div class="mb-4 text-xs sm:text-sm">
-            <p class="font-bold">प्रति,</p>
-            <p class="font-bold">श्री. / सौ. ${escapeHtml(t.owner || 'फ्लॅट मालक')}</p>
-            <p>फ्लॅट क्र. <strong>B/${escapeHtml(t.flat)}</strong>, शिवसाई संकुल बी विंग</p>
-          </div>
-          <p class="font-bold underline mb-3 text-xs sm:text-sm">विषय: फ्लॅट क्र. B/${escapeHtml(t.flat)} च्या भाडेकराराची मुदत संपण्याबाबत १५ दिवस पूर्वसूचना.</p>
-          <p class="mb-3 text-xs sm:text-sm">महोदय / महोदया,</p>
-          <p class="mb-3 text-xs sm:text-sm">
-            सोसायटीच्या दप्तरी नोंदीनुसार आपला फ्लॅट क्र. <strong>B/${escapeHtml(t.flat)}</strong> हा श्री./सौ. <strong>${escapeHtml(t.name)}</strong> यांना दिनांक <strong>${escapeHtml(t.fromDate || '—')}</strong> ते दिनांक <strong>${escapeHtml(t.toDate || '—')}</strong> या कालावधीसाठी भाडेतत्त्वावर दिलेला आहे. सदर भाडेकराराची <strong>${escapeHtml(statusLineMr)}</strong>.
-          </p>
-          <table class="w-full border-collapse border border-slate-400 text-xs mb-4">
-            <tbody>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50 w-44">फ्लॅट क्र. व मालकाचे नाव</td><td class="border border-slate-400 px-2.5 py-1.5 font-bold">B/${escapeHtml(t.flat)} — ${escapeHtml(t.owner || '—')}</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">भाडेकरूचे नाव व संपर्क</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.name)} (${escapeHtml(t.phone || '—')})</td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">कराराचा कालावधी</td><td class="border border-slate-400 px-2.5 py-1.5">${escapeHtml(t.fromDate || '—')} ते <strong>${escapeHtml(t.toDate || '—')}</strong></td></tr>
-              <tr><td class="border border-slate-400 px-2.5 py-1.5 font-semibold bg-slate-50">सोसायटी NOC स्थिती</td><td class="border border-slate-400 px-2.5 py-1.5 font-semibold">${escapeHtml(t.nocStatus || 'बाकी')}</td></tr>
-            </tbody>
-          </table>
-          <p class="mb-2 text-xs sm:text-sm font-semibold">तरी कृपया मुदत संपण्यापूर्वी (१५ दिवसांच्या आत) खालील कागदपत्रे सोसायटी कार्यालयात जमा करून सहकार्य करावे:</p>
-          <ol class="list-decimal pl-5 space-y-1 text-xs sm:text-sm mb-4">
-            <li>नवीन नोंदणीकृत भाडेकरारनामा प्रत (Registered Leave &amp; License Agreement) किंवा फ्लॅट रिकामा करण्याची लेखी पूर्वसूचना.</li>
-            <li>भाडेकरूंचे अद्ययावत पोलीस पडताळणी प्रमाणपत्र (Police Verification Certificate).</li>
-            <li>सोसायटी NOC अर्ज व थकीत देखभाल / नॉन-ऑक्युपन्सी शुल्काची पूर्तता.</li>
-            <li>भाडेकरू व कुटुंबीयांचे आधार/ओळखपत्र प्रत.</li>
-          </ol>
-          <p class="text-xs sm:text-sm mb-6">सोसायटीची सुरक्षितता व महाराष्ट्र सहकारी संस्था उपविधींच्या पालनासाठी आपले सहकार्य अपेक्षित आहे.</p>
-          <div class="flex justify-between items-end pt-4 text-xs sm:text-sm">
-            <div>
-              <p class="text-[11px] text-slate-500">सोसायटी डिजिटल पोर्टलद्वारे जारी</p>
-              ${t.intimationSentDate ? `<p class="text-[11px] font-bold text-emerald-700">✅ इंटिमेशन नोंद: ${escapeHtml(t.intimationSentDate)}</p>` : ''}
-            </div>
-            <div class="text-right font-bold">
-              <p>शिवसाई संकुल बी विंग को-ऑप. सोसायटी लि. करिता</p>
-              <p class="mt-8">मानद सचिव / अध्यक्ष</p>
-              <p class="text-xs font-normal text-slate-600">(कार्यकारिणी समिती)</p>
-            </div>
-          </div>`;
-      }
+      area.innerHTML = buildTenantIntimationHTML(t, activeIntimationLang === 'en' ? 'en' : 'mr');
 
       // Wire personal & group WhatsApp links directly on the modal
       const personalMsg = buildTenantIntimationMessage(t, activeIntimationLang, false);
@@ -18586,6 +18762,7 @@
       renderNoc(false);
       if (activeTab === 'nomination') renderNomination(false);
       if (typeof window.updateShareTransferBadges === 'function') window.updateShareTransferBadges();
+      if (typeof window.renderShareMgrAccessPanels === 'function') window.renderShareMgrAccessPanels();
       if (typeof window.renderSocietyByeLaws === 'function') window.renderSocietyByeLaws();
       if (typeof window.renderByeLawForms === 'function') window.renderByeLawForms();
       if (typeof window.renderStatutoryRegisters === 'function') window.renderStatutoryRegisters();
@@ -22672,12 +22849,12 @@
       const btnIntPrintLetter = document.getElementById('btn-int-print-letter');
       if (btnIntPrintLetter) {
         btnIntPrintLetter.addEventListener('click', () => {
-          const area = document.getElementById('intimation-letter-print-area');
-          if (!area) return;
+          const docData = buildActiveIntimationLetterHTML();
+          if (!docData || !docData.html) return;
           printHtmlInHiddenIframe(
-            'Intimation Letter',
-            area.innerHTML,
-            '@page{size:A4 portrait;margin:10mm;}body{font-size:12.5px;line-height:1.5;padding:8px 12px;}table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #64748b;padding:5px 8px;font-size:11.5px;}.text-center{text-align:center;}.text-right{text-align:right;}.font-bold,.font-extrabold,.font-semibold{font-weight:700;}.underline{text-decoration:underline;}.uppercase{text-transform:uppercase;}.flex{display:flex;}.justify-between{justify-content:space-between;}.items-end{align-items:flex-end;}.border-b-2{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;}.border-2{border:2px solid #0f172a;padding:4px 12px;display:inline-block;}.mb-4{margin-bottom:12px;}.mb-3{margin-bottom:9px;}.mb-2{margin-bottom:6px;}.mt-6{margin-top:20px;}.pt-4{padding-top:12px;}.pl-5{padding-left:20px;}.bg-slate-50{background:#f8fafc;}.bg-amber-50{background:#fffbeb;}.bg-rose-50{background:#fff1f2;}.text-rose-700{color:#be123c;}',
+            docData.title,
+            docData.html,
+            '@page{size:A4 portrait;margin:8mm;}body{margin:0;padding:0;background:#fff;}',
             'portrait'
           );
         });
@@ -22686,37 +22863,16 @@
       const btnIntDownloadPdf = document.getElementById('btn-int-download-pdf');
       if (btnIntDownloadPdf) {
         btnIntDownloadPdf.addEventListener('click', () => {
-          const area = document.getElementById('intimation-letter-print-area');
-          if (!area) return;
-          let flatTag = 'Flat';
-          let prefix = 'Intimation_Letter';
-          if (activeIntimationMode === 'dues') {
-            const d = getMaintDuesRecordForIntimation(activeIntimationDuesFlat, activeIntimationDuesBillId);
-            if (!d) return;
-            flatTag = String(d.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
-            prefix = 'Maintenance_Dues_Intimation';
-          } else {
-            const t = (state.tenants || []).find(x => x.id === activeIntimationTenantId);
-            if (!t) return;
-            flatTag = String(t.flat || 'Flat').replace(/[^a-zA-Z0-9]/g, '');
-          }
-          const langTag = activeIntimationLang === 'en' ? 'English' : 'Marathi';
-          const filename = `${prefix}_Flat_${flatTag}_${langTag}.pdf`;
+          const docData = buildActiveIntimationLetterHTML();
+          if (!docData || !docData.html) return;
           exportReliablePdf({
             mode: 'fit-single',
+            allowAutoMultipage: true,
             orientation: 'portrait',
             widthPx: 740,
             marginMm: 8,
-            clonePadding: '22px 28px',
-            filename,
-            element: area,
-            prepareStage: (st) => {
-              const first = st.firstElementChild;
-              if (first) {
-                first.style.border = '1px solid #cbd5e1';
-                first.style.borderRadius = '0';
-              }
-            },
+            filename: docData.filename,
+            html: docData.html,
             fallbackPrint: () => { if (btnIntPrintLetter) btnIntPrintLetter.click(); }
           });
         });
@@ -24502,7 +24658,7 @@
         }
 
         function updateShareTransferBadges() {
-          const pending = isAdmin() ? getPendingShareRequests() : [];
+          const pending = canManageShareTransfer() ? getPendingShareRequests() : [];
           const badge = document.getElementById('share-tr-req-badge');
           if (badge) {
             if (pending.length > 0) {
@@ -24534,12 +24690,88 @@
           }
         }
 
+        function renderShareMgrAccessPanels() {
+          const adminPanel = document.getElementById('share-mgr-admin-panel');
+          const memberBanner = document.getElementById('share-mgr-member-banner');
+          const smgrMap = getShareMgrAccessMap();
+          const now = Date.now();
+          const activeList = Object.entries(smgrMap)
+            .filter(([, e]) => e && e.smgrStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > now))
+            .map(([flat, e]) => ({ flat, ...e }));
+
+          if (adminPanel) {
+            if (isAdmin()) {
+              adminPanel.classList.remove('hidden');
+              const sortedMembers = getSortedMembers();
+              const activeHtml = activeList.length
+                ? `<div class="pt-2 border-t border-indigo-200/80 space-y-1.5">
+                    <div class="text-[11px] font-bold text-indigo-950">सध्या शेअर नाव नोंद संपादन अधिकार असलेले सभासद (${activeList.length}):</div>
+                    <div class="flex flex-wrap gap-2">${activeList.map(a => {
+                      const remTxt = a.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(a.expiresAt) - now);
+                      const mem = (state.members || []).find(m => String(m.flat) === String(a.flat));
+                      const mName = (mem && mem.name) || a.name || 'सभासद';
+                      return `<span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white border border-emerald-300 text-xs shadow-2xs">
+                        <span class="font-extrabold text-slate-900">B/${escapeHtml(a.flat)} — ${escapeHtml(mName)}</span>
+                        <span class="text-emerald-700 font-semibold">(${escapeHtml(remTxt)})</span>
+                        <button type="button" data-smgr-revoke="${escapeHtml(a.flat)}" class="text-rose-600 hover:underline font-bold">रद्द करा</button>
+                      </span>`;
+                    }).join('')}</div>
+                  </div>`
+                : `<p class="text-[11px] text-slate-600">सध्या कोणत्याही सभासदाला शेअर नाव नोंद संपादनाचा अधिकार दिलेला नाही.</p>`;
+
+              adminPanel.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-xs font-bold">🔑</span>
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-indigo-950">शेअर नाव नोंद संपादन अधिकार (Member Delegation)</div>
+                    <div class="text-[11px] text-indigo-800">निवडलेल्या सभासदाला सर्व फ्लॅट्सच्या शेअर सर्टिफिकेट नाव नोंदी मंजूर/नाकारणे व संपादन करण्याचा अधिकार मिळेल.</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+                  <span class="font-bold text-indigo-950">सभासद निवडा:</span>
+                  <select id="smgr-select-flat" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                    ${sortedMembers.map(m => `<option value="${escapeHtml(m.flat)}">B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('')}
+                  </select>
+                  <select id="smgr-select-dur" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                    <option value="permanent" selected>कायमस्वरूपी (Permanent)</option>
+                    <option value="43200">३० दिवस</option>
+                    <option value="10080">७ दिवस</option>
+                    <option value="1440">२४ तास</option>
+                  </select>
+                  <button type="button" id="btn-smgr-grant" class="px-3.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition">✓ अधिकार द्या</button>
+                </div>
+                ${activeHtml}`;
+            } else {
+              adminPanel.classList.add('hidden');
+              adminPanel.innerHTML = '';
+            }
+          }
+
+          if (memberBanner) {
+            if (isDelegatedShareManager()) {
+              const entry = smgrMap[String(loggedInFlat)] || {};
+              const remTxt = entry.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(entry.expiresAt || 0) - now);
+              memberBanner.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="text-base">✅</span>
+                  <span><strong>शेअर नाव नोंद संपादन अधिकार सक्रिय (फ्लॅट B/${escapeHtml(loggedInFlat)}):</strong> तुम्ही सर्व फ्लॅट्सच्या प्रलंबित विनंत्या मंजूर/नाकारू शकता आणि शेअर सर्टिफिकेटवर नाव नोंदवू शकता.</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap">कालावधी: ${escapeHtml(remTxt)}</span>`;
+              memberBanner.classList.remove('hidden');
+            } else {
+              memberBanner.classList.add('hidden');
+              memberBanner.innerHTML = '';
+            }
+          }
+        }
+        window.renderShareMgrAccessPanels = renderShareMgrAccessPanels;
+
         function renderPendingQueue() {
           const box = document.getElementById('share-tr-pending-box');
           const listEl = document.getElementById('share-tr-pending-list');
           const cntEl = document.getElementById('share-tr-pending-count');
           if (!box || !listEl) return;
-          if (!isAdmin()) {
+          if (!canManageShareTransfer()) {
             box.classList.add('hidden');
             return;
           }
@@ -24593,7 +24825,7 @@
           }
 
           if (clearCoBtn) {
-            if (isAdmin() && m.coOwnerName) clearCoBtn.classList.remove('hidden');
+            if (canManageShareTransfer() && m.coOwnerName) clearCoBtn.classList.remove('hidden');
             else clearCoBtn.classList.add('hidden');
           }
 
@@ -24605,7 +24837,7 @@
 
           if (memberBanner) {
             const req = getMap()['__share_tr_' + String(m.flat)];
-            if (!isAdmin() && req && req.type === 'share_transfer') {
+            if (!canManageShareTransfer() && req && req.type === 'share_transfer') {
               if (req.reqStatus === 'pending') {
                 memberBanner.className = 'rounded-xl border border-amber-300 bg-amber-50 p-3 text-xs text-amber-950 font-semibold';
                 memberBanner.textContent = `⏳ तुमची विनंती ॲडमिन मंजुरीसाठी प्रलंबित आहे: "${req.newName}" (${(TRANSFER_META[req.transferType] || TRANSFER_META.co_owner).label}).`;
@@ -24648,7 +24880,7 @@
                     </div>
                     ${ev.remarks ? `<div class="text-[11px] text-slate-600">टीप: ${escapeHtml(ev.remarks)}</div>` : ''}
                   </div>
-                  ${isAdmin() ? `<button type="button" data-del-endorse-idx="${idx}" data-del-endorse-flat="${escapeHtml(m.flat)}" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">नोंद काढा</button>` : ''}
+                  ${canManageShareTransfer() ? `<button type="button" data-del-endorse-idx="${idx}" data-del-endorse-flat="${escapeHtml(m.flat)}" class="text-[11px] font-bold text-rose-600 hover:underline shrink-0">नोंद काढा</button>` : ''}
                 </div>`).join('');
             }
           }
@@ -24717,7 +24949,8 @@
         }
 
         function openShareTransferModal(preferredFlat) {
-          const list = (!isAdmin() && loggedInFlat)
+          const shareMgr = canManageShareTransfer();
+          const list = (!shareMgr && loggedInFlat)
             ? getSortedMembers().filter(x => String(x.flat) === String(loggedInFlat))
             : getSortedMembers();
           const sel = document.getElementById('str-flat-select');
@@ -24742,11 +24975,15 @@
           if (isAdmin()) {
             if (heading) heading.textContent = 'ॲडमिन थेट नाव नोंद / हस्तांतरण (Share Certificate Endorsement)';
             if (submitBtn) submitBtn.textContent = '✅ शेअर सर्टिफिकेटवर नाव नोंदवा (मंजूर)';
+          } else if (shareMgr) {
+            if (heading) heading.textContent = 'अधिकृत नाव नोंद / हस्तांतरण (Delegated Share Editor)';
+            if (submitBtn) submitBtn.textContent = '✅ शेअर सर्टिफिकेटवर नाव नोंदवा (मंजूर)';
           } else {
             if (heading) heading.textContent = 'नाव चढवण्याची ऑनलाइन विनंती पाठवा (Member Request)';
             if (submitBtn) submitBtn.textContent = '📩 ॲडमिनकडे नाव नोंद विनंती पाठवा';
           }
 
+          renderShareMgrAccessPanels();
           renderPendingQueue();
           renderSelectedFlatDetails(chosenFlat);
           openModal('modal-share-transfer');
@@ -24816,7 +25053,7 @@
         const clearCoBtn = document.getElementById('btn-str-clear-coowner');
         if (clearCoBtn) {
           clearCoBtn.addEventListener('click', () => {
-            if (!isAdmin()) return;
+            if (!canManageShareTransfer()) return;
             const flat = selFlat ? selFlat.value : '';
             const m = (state.members || []).find(x => String(x.flat) === String(flat));
             if (!m || !m.coOwnerName) return;
@@ -24824,7 +25061,7 @@
               const prev = m.coOwnerName;
               delete m.coOwnerName;
               recordAuditEvent('सह-सभासद नाव काढले', `फ्लॅट ${m.flat}: ${prev}`);
-              saveState();
+              saveState(isAdmin() ? undefined : ['members', 'auditLog']);
               renderAll();
               renderSelectedFlatDetails(m.flat);
               showToast('सह-सभासद नाव काढले गेले.');
@@ -24832,12 +25069,51 @@
           });
         }
 
-        // Delegate pending queue actions + delete endorsement history
+        // Delegate pending queue actions + Admin delegation grant/revoke + delete endorsement history
         const modalEl = document.getElementById('modal-share-transfer');
         if (modalEl) {
           modalEl.addEventListener('click', (e) => {
+            if (e.target.closest('#btn-smgr-grant')) {
+              if (!isAdmin()) return;
+              const flatEl = document.getElementById('smgr-select-flat');
+              const durEl = document.getElementById('smgr-select-dur');
+              const flat = flatEl ? String(flatEl.value || '').trim() : '';
+              if (!flat) return;
+              const durVal = durEl ? durEl.value : 'permanent';
+              const isPerm = durVal === 'permanent';
+              const mins = isPerm ? 0 : (Number(durVal) || 1440);
+              const mem = (state.members || []).find(m => String(m.flat) === flat);
+              const map = getMap();
+              map['__smgr_' + flat] = {
+                flat,
+                name: (mem && mem.name) || 'सभासद',
+                smgrStatus: 'approved',
+                permanent: isPerm,
+                expiresAt: isPerm ? null : (Date.now() + mins * 60 * 1000),
+                grantedAt: Date.now()
+              };
+              recordAuditEvent('शेअर नाव नोंद संपादन अधिकार दिला', `फ्लॅट B/${flat} — ${(mem && mem.name) || 'सभासद'} (${isPerm ? 'कायमस्वरूपी' : mins + ' मि.'})`);
+              saveState();
+              renderAll();
+              showToast(`✅ फ्लॅट B/${flat} ला शेअर नाव नोंद संपादन अधिकार दिला!`);
+              return;
+            }
+            const smgrRevokeBtn = e.target.closest('[data-smgr-revoke]');
+            if (smgrRevokeBtn) {
+              if (!isAdmin()) return;
+              const flat = String(smgrRevokeBtn.dataset.smgrRevoke || '').trim();
+              const map = getMap();
+              if (flat && map['__smgr_' + flat]) {
+                delete map['__smgr_' + flat];
+                recordAuditEvent('शेअर नाव नोंद संपादन अधिकार रद्द', `फ्लॅट B/${flat}`);
+                saveState();
+                renderAll();
+                showToast(`फ्लॅट B/${flat} चा शेअर नाव नोंद संपादन अधिकार रद्द केला.`);
+              }
+              return;
+            }
             const loadBtn = e.target.closest('[data-str-load-req]');
-            if (loadBtn && isAdmin()) {
+            if (loadBtn && canManageShareTransfer()) {
               const fl = loadBtn.dataset.strLoadReq;
               const req = getMap()['__share_tr_' + String(fl)];
               if (req) {
@@ -24857,13 +25133,13 @@
               return;
             }
             const rejBtn = e.target.closest('[data-str-reject-req]');
-            if (rejBtn && isAdmin()) {
+            if (rejBtn && canManageShareTransfer()) {
               const fl = rejBtn.dataset.strRejectReq;
               const map = getMap();
               if (map['__share_tr_' + String(fl)]) {
                 map['__share_tr_' + String(fl)].reqStatus = 'rejected';
                 recordAuditEvent('शेअर नाव विनंती नाकारली', `फ्लॅट ${fl}`);
-                saveState();
+                saveState(isAdmin() ? undefined : ['accountingAccess', 'auditLog']);
                 renderAll();
                 renderPendingQueue();
                 renderSelectedFlatDetails(fl);
@@ -24872,7 +25148,7 @@
               return;
             }
             const delBtn = e.target.closest('[data-del-endorse-idx]');
-            if (delBtn && isAdmin()) {
+            if (delBtn && canManageShareTransfer()) {
               const fl = delBtn.dataset.delEndorseFlat;
               const idx = parseInt(delBtn.dataset.delEndorseIdx, 10);
               const m = (state.members || []).find(x => String(x.flat) === String(fl));
@@ -24880,7 +25156,7 @@
               askConfirm('हस्तांतरण नोंद काढा', 'ही शेअर सर्टिफिकेट नोंद इतिहासातून काढायची का?', () => {
                 m.shareEndorsements.splice(idx, 1);
                 recordAuditEvent('शेअर हस्तांतरण नोंद काढली', `फ्लॅट ${fl}`);
-                saveState();
+                saveState(isAdmin() ? undefined : ['members', 'auditLog']);
                 renderAll();
                 renderSelectedFlatDetails(fl);
                 showToast('नोंद इतिहासातून काढली.');
@@ -24889,12 +25165,13 @@
           });
         }
 
-        // Submit handler (Member Request OR Admin Direct Approval)
+        // Submit handler (Member Request OR Admin / Delegated Direct Approval)
         const form = document.getElementById('form-share-transfer');
         if (form) {
           form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const flat = (!isAdmin() && loggedInFlat) ? String(loggedInFlat) : String(document.getElementById('str-flat-select').value || '');
+            const shareMgr = canManageShareTransfer();
+            const flat = (!shareMgr && loggedInFlat) ? String(loggedInFlat) : String(document.getElementById('str-flat-select').value || '');
             const m = (state.members || []).find(x => String(x.flat) === flat);
             if (!m) { showToast('फ्लॅट नोंद आढळली नाही.'); return; }
             const transferType = document.getElementById('str-type').value || 'co_owner';
@@ -24911,7 +25188,7 @@
             const map = getMap();
             const key = '__share_tr_' + flat;
 
-            if (!isAdmin()) {
+            if (!shareMgr) {
               map[key] = {
                 type: 'share_transfer',
                 flat,
@@ -24972,7 +25249,7 @@
             }
 
             recordAuditEvent('शेअर सर्टिफिकेट नाव नोंद', `फ्लॅट ${flat}: ${meta.short} → ${newName}`);
-            saveState();
+            saveState(isAdmin() ? undefined : ['members', 'accountingAccess', 'auditLog']);
             document.getElementById('str-new-name').value = '';
             document.getElementById('str-relation').value = '';
             document.getElementById('str-phone').value = '';
@@ -26803,11 +27080,110 @@
           }).join('');
         }
 
+        function renderRegisterMgrAccessPanels() {
+          const adminPanel = document.getElementById('reg-mgr-admin-panel');
+          const memberBanner = document.getElementById('reg-mgr-member-banner');
+          const rmgrMap = getRegMgrAccessMap();
+          const smgrMap = getShareMgrAccessMap();
+          const now = Date.now();
+          const activeReg = Object.entries(rmgrMap)
+            .filter(([, e]) => e && e.rmgrStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > now))
+            .map(([flat, e]) => ({ flat, kind: 'reg', ...e }));
+          const activeShare = Object.entries(smgrMap)
+            .filter(([, e]) => e && e.smgrStatus === 'approved' && (e.permanent || Number(e.expiresAt || 0) > now))
+            .map(([flat, e]) => ({ flat, kind: 'share', ...e }));
+
+          if (adminPanel) {
+            if (isAdmin()) {
+              adminPanel.classList.remove('hidden');
+              const sortedMembers = [...(state.members || [])].sort((a, b) =>
+                String(a.flat).localeCompare(String(b.flat), undefined, { numeric: true })
+              );
+              const renderChips = (list, label, attr) => list.length
+                ? `<div class="space-y-1">
+                    <div class="text-[11px] font-bold text-indigo-950">${label} (${list.length}):</div>
+                    <div class="flex flex-wrap gap-1.5">${list.map(a => {
+                      const remTxt = a.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(a.expiresAt) - now);
+                      const mem = (state.members || []).find(m => String(m.flat) === String(a.flat));
+                      const mName = (mem && mem.name) || a.name || 'सभासद';
+                      return `<span class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-white border border-emerald-300 text-xs shadow-2xs">
+                        <span class="font-extrabold text-slate-900">B/${escapeHtml(a.flat)} — ${escapeHtml(mName)}</span>
+                        <span class="text-emerald-700 font-semibold">(${escapeHtml(remTxt)})</span>
+                        <button type="button" ${attr}="${escapeHtml(a.flat)}" class="text-rose-600 hover:underline font-bold">रद्द करा</button>
+                      </span>`;
+                    }).join('')}</div>
+                  </div>`
+                : '';
+
+              const activeHtml = (activeReg.length || activeShare.length)
+                ? `<div class="pt-2 border-t border-indigo-200/80 space-y-2">
+                    ${renderChips(activeReg, 'सध्या I / J / शेअर रजिस्टर संपादन अधिकार असलेले सभासद', 'data-rmgr-revoke')}
+                    ${renderChips(activeShare, 'सध्या शेअर नाव नोंद संपादन अधिकार असलेले सभासद', 'data-smgr-revoke')}
+                  </div>`
+                : `<p class="text-[11px] text-slate-600">सध्या कोणत्याही सभासदाला I / J / शेअर रजिस्टर किंवा शेअर नाव नोंद संपादन अधिकार दिलेला नाही. खालील यादीतून सभासद निवडून अधिकार द्या.</p>`;
+
+              adminPanel.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-indigo-700 text-white flex items-center justify-center text-xs font-bold">🔑</span>
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-indigo-950">I / J / शेअर रजिस्टर व शेअर नाव नोंद संपादन अधिकार (Member Delegation)</div>
+                    <div class="text-[11px] text-indigo-800">निवडलेल्या सभासदाला फक्त I/J/शेअर रजिस्टर, शेअर नाव नोंद किंवा दोन्ही अपडेट करण्याचा अधिकार द्या.</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+                  <span class="font-bold text-indigo-950">सभासद निवडा:</span>
+                  <select id="rmgr-select-flat" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                    ${sortedMembers.map(m => `<option value="${escapeHtml(m.flat)}">B/${escapeHtml(m.flat)} — ${escapeHtml(m.name)}</option>`).join('')}
+                  </select>
+                  <select id="rmgr-select-scope" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                    <option value="both" selected>दोन्ही (रजिस्टर + शेअर नाव नोंद)</option>
+                    <option value="reg">फक्त I / J / शेअर रजिस्टर</option>
+                    <option value="share">फक्त शेअर नाव नोंद</option>
+                  </select>
+                  <select id="rmgr-select-dur" class="px-2.5 py-1.5 rounded-lg border border-indigo-300 bg-white text-xs font-semibold text-slate-800">
+                    <option value="permanent" selected>कायमस्वरूपी (Permanent)</option>
+                    <option value="43200">३० दिवस</option>
+                    <option value="10080">७ दिवस</option>
+                    <option value="1440">२४ तास</option>
+                  </select>
+                  <button type="button" id="btn-rmgr-grant" class="px-3.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow-xs transition">✓ अधिकार द्या</button>
+                </div>
+                ${activeHtml}`;
+            } else {
+              adminPanel.classList.add('hidden');
+              adminPanel.innerHTML = '';
+            }
+          }
+
+          if (memberBanner) {
+            const hasReg = isDelegatedRegisterManager();
+            const hasShare = isDelegatedShareManager();
+            if (hasReg || hasShare) {
+              const entry = (hasReg ? rmgrMap[String(loggedInFlat)] : smgrMap[String(loggedInFlat)]) || {};
+              const remTxt = entry.permanent ? 'कायमस्वरूपी' : formatAccRemaining(Number(entry.expiresAt || 0) - now);
+              const permsTxt = (hasReg && hasShare)
+                ? 'I / J / शेअर रजिस्टर आणि शेअर नाव नोंद'
+                : (hasReg ? 'I / J / शेअर रजिस्टर' : 'शेअर नाव नोंद');
+              memberBanner.innerHTML = `
+                <div class="flex items-center gap-2">
+                  <span class="text-base">✅</span>
+                  <span><strong>संपादन अधिकार सक्रिय (फ्लॅट B/${escapeHtml(loggedInFlat)}):</strong> तुम्ही <strong>${permsTxt}</strong> विभागातील नोंदी अपडेट करू शकता.</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[11px] font-bold whitespace-nowrap">कालावधी: ${escapeHtml(remTxt)}</span>`;
+              memberBanner.classList.remove('hidden');
+            } else {
+              memberBanner.classList.add('hidden');
+              memberBanner.innerHTML = '';
+            }
+          }
+        }
+
         function renderRegisterTable(rows) {
           const wrap = document.getElementById('reg-table-wrap');
           if (!wrap) return;
           const H = escapeHtml;
-          const adminMode = isAdmin();
+          const adminMode = canManageRegisters();
+          const shareMgrMode = canManageShareTransfer();
 
           if (!rows.length) {
             wrap.innerHTML = `<div class="p-8 text-center text-sm text-slate-500">या फिल्टर/शोधासाठी कोणतीही नोंद आढळली नाही.</div>`;
@@ -26929,7 +27305,7 @@
                   <th class="p-2.5 border-r border-amber-800 font-bold">वाटप दिनांक व ठराव</th>
                   <th class="p-2.5 border-r border-amber-800 font-bold">हस्तांतरण / नाव नोंद इतिहास</th>
                   <th class="p-2.5 border-r border-amber-800 font-bold">शेरा</th>
-                  ${adminMode ? `<th class="p-2.5 font-bold text-center">कृती</th>` : ''}
+                  ${(adminMode || shareMgrMode) ? `<th class="p-2.5 font-bold text-center">कृती</th>` : ''}
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-200">
@@ -26953,11 +27329,11 @@
                     </td>
                     <td class="p-2.5 border-r border-slate-200 max-w-[260px]">${renderEndorsementsHtml(r.endorsements, false)}</td>
                     <td class="p-2.5 border-r border-slate-200 max-w-[130px] text-[10.5px] text-slate-600">${H(r.registerRemark || '—')}</td>
-                    ${adminMode ? `
+                    ${(adminMode || shareMgrMode) ? `
                       <td class="p-2.5 text-center whitespace-nowrap">
                         <div class="flex flex-col gap-1">
-                          <button type="button" data-reg-edit="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[10.5px] font-bold">✏️ तपशील बदला</button>
-                          <button type="button" data-reg-transfer="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[10.5px] font-bold">✍️ नाव चढवा</button>
+                          ${adminMode ? `<button type="button" data-reg-edit="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[10.5px] font-bold">✏️ तपशील बदला</button>` : ''}
+                          ${shareMgrMode ? `<button type="button" data-reg-transfer="${H(r.flat)}" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-[10.5px] font-bold">✍️ नाव चढवा</button>` : ''}
                         </div>
                       </td>` : ''}
                   </tr>`).join('')}
@@ -27017,17 +27393,26 @@
 
           const roleNote = document.getElementById('reg-role-note');
           if (roleNote) {
-            roleNote.textContent = isAdmin()
-              ? 'ॲडमिन मोड: तुम्ही कोणतीही वैधानिक नोंद संपादित करू शकता'
-              : 'वाचन मोड (फक्त पाहणे / डाउनलोड — संपादन फक्त ॲडमिनसाठी)';
+            if (isAdmin()) {
+              roleNote.textContent = 'ॲडमिन मोड: तुम्ही कोणतीही वैधानिक नोंद संपादित करू शकता';
+            } else if (canManageRegisters() && canManageShareTransfer()) {
+              roleNote.textContent = 'संपादक मोड: तुम्ही रजिस्टर व शेअर नाव नोंद अपडेट करू शकता';
+            } else if (canManageRegisters()) {
+              roleNote.textContent = 'संपादक मोड: तुम्ही I / J / शेअर रजिस्टर अपडेट करू शकता';
+            } else if (canManageShareTransfer()) {
+              roleNote.textContent = 'वाचन मोड (रजिस्टर) • शेअर नाव नोंद संपादन सक्रिय';
+            } else {
+              roleNote.textContent = 'वाचन मोड (फक्त पाहणे / डाउनलोड — संपादन फक्त अधिकृत वापरकर्त्यासाठी)';
+            }
           }
 
+          renderRegisterMgrAccessPanels();
           renderRegisterTable(rows);
         }
         window.renderStatutoryRegisters = renderStatutoryRegisters;
 
         function openEditModal(flat) {
-          if (!isAdmin()) return;
+          if (!canManageRegisters()) return;
           const m = (state.members || []).find(x => String(x.flat) === String(flat));
           if (!m) return;
           const enr = enrichMember(m, 0);
@@ -27204,6 +27589,65 @@
         const tabSec = document.getElementById('tab-registers');
         if (tabSec) {
           tabSec.addEventListener('click', (e) => {
+            if (e.target.closest('#btn-rmgr-grant')) {
+              if (!isAdmin()) return;
+              const flatEl = document.getElementById('rmgr-select-flat');
+              const scopeEl = document.getElementById('rmgr-select-scope');
+              const durEl = document.getElementById('rmgr-select-dur');
+              const flat = flatEl ? String(flatEl.value || '').trim() : '';
+              if (!flat) return;
+              const scope = scopeEl ? scopeEl.value : 'both';
+              const durVal = durEl ? durEl.value : 'permanent';
+              const isPerm = durVal === 'permanent';
+              const mins = isPerm ? 0 : (Number(durVal) || 1440);
+              const mem = (state.members || []).find(m => String(m.flat) === flat);
+              const base = {
+                flat,
+                name: (mem && mem.name) || 'सभासद',
+                permanent: isPerm,
+                expiresAt: isPerm ? null : (Date.now() + mins * 60 * 1000),
+                grantedAt: Date.now()
+              };
+              if (!state.accountingAccess || typeof state.accountingAccess !== 'object') state.accountingAccess = {};
+              if (scope === 'both' || scope === 'reg') {
+                state.accountingAccess['__rmgr_' + flat] = { ...base, rmgrStatus: 'approved' };
+              }
+              if (scope === 'both' || scope === 'share') {
+                state.accountingAccess['__smgr_' + flat] = { ...base, smgrStatus: 'approved' };
+              }
+              const scopeLbl = scope === 'both' ? 'रजिस्टर + शेअर नाव नोंद' : (scope === 'reg' ? 'I / J / शेअर रजिस्टर' : 'शेअर नाव नोंद');
+              recordAuditEvent(`${scopeLbl} संपादन अधिकार दिला`, `फ्लॅट B/${flat} — ${(mem && mem.name) || 'सभासद'} (${isPerm ? 'कायमस्वरूपी' : mins + ' मि.'})`);
+              saveState();
+              renderAll();
+              showToast(`✅ फ्लॅट B/${flat} ला ${scopeLbl} संपादन अधिकार दिला!`);
+              return;
+            }
+            const rmgrRevokeBtn = e.target.closest('[data-rmgr-revoke]');
+            if (rmgrRevokeBtn) {
+              if (!isAdmin()) return;
+              const flat = String(rmgrRevokeBtn.dataset.rmgrRevoke || '').trim();
+              if (flat && state.accountingAccess && state.accountingAccess['__rmgr_' + flat]) {
+                delete state.accountingAccess['__rmgr_' + flat];
+                recordAuditEvent('रजिस्टर संपादन अधिकार रद्द', `फ्लॅट B/${flat}`);
+                saveState();
+                renderAll();
+                showToast(`फ्लॅट B/${flat} चा I / J / शेअर रजिस्टर संपादन अधिकार रद्द केला.`);
+              }
+              return;
+            }
+            const smgrRevokeBtn = e.target.closest('[data-smgr-revoke]');
+            if (smgrRevokeBtn) {
+              if (!isAdmin()) return;
+              const flat = String(smgrRevokeBtn.dataset.smgrRevoke || '').trim();
+              if (flat && state.accountingAccess && state.accountingAccess['__smgr_' + flat]) {
+                delete state.accountingAccess['__smgr_' + flat];
+                recordAuditEvent('शेअर नाव नोंद संपादन अधिकार रद्द', `फ्लॅट B/${flat}`);
+                saveState();
+                renderAll();
+                showToast(`फ्लॅट B/${flat} चा शेअर नाव नोंद संपादन अधिकार रद्द केला.`);
+              }
+              return;
+            }
             const subBtn = e.target.closest('[data-reg-subtab]');
             if (subBtn) {
               activeSub = subBtn.dataset.regSubtab || 'i';
@@ -27228,7 +27672,7 @@
         const editForm = document.getElementById('form-register-entry');
         if (editForm) editForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (!isAdmin()) { showToast('फक्त ॲडमिन वैधानिक नोंद बदलू शकतात.'); return; }
+          if (!canManageRegisters()) { showToast('फक्त ॲडमिन किंवा परवानगी असलेले सभासद वैधानिक नोंद बदलू शकतात.'); return; }
           const flat = document.getElementById('re-flat').value;
           const idx = (state.members || []).findIndex(x => String(x.flat) === String(flat));
           if (idx === -1) return;
@@ -27254,10 +27698,10 @@
             registerRemark: document.getElementById('re-registerRemark').value.trim()
           };
           state.members[idx] = updated;
-          saveState();
           if (typeof recordAuditEvent === 'function') {
             recordAuditEvent('वैधानिक रजिस्टर अपडेट', `B/${flat} — ${updated.name} (I / J / Share Register)`);
           }
+          saveState(isAdmin() ? undefined : ['members', 'auditLog']);
           closeModal('modal-register-entry');
           renderAll();
           showToast(`✅ फ्लॅट B/${flat} ची वैधानिक रजिस्टर नोंद सेव्ह झाली!`);
