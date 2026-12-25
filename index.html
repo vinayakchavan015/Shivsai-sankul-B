@@ -15415,29 +15415,157 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ================= UNIVERSAL BULLETPROOF PDF & PRINT ENGINE (ZERO-BLANK ACROSS ALL DEVICES) =================
+    // ================= UNIVERSAL BULLETPROOF PDF, PRINT & DOWNLOAD ENGINE (ZERO-HANG / ZERO-TRUNCATION) =================
+    let pdfExportInFlight = false;
+
+    function withPdfTimeout(promise, ms, label) {
+      let timerId = null;
+      const timeoutP = new Promise((_, reject) => {
+        timerId = setTimeout(() => reject(new Error(`Timeout (${label || 'operation'}) after ${ms}ms`)), ms);
+      });
+      return Promise.race([Promise.resolve(promise), timeoutP]).finally(() => {
+        if (timerId !== null) clearTimeout(timerId);
+      });
+    }
+
+    function downloadBlobSafely(blob, filename) {
+      if (!blob || blob.size === 0) throw new Error('Empty download blob');
+      const safeName = String(filename || 'download').replace(/[\\/:*?"<>|]+/g, '_');
+      if (typeof navigator !== 'undefined' && typeof navigator.msSaveOrOpenBlob === 'function') {
+        navigator.msSaveOrOpenBlob(blob, safeName);
+        return true;
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = safeName;
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { a.remove(); } catch {} }, 250);
+      // Keep object URL alive for 60s so slow mobile/Android/iOS download managers finish completely
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} }, 60000);
+      return true;
+    }
+
+    function loadExternalScriptOnce(src, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const existing = Array.from(document.querySelectorAll('script[src]')).find(s => s.src === src);
+        if (existing) {
+          if (existing.dataset.loaded === '1') return resolve(true);
+          const done = () => resolve(true);
+          existing.addEventListener('load', done, { once: true });
+          existing.addEventListener('error', () => reject(new Error('Script load failed: ' + src)), { once: true });
+          setTimeout(() => resolve(false), timeoutMs || 6000);
+          return;
+        }
+        const sc = document.createElement('script');
+        sc.src = src;
+        sc.async = true;
+        sc.crossOrigin = 'anonymous';
+        const timer = setTimeout(() => reject(new Error('Script timeout: ' + src)), timeoutMs || 7000);
+        sc.onload = () => { clearTimeout(timer); sc.dataset.loaded = '1'; resolve(true); };
+        sc.onerror = () => { clearTimeout(timer); reject(new Error('Script error: ' + src)); };
+        document.head.appendChild(sc);
+      });
+    }
+
+    async function ensurePdfLibsLoaded() {
+      const hasH2C = () => typeof window.html2canvas === 'function';
+      const hasJsPdf = () => typeof ((window.jspdf && window.jspdf.jsPDF) || window.jsPDF) === 'function';
+      if (hasH2C() && hasJsPdf()) return true;
+      const h2cUrls = [
+        'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+        'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+      ];
+      const jsPdfUrls = [
+        'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+        'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+      ];
+      if (!hasH2C()) {
+        for (const u of h2cUrls) {
+          try { await loadExternalScriptOnce(u, 6500); if (hasH2C()) break; } catch {}
+        }
+      }
+      if (!hasJsPdf()) {
+        for (const u of jsPdfUrls) {
+          try { await loadExternalScriptOnce(u, 6500); if (hasJsPdf()) break; } catch {}
+        }
+      }
+      return hasH2C() && (hasJsPdf() || typeof window.html2pdf === 'function');
+    }
+
+    async function waitForDocAssetsSafe(doc, fontsMs, imgsMs) {
+      try {
+        if (doc && doc.fonts && doc.fonts.ready) {
+          await withPdfTimeout(doc.fonts.ready, fontsMs || 1800, 'fonts');
+        }
+      } catch {}
+      try {
+        const imgs = Array.from((doc && doc.querySelectorAll) ? doc.querySelectorAll('img') : []);
+        if (imgs.length) {
+          const waits = imgs.map(img => new Promise(resolve => {
+            if (img.complete) return resolve(true);
+            let settled = false;
+            const fin = () => { if (!settled) { settled = true; resolve(true); } };
+            img.addEventListener('load', fin, { once: true });
+            img.addEventListener('error', () => {
+              // Remove broken image so html2canvas never stalls or taints canvas
+              img.setAttribute('data-html2canvas-ignore', 'true');
+              img.style.visibility = 'hidden';
+              fin();
+            }, { once: true });
+          }));
+          await withPdfTimeout(Promise.all(waits), imgsMs || 2500, 'images');
+        }
+      } catch {}
+    }
+
     function printHtmlInHiddenIframe(title, bodyHtml, extraCss, orientation) {
+      const oldIfr = document.getElementById('universal-hidden-print-frame');
+      if (oldIfr) { try { oldIfr.remove(); } catch {} }
       const iframe = document.createElement('iframe');
-      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
+      iframe.id = 'universal-hidden-print-frame';
+      iframe.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;pointer-events:none;';
       document.body.appendChild(iframe);
-      const doc = iframe.contentWindow.document;
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument || win.document;
       const pageOri = orientation === 'landscape' ? 'A4 landscape' : 'A4 portrait';
-      const htmlDoc = '<!DOCTYPE html><' + 'html lang="mr"><' + 'head><meta charset="UTF-8" /><title>' + escapeHtml(title || 'Print') + '</title>' +
+      const baseHref = (typeof location !== 'undefined' && location.href) ? escapeHtml(location.href.split('#')[0]) : '';
+      const htmlDoc = '<!DOCTYPE html><' + 'html lang="mr"><' + 'head><meta charset="UTF-8" />' +
+        (baseHref ? '<base href="' + baseHref + '" />' : '') +
+        '<title>' + escapeHtml(title || 'Print') + '</title>' +
         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />' +
-        '<style>@page{size:' + pageOri + ';margin:8mm;}body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}' +
+        '<style>@page{size:' + pageOri + ';margin:8mm;}*{box-sizing:border-box;}body{margin:0;padding:0;background:#fff;color:#0f172a;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;}tr,.pdf-no-break,.nf-page{break-inside:avoid;page-break-inside:avoid;}thead{display:table-header-group;}tfoot{display:table-footer-group;}' +
         (extraCss || '') + '</style><' + '/head><' + 'body>' + bodyHtml + '<' + '/body><' + '/html>';
       doc.open();
       doc.write(htmlDoc);
       doc.close();
-      setTimeout(() => {
+      let printed = false;
+      const removeLater = () => {
+        setTimeout(() => { try { if (iframe.parentNode) iframe.remove(); } catch {} }, 60000);
+      };
+      try {
+        win.addEventListener('afterprint', () => {
+          setTimeout(() => { try { if (iframe.parentNode) iframe.remove(); } catch {} }, 1500);
+        }, { once: true });
+      } catch {}
+      const triggerPrint = async () => {
+        if (printed) return;
+        printed = true;
+        await waitForDocAssetsSafe(doc, 1600, 2200);
+        await new Promise(r => setTimeout(r, 120));
         try {
-          iframe.contentWindow.focus();
-          iframe.contentWindow.print();
+          win.focus();
+          win.print();
         } catch (err) {
           showToast('प्रिंट सुरू करता आले नाही — कृपया "PDF डाउनलोड" बटनाचा वापर करा.');
+        } finally {
+          removeLater();
         }
-        setTimeout(() => { try { iframe.remove(); } catch {} }, 4000);
-      }, 450);
+      };
+      setTimeout(triggerPrint, 280);
     }
 
     function sanitizeColorsForPdfStage(rootEl) {
@@ -15460,25 +15588,167 @@
             return fallback || '#0f172a';
           }
         };
+        const ownerWin = (rootEl.ownerDocument && rootEl.ownerDocument.defaultView) || window;
         const colorProps = ['color', 'backgroundColor', 'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor', 'outlineColor', 'textDecorationColor', 'fill', 'stroke'];
         const nodes = [rootEl, ...rootEl.querySelectorAll('*')];
         nodes.forEach(el => {
           if (!el || !el.style) return;
-          const cs = window.getComputedStyle(el);
+          const cs = ownerWin.getComputedStyle(el);
           colorProps.forEach(prop => {
             const val = cs[prop];
             if (!val) return;
             if (hasModernColor(val)) {
               el.style[prop] = toSafeRgba(val, prop === 'backgroundColor' ? '#ffffff' : '#0f172a');
-            } else if (prop === 'color' || prop === 'backgroundColor' || prop.startsWith('border')) {
-              // Freeze resolved rgb/rgba so scrubbing cloned <style> sheets preserves exact visual colors
-              el.style[prop] = val;
             }
           });
           if (hasModernColor(cs.boxShadow)) el.style.boxShadow = 'none';
           if (hasModernColor(cs.backgroundImage)) el.style.backgroundImage = 'none';
         });
       } catch {}
+    }
+
+    // Snapshot a live Tailwind-styled DOM element into a standalone style-frozen clone (no Tailwind v4 oklch styles needed in iframe)
+    function cloneElementWithComputedStyles(srcRoot, widthPx, opts) {
+      const cvs = document.createElement('canvas');
+      cvs.width = 1; cvs.height = 1;
+      const ctx = cvs.getContext('2d', { willReadFrequently: true });
+      const hasModernColor = (val) => !!val && /oklch|oklab|color-mix|\blab\(|\blch\(|\bcolor\(/i.test(val);
+      const safeVal = (cssColor, fallback) => {
+        if (!cssColor || cssColor === 'transparent' || cssColor === 'rgba(0, 0, 0, 0)') return cssColor;
+        if (!hasModernColor(cssColor)) return cssColor;
+        try {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = fallback || '#0f172a';
+          ctx.fillStyle = cssColor;
+          ctx.fillRect(0, 0, 1, 1);
+          const px = ctx.getImageData(0, 0, 1, 1).data;
+          return `rgba(${px[0]}, ${px[1]}, ${px[2]}, ${(px[3] / 255).toFixed(3)})`;
+        } catch {
+          return fallback || '#0f172a';
+        }
+      };
+
+      const styleProps = [
+        'display', 'position', 'top', 'right', 'bottom', 'left',
+        'boxSizing', 'width', 'minWidth', 'maxWidth', 'height', 'minHeight', 'maxHeight',
+        'marginTop', 'marginRight', 'marginBottom', 'marginLeft',
+        'paddingTop', 'paddingRight', 'paddingBottom', 'paddingLeft',
+        'borderTopWidth', 'borderRightWidth', 'borderBottomWidth', 'borderLeftWidth',
+        'borderTopStyle', 'borderRightStyle', 'borderBottomStyle', 'borderLeftStyle',
+        'borderTopColor', 'borderRightColor', 'borderBottomColor', 'borderLeftColor',
+        'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomRightRadius', 'borderBottomLeftRadius',
+        'borderCollapse', 'borderSpacing', 'tableLayout', 'verticalAlign',
+        'backgroundColor', 'color', 'fontFamily', 'fontSize', 'fontWeight', 'fontStyle',
+        'lineHeight', 'letterSpacing', 'textAlign', 'textDecoration', 'textTransform',
+        'whiteSpace', 'wordBreak', 'overflowWrap', 'listStyleType', 'listStylePosition',
+        'flexDirection', 'flexWrap', 'justifyContent', 'alignItems', 'alignContent',
+        'alignSelf', 'flexGrow', 'flexShrink', 'flexBasis', 'gap', 'rowGap', 'columnGap',
+        'gridTemplateColumns', 'gridColumn', 'gridRow', 'opacity', 'visibility', 'overflow'
+      ];
+
+      // Temporarily ensure the source width matches widthPx for accurate flex/grid/table measurement when possible
+      const cloneNodeRecursive = (srcEl, isRoot) => {
+        if (srcEl.nodeType === 3) return document.createTextNode(srcEl.nodeValue || '');
+        if (srcEl.nodeType !== 1) return null;
+        const tag = srcEl.tagName.toLowerCase();
+        if (tag === 'script' || tag === 'style' || tag === 'noscript') return null;
+        const cs = window.getComputedStyle(srcEl);
+        if (cs.display === 'none' && !isRoot) return null;
+        if (srcEl.classList && srcEl.classList.contains('no-print')) return null;
+
+        const out = document.createElement(tag);
+        // Copy safe structural attributes
+        Array.from(srcEl.attributes || []).forEach(attr => {
+          const n = attr.name.toLowerCase();
+          if (n === 'id' || n === 'class' || n.startsWith('on') || n === 'style') return;
+          if (tag === 'img' && n === 'src') {
+            try { out.setAttribute('src', srcEl.currentSrc || srcEl.src || attr.value); } catch { out.setAttribute('src', attr.value); }
+            return;
+          }
+          out.setAttribute(attr.name, attr.value);
+        });
+
+        styleProps.forEach(prop => {
+          const val = cs[prop];
+          if (!val) return;
+          if (prop === 'boxShadow' || prop === 'backgroundImage') return;
+          if (prop === 'width' || prop === 'minWidth' || prop === 'maxWidth' || prop === 'height' || prop === 'minHeight' || prop === 'maxHeight') {
+            if (isRoot) return;
+            if (tag === 'td' || tag === 'th' || tag === 'tr' || tag === 'table' || tag === 'svg') {
+              if (tag === 'table' && prop === 'width') out.style.width = '100%';
+              return;
+            }
+            if (prop === 'height' || prop === 'maxHeight') {
+              if (opts && opts.expandScrollable && tag !== 'img' && tag !== 'svg' && tag !== 'hr') return;
+              if (tag === 'img' || tag === 'svg' || tag === 'hr') { out.style[prop] = val; }
+              return;
+            }
+            if (prop === 'width' && tag === 'img') { out.style.width = val; }
+            return;
+          }
+          if (prop === 'overflow' && opts && opts.expandScrollable) {
+            out.style.overflow = 'visible';
+            return;
+          }
+          if (prop === 'position' && (val === 'sticky' || val === 'fixed')) {
+            out.style.position = 'static';
+            return;
+          }
+          if (prop.toLowerCase().includes('color')) {
+            out.style[prop] = safeVal(val, prop === 'backgroundColor' ? 'transparent' : '#0f172a');
+          } else {
+            out.style[prop] = val;
+          }
+        });
+        out.style.boxShadow = 'none';
+        if (hasModernColor(cs.backgroundImage)) {
+          out.style.backgroundImage = 'none';
+        }
+        if (tag === 'button') {
+          // Keep badges/labels non-interactive looking or hide action buttons inside reports
+          out.style.cursor = 'default';
+        }
+
+        if (isRoot) {
+          out.style.display = 'block';
+          out.style.position = 'static';
+          out.style.width = widthPx + 'px';
+          out.style.maxWidth = widthPx + 'px';
+          out.style.minHeight = '0';
+          out.style.height = 'auto';
+          out.style.maxHeight = 'none';
+          out.style.margin = '0';
+          out.style.boxSizing = 'border-box';
+          out.style.backgroundColor = '#ffffff';
+          out.style.color = '#0f172a';
+          out.style.overflow = 'visible';
+          out.style.visibility = 'visible';
+          out.style.opacity = '1';
+          if (opts && opts.clonePadding) out.style.padding = opts.clonePadding;
+        } else if (opts && opts.expandScrollable) {
+          const cls = String(srcEl.className || '');
+          if (/max-h-|overflow-y-auto|overflow-x-auto|overflow-auto|overflow-hidden/.test(cls)) {
+            out.style.maxHeight = 'none';
+            out.style.height = 'auto';
+            out.style.overflow = 'visible';
+          }
+        }
+
+        if (tag === 'svg') {
+          return srcEl.cloneNode(true);
+        }
+
+        Array.from(srcEl.childNodes || []).forEach(ch => {
+          const clonedCh = cloneNodeRecursive(ch, false);
+          if (clonedCh) out.appendChild(clonedCh);
+        });
+        return out;
+      };
+
+      const wrapper = document.createElement('div');
+      const rootClone = cloneNodeRecursive(srcRoot, true);
+      if (rootClone) wrapper.appendChild(rootClone);
+      return wrapper.innerHTML;
     }
 
     function isPdfCanvasBlank(canvas) {
@@ -15500,6 +15770,18 @@
       }
     }
 
+    function getSafeCanvasScale(w, h) {
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+      const maxEdge = isMobile ? 2800 : 3600;
+      const maxArea = isMobile ? 4500000 : 8500000;
+      const targetScale = isMobile ? 1.5 : 1.85;
+      let sc = Math.min(targetScale, maxEdge / Math.max(1, w), maxEdge / Math.max(1, h));
+      if (w * sc * h * sc > maxArea) {
+        sc = Math.sqrt(maxArea / Math.max(1, w * h));
+      }
+      return Math.max(1.0, Math.round(sc * 100) / 100);
+    }
+
     async function createBlankJsPdfDoc(orientation) {
       const ori = orientation === 'landscape' ? 'landscape' : 'portrait';
       const Ctor = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
@@ -15510,11 +15792,15 @@
       stub.style.cssText = 'position:absolute;left:0;top:0;width:8px;height:8px;background:#fff;';
       document.body.appendChild(stub);
       try {
-        const pdf = await html2pdf().set({
-          margin: 0,
-          html2canvas: { scale: 1, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: ori }
-        }).from(stub).toPdf().get('pdf');
+        const pdf = await withPdfTimeout(
+          html2pdf().set({
+            margin: 0,
+            html2canvas: { scale: 1, backgroundColor: '#ffffff' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: ori }
+          }).from(stub).toPdf().get('pdf'),
+          8000,
+          'init-pdf'
+        );
         while (pdf.getNumberOfPages() > 1) pdf.deletePage(pdf.getNumberOfPages());
         const pw = ori === 'landscape' ? 297 : 210;
         const ph = ori === 'landscape' ? 210 : 297;
@@ -15527,13 +15813,40 @@
       }
     }
 
-    async function captureNodeToCanvasSafe(targetEl, widthPx) {
-      const rect = targetEl.getBoundingClientRect();
-      const w = Math.max(200, Math.ceil(widthPx || targetEl.scrollWidth || rect.width || 794));
-      const h = Math.max(100, Math.ceil(Math.max(targetEl.scrollHeight, targetEl.offsetHeight, rect.height) + 8));
-      // Keep canvas safely below mobile browser GPU limits (max ~7000px height / ~3600px width)
-      const safeScale = Math.max(1.1, Math.min(2, 6800 / h, 3600 / w));
-      targetEl.setAttribute('data-pdf-capture-target', '1');
+    // Mount standalone HTML inside a clean isolated iframe (no app DOM, no Tailwind v4 oklch styles, no scroll offset!)
+    function createIsolatedPdfFrame(widthPx, bodyHtml) {
+      const iframe = document.createElement('iframe');
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = `position:fixed;left:-14000px;top:0;width:${widthPx + 40}px;height:1400px;border:0;margin:0;padding:0;background:#ffffff;pointer-events:none;z-index:-1;`;
+      document.body.appendChild(iframe);
+      const win = iframe.contentWindow;
+      const doc = iframe.contentDocument || win.document;
+      const baseHref = (typeof location !== 'undefined' && location.href) ? escapeHtml(location.href.split('#')[0]) : '';
+      const fullHtml = '<!DOCTYPE html><' + 'html lang="mr"><' + 'head><meta charset="UTF-8" />' +
+        (baseHref ? '<base href="' + baseHref + '" />' : '') +
+        '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />' +
+        '<style>' +
+        'html,body{margin:0;padding:0;background:#ffffff;color:#0f172a;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;overflow:visible;-webkit-text-size-adjust:100%;}' +
+        '*{box-sizing:border-box;}' +
+        '#pdf-clip-viewport{position:relative;margin:0;padding:0;background:#ffffff;overflow:visible;}' +
+        '#pdf-reliable-stage{display:flow-root;position:relative;left:0;top:0;width:' + widthPx + 'px;margin:0;padding:0;background:#ffffff;color:#0f172a;overflow:visible;}' +
+        'img{max-width:100%;}' +
+        '</style><' + '/head><' + 'body>' +
+        '<div id="pdf-clip-viewport" style="width:' + widthPx + 'px;">' +
+        '<div id="pdf-reliable-stage">' + (bodyHtml || '') + '</div>' +
+        '</div><' + '/body><' + '/html>';
+      doc.open();
+      doc.write(fullHtml);
+      doc.close();
+      const viewportEl = doc.getElementById('pdf-clip-viewport');
+      const stageEl = doc.getElementById('pdf-reliable-stage');
+      return { iframe, win, doc, viewportEl, stageEl };
+    }
+
+    async function captureIframeNodeSafe(doc, targetEl, widthPx, heightPx) {
+      const w = Math.max(200, Math.ceil(widthPx));
+      const h = Math.max(60, Math.ceil(heightPx));
+      const safeScale = getSafeCanvasScale(w, h);
       const h2cOpts = {
         scale: safeScale,
         useCORS: true,
@@ -15546,149 +15859,187 @@
         y: 0,
         width: w,
         height: h,
-        windowWidth: w + 40,
-        windowHeight: h + 40,
-        onclone: (clonedDoc) => {
-          try {
-            clonedDoc.documentElement.style.cssText = 'margin:0!important;padding:0!important;background:#ffffff!important;color:#0f172a!important;overflow:visible!important;';
-            clonedDoc.body.style.cssText = `margin:0!important;padding:0!important;background:#ffffff!important;color:#0f172a!important;overflow:visible!important;width:${w + 40}px!important;height:${h + 40}px!important;`;
-            const capTarget = clonedDoc.querySelector('[data-pdf-capture-target="1"]');
-            Array.from(clonedDoc.body.children).forEach(ch => {
-              const keep =
-                ch.id === 'pdf-reliable-stage' ||
-                (ch.classList && ch.classList.contains('html2pdf__overlay')) ||
-                (capTarget && (ch === capTarget || ch.contains(capTarget)));
-              if (!keep) ch.style.setProperty('display', 'none', 'important');
-            });
-            const st = clonedDoc.getElementById('pdf-reliable-stage');
-            if (st) {
-              st.style.setProperty('position', 'relative', 'important');
-              st.style.setProperty('left', '0px', 'important');
-              st.style.setProperty('top', '0px', 'important');
-              st.style.setProperty('transform', 'none', 'important');
-              st.style.setProperty('opacity', '1', 'important');
-              st.style.setProperty('visibility', 'visible', 'important');
-              st.style.setProperty('display', 'block', 'important');
-            }
-            // Strip modern CSS color functions unsupported by html2canvas 1.4.x
-            clonedDoc.querySelectorAll('style').forEach(stEl => {
-              let txt = stEl.textContent || '';
-              if (/oklch|oklab|color-mix|\blab\(|\blch\(/i.test(txt)) {
-                for (let k = 0; k < 3; k++) {
-                  txt = txt.replace(/(?:oklch|oklab|color-mix|\blab|\blch)\([^()]*\)/gi, '#334155');
-                }
-                stEl.textContent = txt;
-              }
-            });
-          } catch {}
-        }
+        windowWidth: w + 20,
+        windowHeight: h + 20,
+        imageTimeout: 3500,
+        foreignObjectRendering: false
       };
 
-      const runCapture = async (opts) => {
+      const run = (opts) => {
         if (typeof window.html2canvas === 'function') {
-          return await window.html2canvas(targetEl, opts);
+          return withPdfTimeout(window.html2canvas(targetEl, opts), 25000, 'html2canvas');
         }
-        return await html2pdf().set({
-          margin: 0,
-          html2canvas: opts,
-          jsPDF: { unit: 'px', format: [w, h], orientation: w > h ? 'landscape' : 'portrait' }
-        }).from(targetEl).toCanvas().get('canvas');
+        return withPdfTimeout(
+          html2pdf().set({
+            margin: 0,
+            html2canvas: opts,
+            jsPDF: { unit: 'px', format: [w, h], orientation: w > h ? 'landscape' : 'portrait' }
+          }).from(targetEl).toCanvas().get('canvas'),
+          25000,
+          'html2pdf-canvas'
+        );
       };
 
-      try {
-        let canvas = await runCapture(h2cOpts);
-        if (isPdfCanvasBlank(canvas)) {
-          // Fallback retry with safe scale=1.4 and explicit zeroed scroll
-          canvas = await runCapture({ ...h2cOpts, scale: Math.min(1.4, safeScale), foreignObjectRendering: false });
-        }
-        return canvas;
-      } finally {
-        targetEl.removeAttribute('data-pdf-capture-target');
+      let canvas = await run(h2cOpts);
+      if (isPdfCanvasBlank(canvas)) {
+        canvas = await run({ ...h2cOpts, scale: 1.15 });
       }
+      return canvas;
+    }
+
+    // Compute clean page-break Y positions inside an isolated document so rows/lines never get sliced in half
+    function computeSmartPageSlices(stageEl, totalH, sliceMaxH) {
+      const stageTop = stageEl.getBoundingClientRect().top;
+      const safeBands = [];
+      try {
+        const candidates = stageEl.querySelectorAll('tr, .pdf-no-break, .nf-page, li, h1, h2, h3, h4, p');
+        candidates.forEach(el => {
+          const r = el.getBoundingClientRect();
+          const top = Math.max(0, Math.floor(r.top - stageTop));
+          const bot = Math.min(totalH, Math.ceil(r.bottom - stageTop));
+          const h = bot - top;
+          if (h > 4 && h < sliceMaxH * 0.65) {
+            safeBands.push({ top, bot });
+          }
+        });
+      } catch {}
+
+      const explicitBreaks = [];
+      try {
+        stageEl.querySelectorAll('[style*="page-break-after"],[style*="break-after"],.nf-page-break').forEach(el => {
+          const r = el.getBoundingClientRect();
+          const y = Math.ceil(r.bottom - stageTop);
+          if (y > 40 && y < totalH - 12) explicitBreaks.push(y);
+        });
+        explicitBreaks.sort((a, b) => a - b);
+      } catch {}
+
+      const slices = [];
+      let sy = 0;
+      let guard = 0;
+      while (sy < totalH - 8 && guard < 120) {
+        guard++;
+        let targetEnd = Math.min(totalH, sy + sliceMaxH);
+        const forcedBreak = explicitBreaks.find(y => y > sy + 40 && y <= targetEnd);
+        if (forcedBreak) {
+          targetEnd = forcedBreak;
+        } else if (targetEnd < totalH) {
+          // If targetEnd falls inside an atomic row/block, snap break cleanly to that block's top edge
+          let snapped = targetEnd;
+          for (let i = 0; i < safeBands.length; i++) {
+            const b = safeBands[i];
+            if (b.top > sy + Math.floor(sliceMaxH * 0.45) && b.top < targetEnd && b.bot > targetEnd) {
+              snapped = Math.min(snapped, b.top);
+            }
+          }
+          if (snapped > sy + Math.floor(sliceMaxH * 0.4)) {
+            targetEnd = snapped;
+          }
+        }
+        const sh = Math.max(1, Math.ceil(targetEnd - sy));
+        if (sh < 14 && slices.length > 0) break;
+        slices.push({ startY: Math.floor(sy), height: sh });
+        sy = targetEnd;
+      }
+      if (!slices.length) slices.push({ startY: 0, height: Math.max(100, Math.ceil(totalH)) });
+      return slices;
     }
 
     async function exportReliablePdf(opts) {
-      if (typeof html2pdf === 'undefined' && typeof window.html2canvas === 'undefined') {
-        if (typeof opts.fallbackPrint === 'function') opts.fallbackPrint();
+      if (pdfExportInFlight) {
+        showToast('कृपया आधी सुरू असलेले PDF डाउनलोड पूर्ण होऊ द्या.');
         return false;
       }
+      pdfExportInFlight = true;
+      opts = opts || {};
+
       const widthPx = opts.widthPx || 794;
       const orientation = opts.orientation === 'landscape' ? 'landscape' : 'portrait';
       const marginMm = typeof opts.marginMm === 'number' ? opts.marginMm : 8;
       const mode = opts.mode || 'multipage'; // 'fit-single' | 'per-element' | 'multipage'
       const filename = opts.filename || 'Shivsai_Document.pdf';
-      const prevX = window.scrollX || 0;
-      const prevY = window.scrollY || 0;
+      let cancelled = false;
 
-      // Fullscreen loading curtain ignored by html2canvas so user sees clean status while stage renders at (0,0)
+      // Fullscreen loading curtain with live progress and escape-hatch cancel button
       const curtain = document.createElement('div');
       curtain.setAttribute('data-html2canvas-ignore', 'true');
       curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;padding:16px;';
-      curtain.innerHTML = '<div style="background:#ffffff;color:#0f172a;padding:18px 26px;border-radius:16px;font-family:Noto Sans Devanagari,sans-serif;font-weight:700;font-size:14px;box-shadow:0 20px 45px rgba(0,0,0,0.35);text-align:center;">📄 पूर्ण PDF तयार होत आहे...<div style="font-size:11px;font-weight:500;color:#475569;margin-top:4px;">कृपया १–२ सेकंद थांबा</div></div>';
-
-      const stage = document.createElement('div');
-      stage.id = 'pdf-reliable-stage';
-      stage.style.cssText = `position:absolute;left:0;top:0;width:${widthPx}px;min-height:100px;background:#ffffff;color:#0f172a;z-index:99998;overflow:visible;margin:0;padding:0;box-sizing:border-box;font-family:"Noto Sans Devanagari","Inter",Arial,sans-serif;`;
-
-      if (opts.element) {
-        const clone = opts.element.cloneNode(true);
-        clone.removeAttribute('id');
-        clone.style.width = widthPx + 'px';
-        clone.style.maxWidth = widthPx + 'px';
-        clone.style.margin = '0';
-        clone.style.boxSizing = 'border-box';
-        clone.style.background = '#ffffff';
-        clone.style.color = '#0f172a';
-        clone.style.boxShadow = 'none';
-        clone.style.overflow = 'visible';
-        clone.style.height = 'auto';
-        clone.style.maxHeight = 'none';
-        if (opts.clonePadding) clone.style.padding = opts.clonePadding;
-        stage.appendChild(clone);
-      } else if (opts.html) {
-        stage.innerHTML = opts.html;
-      }
-
-      if (opts.expandScrollable) {
-        stage.querySelectorAll('*').forEach(el => {
-          const cls = String(el.className || '');
-          if (/max-h-|overflow-y-auto|overflow-x-auto|overflow-auto|overflow-hidden/.test(cls)) {
-            el.style.maxHeight = 'none';
-            el.style.height = 'auto';
-            el.style.overflow = 'visible';
-          }
-        });
-      }
-      if (typeof opts.prepareStage === 'function') {
-        opts.prepareStage(stage);
-      }
-
-      document.body.appendChild(stage);
+      curtain.innerHTML = '<div style="background:#ffffff;color:#0f172a;padding:18px 24px;border-radius:16px;font-family:Noto Sans Devanagari,sans-serif;font-weight:700;font-size:14px;box-shadow:0 20px 45px rgba(0,0,0,0.35);text-align:center;min-width:240px;">' +
+        '<div>📄 पूर्ण PDF तयार होत आहे...</div>' +
+        '<div id="pdf-curtain-sub" style="font-size:11.5px;font-weight:500;color:#475569;margin-top:5px;">कृपया काही सेकंद थांबा</div>' +
+        '<button id="pdf-curtain-cancel" type="button" style="display:none;margin:10px auto 0;padding:5px 14px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:11px;font-weight:700;cursor:pointer;">रद्द करा</button>' +
+        '</div>';
       document.body.appendChild(curtain);
-      window.scrollTo(0, 0);
+      const subEl = curtain.querySelector('#pdf-curtain-sub');
+      const cancelBtn = curtain.querySelector('#pdf-curtain-cancel');
+      const setStatus = (txt) => { if (subEl) subEl.textContent = txt; };
+      const cancelRevealTimer = setTimeout(() => {
+        if (cancelBtn) cancelBtn.style.display = 'inline-block';
+      }, 4000);
+      if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => { cancelled = true; });
+      }
 
+      let iso = null;
       try {
-        if (document.fonts && document.fonts.ready) {
-          await document.fonts.ready;
+        setStatus('PDF इंजिन सुरू होत आहे...');
+        const libsOk = await ensurePdfLibsLoaded();
+        if (!libsOk) throw new Error('PDF libraries unavailable');
+        if (cancelled) return false;
+
+        let bodyHtml = '';
+        if (opts.element) {
+          bodyHtml = cloneElementWithComputedStyles(opts.element, widthPx, opts);
+        } else if (opts.html) {
+          bodyHtml = opts.html;
         }
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        sanitizeColorsForPdfStage(stage);
-        await new Promise(r => requestAnimationFrame(r));
+        if (!bodyHtml || !bodyHtml.trim()) throw new Error('Empty PDF content');
+
+        iso = createIsolatedPdfFrame(widthPx, bodyHtml);
+        const { doc, viewportEl, stageEl, iframe } = iso;
+
+        if (opts.expandScrollable) {
+          stageEl.querySelectorAll('*').forEach(el => {
+            const cls = String(el.className || '');
+            if (/max-h-|overflow-y-auto|overflow-x-auto|overflow-auto|overflow-hidden/.test(cls)) {
+              el.style.maxHeight = 'none';
+              el.style.height = 'auto';
+              el.style.overflow = 'visible';
+            }
+          });
+        }
+        if (typeof opts.prepareStage === 'function') {
+          opts.prepareStage(stageEl);
+        }
+
+        await waitForDocAssetsSafe(doc, 1800, 2500);
+        if (cancelled) return false;
+        await new Promise(r => setTimeout(r, 60));
+        sanitizeColorsForPdfStage(stageEl);
 
         const pdf = await createBlankJsPdfDoc(orientation);
         const pageW = orientation === 'landscape' ? 297 : 210;
         const pageH = orientation === 'landscape' ? 210 : 297;
 
+        const measureH = (el) => {
+          const r = el.getBoundingClientRect();
+          return Math.max(80, Math.ceil(Math.max(el.scrollHeight || 0, el.offsetHeight || 0, r.height || 0) + 6));
+        };
+
         if (mode === 'per-element' && opts.pageSelector) {
-          const pages = Array.from(stage.querySelectorAll(opts.pageSelector));
-          const list = pages.length ? pages : [stage.firstElementChild || stage];
+          const pages = Array.from(stageEl.querySelectorAll(opts.pageSelector));
+          const list = pages.length ? pages : [stageEl];
           for (let i = 0; i < list.length; i++) {
+            if (cancelled) return false;
+            setStatus(`पान ${i + 1} / ${list.length} तयार होत आहे...`);
             if (pages.length > 1) {
               pages.forEach((p, j) => { p.style.display = j === i ? 'block' : 'none'; });
-              await new Promise(r => requestAnimationFrame(r));
             }
             const pgEl = list[i];
-            const canvas = await captureNodeToCanvasSafe(pgEl, widthPx);
+            const pgH = measureH(pgEl);
+            iframe.style.height = (pgH + 40) + 'px';
+            await new Promise(r => setTimeout(r, 25));
+            const canvas = await captureIframeNodeSafe(doc, pgEl, widthPx, pgH);
             if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF page captured');
             if (i > 0) pdf.addPage('a4', orientation);
             pdf.setFillColor(255, 255, 255);
@@ -15700,11 +16051,15 @@
             const dh = canvas.height * ratio;
             const dx = (pageW - dw) / 2;
             const dy = marginMm;
-            pdf.addImage(canvas.toDataURL('image/jpeg', 0.96), 'JPEG', dx, dy, dw, dh);
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.94), 'JPEG', dx, dy, dw, dh);
+            canvas.width = 0; canvas.height = 0;
           }
         } else if (mode === 'fit-single') {
-          const target = stage.firstElementChild || stage;
-          const canvas = await captureNodeToCanvasSafe(target, widthPx);
+          setStatus('पूर्ण पान तयार होत आहे...');
+          const targetH = measureH(stageEl);
+          iframe.style.height = (targetH + 40) + 'px';
+          await new Promise(r => setTimeout(r, 25));
+          const canvas = await captureIframeNodeSafe(doc, stageEl, widthPx, targetH);
           if (isPdfCanvasBlank(canvas)) throw new Error('Blank PDF canvas captured');
           pdf.setFillColor(255, 255, 255);
           pdf.rect(0, 0, pageW, pageH, 'F');
@@ -15715,94 +16070,124 @@
           const dh = canvas.height * ratio;
           const dx = (pageW - dw) / 2;
           const dy = marginMm;
-          pdf.addImage(canvas.toDataURL('image/jpeg', 0.97), 'JPEG', dx, dy, dw, dh);
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', dx, dy, dw, dh);
+          canvas.width = 0; canvas.height = 0;
         } else {
-          // 'multipage' — clean multi-page A4 slicing with zero blank trailing pages
-          const target = stage.firstElementChild || stage;
-          const fullCanvas = await captureNodeToCanvasSafe(target, widthPx);
-          if (isPdfCanvasBlank(fullCanvas)) throw new Error('Blank multi-page PDF canvas');
+          // 'multipage' — smart row-aware chunked viewport capture (NEVER exceeds mobile GPU limits, works for 1 to 100+ pages!)
+          const totalH = measureH(stageEl);
           const usableW = pageW - marginMm * 2;
-          const usableH = pageH - marginMm * 2 - 5; // reserve 5mm footer space for page numbering
-          const pxPerMm = fullCanvas.width / usableW;
-          const sliceMaxPx = Math.floor(usableH * pxPerMm);
-          const totalSlices = [];
-          let sy = 0;
-          while (sy < fullCanvas.height) {
-            const sh = Math.min(sliceMaxPx, fullCanvas.height - sy);
-            if (sh < 14 && totalSlices.length > 0) break;
-            const sliceCvs = document.createElement('canvas');
-            sliceCvs.width = fullCanvas.width;
-            sliceCvs.height = sh;
-            const sctx = sliceCvs.getContext('2d');
-            sctx.fillStyle = '#ffffff';
-            sctx.fillRect(0, 0, sliceCvs.width, sliceCvs.height);
-            sctx.drawImage(fullCanvas, 0, sy, fullCanvas.width, sh, 0, 0, fullCanvas.width, sh);
-            if (!isPdfCanvasBlank(sliceCvs) || totalSlices.length === 0) {
-              totalSlices.push({ canvas: sliceCvs, hMm: sh / pxPerMm });
+          const usableH = pageH - marginMm * 2 - 5; // reserve 5mm footer space
+          const pxPerMm = widthPx / usableW;
+          const sliceMaxH = Math.max(240, Math.floor(usableH * pxPerMm));
+          const slices = computeSmartPageSlices(stageEl, totalH, sliceMaxH);
+
+          viewportEl.style.overflow = 'hidden';
+          viewportEl.style.width = widthPx + 'px';
+          stageEl.style.position = 'relative';
+
+          let addedPages = 0;
+          for (let i = 0; i < slices.length; i++) {
+            if (cancelled) return false;
+            const sl = slices[i];
+            setStatus(`पान ${i + 1} / ${slices.length} तयार होत आहे...`);
+            viewportEl.style.height = sl.height + 'px';
+            stageEl.style.top = (-sl.startY) + 'px';
+            iframe.style.height = (sl.height + 24) + 'px';
+            await new Promise(r => setTimeout(r, 20));
+
+            const canvas = await captureIframeNodeSafe(doc, viewportEl, widthPx, sl.height);
+            if (addedPages > 0 && isPdfCanvasBlank(canvas)) {
+              canvas.width = 0; canvas.height = 0;
+              continue;
             }
-            sy += sh;
-          }
-          totalSlices.forEach((sl, idx) => {
-            if (idx > 0) pdf.addPage('a4', orientation);
+            if (addedPages > 0) pdf.addPage('a4', orientation);
             pdf.setFillColor(255, 255, 255);
             pdf.rect(0, 0, pageW, pageH, 'F');
-            pdf.addImage(sl.canvas.toDataURL('image/jpeg', 0.96), 'JPEG', marginMm, marginMm, usableW, sl.hMm);
-            if (totalSlices.length > 1) {
+            const hMm = Math.min(usableH, (canvas.height / canvas.width) * usableW);
+            pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', marginMm, marginMm, usableW, hMm);
+            canvas.width = 0; canvas.height = 0;
+            addedPages++;
+          }
+          if (addedPages === 0) throw new Error('Blank multi-page PDF');
+          if (addedPages > 1) {
+            for (let p = 1; p <= addedPages; p++) {
+              pdf.setPage(p);
               pdf.setFontSize(8.5);
               pdf.setTextColor(100, 116, 139);
-              pdf.text(`Page ${idx + 1} / ${totalSlices.length}`, pageW - marginMm, pageH - 4, { align: 'right' });
+              pdf.text(`Page ${p} / ${addedPages}`, pageW - marginMm, pageH - 4, { align: 'right' });
             }
-          });
+          }
         }
 
-        pdf.save(filename);
+        if (cancelled) return false;
+        setStatus('फाइल सेव्ह होत आहे...');
+        const pdfBlob = pdf.output('blob');
+        if (!pdfBlob || pdfBlob.size < 800) throw new Error('Generated PDF blob invalid');
+        downloadBlobSafely(pdfBlob, filename);
         showToast(`✅ ${filename} पूर्णपणे डाउनलोड झाले!`);
         if (typeof opts.onSuccess === 'function') opts.onSuccess();
         return true;
       } catch (err) {
-        showToast('PDF डाउनलोडमध्ये अडचण आली — कृपया "🖨️ प्रिंट" बटनाचा वापर करा.');
+        if (!cancelled) {
+          showToast('थेट PDF मध्ये अडचण आल्याने प्रिंट / Save as PDF उघडत आहोत...');
+          if (typeof opts.fallbackPrint === 'function') {
+            setTimeout(() => { try { opts.fallbackPrint(); } catch {} }, 120);
+          }
+        }
         return false;
       } finally {
-        stage.remove();
-        curtain.remove();
-        window.scrollTo(prevX, prevY);
+        clearTimeout(cancelRevealTimer);
+        if (iso && iso.iframe) { try { iso.iframe.remove(); } catch {} }
+        try { curtain.remove(); } catch {}
+        pdfExportInFlight = false;
       }
     }
 
     async function captureReliablePng(opts) {
+      if (pdfExportInFlight) return false;
+      pdfExportInFlight = true;
+      opts = opts || {};
       const widthPx = opts.widthPx || 1000;
       const filename = opts.filename || 'Shivsai_Image.png';
-      const prevX = window.scrollX || 0;
-      const prevY = window.scrollY || 0;
       const curtain = document.createElement('div');
       curtain.setAttribute('data-html2canvas-ignore', 'true');
       curtain.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(15,23,42,0.72);display:flex;align-items:center;justify-content:center;';
       curtain.innerHTML = '<div style="background:#fff;color:#0f172a;padding:16px 24px;border-radius:14px;font-weight:700;font-size:14px;">🖼️ HD इमेज तयार होत आहे...</div>';
-      const stage = document.createElement('div');
-      stage.id = 'pdf-reliable-stage';
-      stage.style.cssText = `position:absolute;left:0;top:0;width:${widthPx}px;background:#ffffff;color:#0f172a;z-index:99998;overflow:visible;`;
-      stage.innerHTML = opts.html || '';
-      document.body.appendChild(stage);
       document.body.appendChild(curtain);
-      window.scrollTo(0, 0);
+      let iso = null;
       try {
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-        sanitizeColorsForPdfStage(stage);
-        const canvas = await captureNodeToCanvasSafe(stage.firstElementChild || stage, widthPx);
-        const a = document.createElement('a');
-        a.href = canvas.toDataURL('image/png');
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        const libsOk = await ensurePdfLibsLoaded();
+        if (!libsOk) throw new Error('Capture library unavailable');
+        iso = createIsolatedPdfFrame(widthPx, opts.html || '');
+        const { doc, stageEl, iframe } = iso;
+        await waitForDocAssetsSafe(doc, 1800, 2500);
+        sanitizeColorsForPdfStage(stageEl);
+        const h = Math.max(100, Math.ceil(Math.max(stageEl.scrollHeight || 0, stageEl.offsetHeight || 0, stageEl.getBoundingClientRect().height || 0) + 6));
+        iframe.style.height = (h + 40) + 'px';
+        await new Promise(r => setTimeout(r, 25));
+        const canvas = await captureIframeNodeSafe(doc, stageEl, widthPx, h);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (blob && blob.size > 500) {
+          downloadBlobSafely(blob, filename);
+        } else {
+          const dataUrl = canvas.toDataURL('image/png');
+          const a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        }
+        canvas.width = 0; canvas.height = 0;
         showToast(`✅ ${filename} डाउनलोड झाले!`);
+        return true;
       } catch {
         showToast('इमेज तयार करता आली नाही.');
+        return false;
       } finally {
-        stage.remove();
-        curtain.remove();
-        window.scrollTo(prevX, prevY);
+        if (iso && iso.iframe) { try { iso.iframe.remove(); } catch {} }
+        try { curtain.remove(); } catch {}
+        pdfExportInFlight = false;
       }
     }
 
@@ -16425,24 +16810,12 @@
       if (!hasNocAccess()) { showToast('NOC प्रिंट करण्यासाठी ॲडमिनची परवानगी आवश्यक आहे.'); return; }
       if (!nocCurrentData) nocCurrentData = resolveNocData();
       const htmlContent = buildNocFormHTML(nocCurrentData, nocLang, nocMode === 'blank');
-      const oldIfr = document.getElementById('noc-hidden-print-frame');
-      if (oldIfr) oldIfr.remove();
-      const ifr = document.createElement('iframe');
-      ifr.id = 'noc-hidden-print-frame';
-      ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden;';
-      document.body.appendChild(ifr);
-      const doc = ifr.contentDocument || ifr.contentWindow.document;
-      doc.open();
-      doc.write(`<!DOCTYPE html>${'<ht' + 'ml'} lang="${nocLang === 'mr' ? 'mr' : 'en'}">${'<he' + 'ad>'}<meta charset="utf-8"><title>Shivsai Sankul B Wing - NOC</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet"><style>@page{size:A4 portrait;margin:0}body{margin:0;padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.noc-doc{width:100%!important;margin:0 auto}.noc-page{width:100%!important;min-height:296mm!important;border:none!important;box-shadow:none!important;margin:0!important}</style>${'</he' + 'ad>'}${'<bo' + 'dy>'}${htmlContent}${'</bo' + 'dy>'}${'</ht' + 'ml>'}`);
-      doc.close();
-      setTimeout(() => {
-        try {
-          ifr.contentWindow.focus();
-          ifr.contentWindow.print();
-        } catch (err) {
-          showToast('प्रिंट सुरू करता आले नाही — कृपया "PDF डाउनलोड करा" वापरा.');
-        }
-      }, 500);
+      printHtmlInHiddenIframe(
+        'Shivsai Sankul B Wing - NOC',
+        htmlContent,
+        '@page{size:A4 portrait;margin:0;}.noc-doc{width:100%!important;margin:0 auto}.noc-page{width:100%!important;min-height:296mm!important;border:none!important;box-shadow:none!important;margin:0!important}',
+        'portrait'
+      );
     }
 
     function downloadNocPDF() {
@@ -17972,14 +18345,7 @@
       });
       lines.push('END:VCALENDAR');
       const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `Shivsai_Rent_15Day_Alerts_${getLocalTodayISO()}.ics`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      downloadBlobSafely(blob, `Shivsai_Rent_15Day_Alerts_${getLocalTodayISO()}.ics`);
       showToast(`📅 ${tenantsWithDate.length} भाडेकरारांचे १५-दिवस अलार्म कॅलेंडर फाइल (.ics) डाउनलोड झाले! फोन कॅलेंडरमध्ये Import करा.`);
     }
 
@@ -18792,10 +19158,7 @@
           ].join(','));
         }
         const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'shivsai_water_tax_backup.csv';
-        a.click();
+        downloadBlobSafely(blob, 'shivsai_water_tax_backup.csv');
         showToast('पाणीपट्टी डेटा बॅकअप (CSV) डाउनलोड झाला!');
       });
 
@@ -19653,10 +20016,7 @@
           csvRows.push(vals.join(','));
         });
         const blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
-        a.download = 'shivsai_maintenance_audit.csv';
-        a.click();
+        downloadBlobSafely(blob, 'shivsai_maintenance_audit.csv');
         showToast('Excel / CSV फाइल डाउनलोड झाली!');
       });
 
@@ -20195,14 +20555,7 @@
           }
 
           const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `shivsai_monthly_charges_${mcrViewMode}_${getTodayISO()}.csv`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          downloadBlobSafely(blob, `shivsai_monthly_charges_${mcrViewMode}_${getTodayISO()}.csv`);
           showToast('मासिक चार्जेस Excel / CSV फाइल डाउनलोड झाली!');
         }
 
@@ -21629,12 +21982,7 @@
       document.getElementById('btn-export-json').addEventListener('click', () => {
         if (!isAdmin()) return;
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'shivsai_sankul_backup.json';
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlobSafely(blob, 'shivsai_sankul_backup.json');
         showToast('बॅकअप फाइल डाउनलोड झाली!');
       });
 
@@ -21650,12 +21998,7 @@
         });
         const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'shivsai_sankul_hisheb.csv';
-        a.click();
-        URL.revokeObjectURL(url);
+        downloadBlobSafely(blob, 'shivsai_sankul_hisheb.csv');
         showToast('CSV हिशोब फाइल डाउनलोड झाली!');
       });
 
@@ -22331,31 +22674,12 @@
         btnIntPrintLetter.addEventListener('click', () => {
           const area = document.getElementById('intimation-letter-print-area');
           if (!area) return;
-          const iframe = document.createElement('iframe');
-          iframe.style.position = 'fixed';
-          iframe.style.right = '0';
-          iframe.style.bottom = '0';
-          iframe.style.width = '0';
-          iframe.style.height = '0';
-          iframe.style.border = '0';
-          document.body.appendChild(iframe);
-          const doc = iframe.contentWindow.document;
-          const htmlStr = '<' + 'html lang="mr">' + '<' + 'head><meta charset="UTF-8" /><title>Intimation Letter</title><style>' +
-            '@page{size:A4 portrait;margin:10mm;}body{font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#0f172a;font-size:12.5px;line-height:1.5;margin:0;padding:8px 12px;}' +
-            'table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #64748b;padding:5px 8px;font-size:11.5px;}' +
-            '.text-center{text-align:center;}.text-right{text-align:right;}.font-bold,.font-extrabold,.font-semibold{font-weight:700;}' +
-            '.underline{text-decoration:underline;}.uppercase{text-transform:uppercase;}.flex{display:flex;}.justify-between{justify-content:space-between;}.items-end{align-items:flex-end;}' +
-            '.border-b-2{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;}.border-2{border:2px solid #0f172a;padding:4px 12px;display:inline-block;}' +
-            '.mb-4{margin-bottom:12px;}.mb-3{margin-bottom:9px;}.mb-2{margin-bottom:6px;}.mt-6{margin-top:20px;}.pt-4{padding-top:12px;}.pl-5{padding-left:20px;}' +
-            '.bg-slate-50{background:#f8fafc;}.bg-amber-50{background:#fffbeb;}.bg-rose-50{background:#fff1f2;}.text-rose-700{color:#be123c;}' +
-            '</style>' + '<' + '/head>' + '<' + 'body>' + area.innerHTML + '<' + '/body>' + '<' + '/html>';
-          doc.open();
-          doc.write(htmlStr);
-          doc.close();
-          setTimeout(() => {
-            try { iframe.contentWindow.focus(); iframe.contentWindow.print(); } catch {}
-            setTimeout(() => iframe.remove(), 2500);
-          }, 250);
+          printHtmlInHiddenIframe(
+            'Intimation Letter',
+            area.innerHTML,
+            '@page{size:A4 portrait;margin:10mm;}body{font-size:12.5px;line-height:1.5;padding:8px 12px;}table{width:100%;border-collapse:collapse;margin-bottom:12px;}th,td{border:1px solid #64748b;padding:5px 8px;font-size:11.5px;}.text-center{text-align:center;}.text-right{text-align:right;}.font-bold,.font-extrabold,.font-semibold{font-weight:700;}.underline{text-decoration:underline;}.uppercase{text-transform:uppercase;}.flex{display:flex;}.justify-between{justify-content:space-between;}.items-end{align-items:flex-end;}.border-b-2{border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;}.border-2{border:2px solid #0f172a;padding:4px 12px;display:inline-block;}.mb-4{margin-bottom:12px;}.mb-3{margin-bottom:9px;}.mb-2{margin-bottom:6px;}.mt-6{margin-top:20px;}.pt-4{padding-top:12px;}.pl-5{padding-left:20px;}.bg-slate-50{background:#f8fafc;}.bg-amber-50{background:#fffbeb;}.bg-rose-50{background:#fff1f2;}.text-rose-700{color:#be123c;}',
+            'portrait'
+          );
         });
       }
 
@@ -22812,11 +23136,7 @@
         }
 
         function dlBlobFile(blob, name) {
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url; a.download = name;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          downloadBlobSafely(blob, name);
         }
 
         function getManifestBlob() {
@@ -26836,14 +27156,7 @@
           }
           const csv = '\uFEFF' + [headers.map(csvSafeCell).join(','), ...dataRows.map(arr => arr.map(csvSafeCell).join(','))].join('\n');
           const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `Shivsai_${subKey.toUpperCase()}_Register.csv`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          downloadBlobSafely(blob, `Shivsai_${subKey.toUpperCase()}_Register.csv`);
           showToast('📊 Excel (CSV) फाईल डाउनलोड झाली!');
         }
 
